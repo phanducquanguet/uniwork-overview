@@ -323,7 +323,7 @@ svg.layer{position:absolute;left:0;top:0;width:1600px;height:788px;overflow:visi
 .mind svg,.ans .hd .mind svg{width:calc(var(--ms,22px)*.72);height:calc(var(--ms,22px)*.72);overflow:visible}
 .tags > span.hl{display:inline-flex;align-items:center;gap:8px}
 
-/* ---------- chapter 3: a school ---------- */
+/* ---------- solution chapters: small business, company, commune, school ---------- */
 /* divider: the school's tree assembles from the root down */
 .tree3 path{fill:none;stroke:rgba(94,234,212,.42);stroke-width:1.4;stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
 .tree3 .dot{fill:#67E8F9;opacity:0}
@@ -548,6 +548,27 @@ body.fs:not(.awake){cursor:none}
 .count{font-family:var(--f-m);font-size:14px;color:var(--teal);padding:9px 14px;border-radius:12px;background:rgba(10,24,32,.9);border:1px solid rgba(148,163,184,.18);white-space:nowrap}
 .count b{color:var(--mu);font-weight:400}
 @media (max-width:560px){.pg span{display:none}.dots{display:none}}
+.pg.toc-b{display:flex;align-items:center;gap:8px}
+.pg.toc-b[data-aud]:not([data-aud="all"]){color:var(--teal);border-color:rgba(94,234,212,.6)}
+.toc{position:fixed;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(620px,calc(100vw - 32px));box-sizing:border-box;max-height:calc(100vh - 96px);overflow:auto;padding:14px 18px;border-radius:14px;background:rgba(8,22,30,.98);border:1px solid rgba(94,234,212,.3);box-shadow:0 20px 60px -20px rgba(0,0,0,.9);z-index:40;color:var(--fg)}
+.toc[hidden]{display:none}
+.toc-h{font-family:var(--f-m);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin:4px 0 8px}
+.aud{display:flex;flex-wrap:wrap;gap:6px}
+.aud button{all:unset;cursor:pointer;font-size:14px;font-weight:600;padding:7px 12px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:#DCEBEF}
+.aud button:hover{border-color:var(--teal)}
+.aud button[aria-pressed="true"]{background:var(--teal);color:#062026;border-color:var(--teal)}
+.aud button:focus-visible,.toc-l button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.toc-note{margin:8px 0 12px;font-size:13px;color:var(--mu);line-height:1.45}
+.toc-note:last-child{margin-bottom:2px}
+.toc-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.toc-l button{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;border:1px solid rgba(148,163,184,.14);font-size:14px}
+.toc-l button:hover{border-color:var(--teal)}
+.toc-l b{font-family:var(--f-m);font-size:13px;color:var(--teal);min-width:22px}
+.toc-l span{flex:1}
+.toc-l em{font-style:normal;font-family:var(--f-m);font-size:12px;color:var(--mu)}
+.toc-l kbd{font-family:var(--f-m);font-size:11px;color:var(--mu);border:1px solid rgba(148,163,184,.3);border-radius:4px;padding:0 5px}
+.toc-l button.off{opacity:.45}
+.toc-l button.here{border-color:rgba(94,234,212,.6);background:rgba(94,234,212,.08)}
 .rotate{display:none}
 @media (orientation:portrait) and (max-width:700px){.rotate{display:block;position:fixed;left:50%;bottom:76px;transform:translateX(-50%);font-size:12.5px;color:var(--mu);background:#0A1820;border:1px solid var(--line2);padding:6px 12px;border-radius:999px;z-index:31;white-space:nowrap}}
 @media (prefers-reduced-motion: reduce){
@@ -605,7 +626,7 @@ body.fs:not(.awake){cursor:none}
         <div class="brandline b">WORK OS KỶ NGUYÊN AI</div>
         <h1 class="ttl b"><span class="ink">Một nền tảng<br>cho mọi tổ chức</span></h1>
         <p class="lead b">Nơi <b>con người và agent cùng làm chủ công việc</b>: nhiệm vụ, cuộc họp, tài liệu và trao đổi, cho trường học, xã phường và doanh nghiệp.</p>
-        <div class="nums b"><button type="button" data-go="#s-chap1"><b>01</b><span>Kiến trúc tổng quan</span></button><button type="button" data-go="#s-chap"><b>02</b><span>Work Graph</span></button><button type="button" data-go="#s-chap3"><b>03</b><span>Cho trường học</span></button><button type="button" data-go="#s-chap4"><b>04</b><span>Cho xã, phường</span></button><button type="button" data-go="#s-chap5"><b>05</b><span>Doanh nghiệp nhiều cấp</span></button><button type="button" data-go="#s-chap6"><b>06</b><span>Doanh nghiệp nhỏ</span></button></div>
+        <div class="nums b"><button type="button" data-go="#s-chap1"><b>01</b><span>Kiến trúc tổng quan</span></button><button type="button" data-go="#s-chap"><b>02</b><span>Work Graph</span></button><button type="button" data-go="#s-small"><b>03</b><span>Doanh nghiệp nhỏ</span></button><button type="button" data-go="#s-company"><b>04</b><span>Doanh nghiệp nhiều cấp</span></button><button type="button" data-go="#s-commune"><b>05</b><span>Cho xã, phường</span></button><button type="button" data-go="#s-school"><b>06</b><span>Cho trường học</span></button></div>
         <div class="tags b"><span>UniWork Web</span><span>UniChat</span><span>uniOffice</span><span>Work Graph</span><span class="hl"><span class="mind" style="--ms:18px"><svg><use href="#mindmark"/></svg></span>UniWork Mind</span></div>
       </div>
       <svg class="iso b" id="iso" viewBox="0 0 720 660" role="img" aria-label="Minh họa nền tảng: AI Core làm việc qua mô-đun nghiệp vụ bằng đề xuất có người duyệt, gọi mô hình trên hạ tầng cloud qua AI Gateway; chỉ mô-đun nghiệp vụ đọc và ghi khối dữ liệu."></svg>
@@ -823,51 +844,156 @@ body.fs:not(.awake){cursor:none}
   </section>
 
   <!-- 10 · SOLUTIONS BY ORGANIZATION TYPE -->
-  <section class="slide" id="s-hub" data-chap="GIẢI PHÁP THEO MÔ HÌNH TỔ CHỨC">
-    <div class="ah"><div class="eyebrow dash b">Giải pháp triển khai</div><h2 class="ttl b">Chọn mô hình gần với tổ chức của bạn</h2><p class="lead b">Ba mô hình đầu dựng trên cây đơn vị, doanh nghiệp nhỏ chỉ cần vài workspace. Mỗi chương đứng riêng: trình bày chương hợp với người nghe.</p></div>
+  <section data-part="hub" class="slide" id="s-hub" data-chap="GIẢI PHÁP THEO MÔ HÌNH TỔ CHỨC">
+    <div class="ah"><div class="eyebrow dash b">Giải pháp triển khai</div><h2 class="ttl b">Chọn mô hình gần với tổ chức của bạn</h2><p class="lead b">Doanh nghiệp nhỏ chỉ cần vài workspace; ba mô hình sau dựng trên cây đơn vị. Mỗi chương đứng riêng: chọn chương hợp với người nghe trong Mục lục.</p></div>
     <div class="pageno">10</div>
     <div class="hubs">
-      <button type="button" class="hub b" data-go="#s-chap3" style="--c:var(--blue)"><span class="hn">CHƯƠNG 03</span><b>Trường học</b><span class="hx">Trường THPT X · 3 phân hiệu · 9 tổ</span><span class="hk">Cấu trúc</span><span class="hv">Trường → phân hiệu → tổ chuyên môn</span><span class="hk">Điểm nhấn</span><span class="hv">Văn bản đi xuống, số liệu đi lên; một chu kỳ của tổ chuyên môn</span><span class="ht">DÙNG CÂY ĐƠN VỊ</span><span class="hgo">Xem chương 3 →</span></button>
-      <button type="button" class="hub b" data-go="#s-chap4" style="--c:var(--green)"><span class="hn">CHƯƠNG 04</span><b>Xã, phường</b><span class="hx">Xã X · 4 cơ quan · 3 trường · trạm y tế · 12 thôn</span><span class="hk">Cấu trúc</span><span class="hv">UBND → phòng, trường, trạm y tế → thôn</span><span class="hk">Điểm nhấn</span><span class="hv">Chỉ đạo đi xuống, báo cáo đi lên; tình huống ứng phó bão</span><span class="ht">DÙNG CÂY ĐƠN VỊ</span><span class="hgo">Xem chương 4 →</span></button>
-      <button type="button" class="hub b" data-go="#s-chap5" style="--c:var(--violet)"><span class="hn">CHƯƠNG 05</span><b>Doanh nghiệp nhiều cấp</b><span class="hx">Công ty X · 3 khối · 9 phòng ban</span><span class="hk">Cấu trúc</span><span class="hv">Công ty → khối → phòng ban</span><span class="hk">Điểm nhấn</span><span class="hv">Chính sách đi xuống, số liệu đi lên; vòng đời nhân sự</span><span class="ht">DÙNG CÂY ĐƠN VỊ</span><span class="hgo">Xem chương 5 →</span></button>
-      <button type="button" class="hub b" data-go="#s-chap6" style="--c:var(--gold)"><span class="hn">CHƯƠNG 06</span><b>Doanh nghiệp nhỏ</b><span class="hx">Công ty Y · 15 người · 3 workspace</span><span class="hk">Cấu trúc</span><span class="hv">Tổ chức → vài workspace</span><span class="hk">Điểm nhấn</span><span class="hv">Một ngày trong một ứng dụng; bắt đầu trong 4 bước</span><span class="ht">CHƯA CẦN CÂY ĐƠN VỊ</span><span class="hgo">Xem chương 6 →</span></button>
+      <button type="button" class="hub b" data-go="#s-small" style="--c:var(--gold)"><span class="hn">CHƯƠNG 03</span><b>Doanh nghiệp nhỏ</b><span class="hx">Công ty Y · 15 người · 3 workspace</span><span class="hk">Cấu trúc</span><span class="hv">Tổ chức → vài workspace</span><span class="hk">Điểm nhấn</span><span class="hv">Một ngày trong một ứng dụng; bắt đầu trong 4 bước</span><span class="ht">CHƯA CẦN CÂY ĐƠN VỊ</span><span class="hgo">Xem chương 3 →</span></button>
+      <button type="button" class="hub b" data-go="#s-company" style="--c:var(--violet)"><span class="hn">CHƯƠNG 04</span><b>Doanh nghiệp nhiều cấp</b><span class="hx">Công ty X · 3 khối · 9 phòng ban</span><span class="hk">Cấu trúc</span><span class="hv">Công ty → khối → phòng ban</span><span class="hk">Điểm nhấn</span><span class="hv">Chính sách đi xuống, số liệu đi lên; vòng đời nhân sự</span><span class="ht">DÙNG CÂY ĐƠN VỊ</span><span class="hgo">Xem chương 4 →</span></button>
+      <button type="button" class="hub b" data-go="#s-commune" style="--c:var(--green)"><span class="hn">CHƯƠNG 05</span><b>Xã, phường</b><span class="hx">Xã X · 4 cơ quan · 3 trường · trạm y tế · 12 thôn</span><span class="hk">Cấu trúc</span><span class="hv">UBND → phòng, trường, trạm y tế → thôn</span><span class="hk">Điểm nhấn</span><span class="hv">Chỉ đạo đi xuống, báo cáo đi lên; tình huống ứng phó bão</span><span class="ht">DÙNG CÂY ĐƠN VỊ</span><span class="hgo">Xem chương 5 →</span></button>
+      <button type="button" class="hub b" data-go="#s-school" style="--c:var(--blue)"><span class="hn">CHƯƠNG 06</span><b>Trường học</b><span class="hx">Trường THPT X · 3 phân hiệu · 9 tổ</span><span class="hk">Cấu trúc</span><span class="hv">Trường → phân hiệu → tổ chuyên môn</span><span class="hk">Điểm nhấn</span><span class="hv">Văn bản đi xuống, số liệu đi lên; một chu kỳ của tổ chuyên môn</span><span class="ht">DÙNG CÂY ĐƠN VỊ</span><span class="hgo">Xem chương 6 →</span></button>
     </div>
     <div class="prof" style="top:612px;padding-left:20px"><span class="k">CÂY ĐƠN VỊ</span><span class="to">Đơn vị lồng nhau nhiều cấp, mỗi đơn vị có người phụ trách và workspace; năm công tắc liên đới nối cấp trên với cấp dưới</span></div>
   </section>
 
-  <!-- 11 · CHAPTER 3 -->
-  <section class="slide" id="s-chap3" data-chap="CHƯƠNG 03 · TRIỂN KHAI CHO TRƯỜNG HỌC">
-    <svg class="chapbg tree3" id="tree3" viewBox="0 0 1600 788" aria-hidden="true"></svg>
+  <!-- 11 · CHAPTER 6 -->
+  <section data-part="small" class="slide" id="s-small" data-chap="CHƯƠNG 03 · DOANH NGHIỆP NHỎ">
+    <svg class="chapbg tree3" id="tree6" viewBox="0 0 1600 788" aria-hidden="true"></svg>
     <div class="chap"><div class="glass b"><div>
-      <span class="pill">CHƯƠNG 3</span>
-      <h2 class="ttl" style="font-size:52px;max-width:880px">Triển khai cho <span class="ink" data-en="a school">trường học</span></h2>
-      <p class="lead" style="max-width:820px">Một trường công nhiều phân hiệu, mỗi phân hiệu có tổ chuyên môn riêng: dựng thành cây đơn vị, văn bản đi xuống, số liệu đi lên.</p>
+      <span class="pill" data-n="3">CHƯƠNG 3</span>
+      <h2 class="ttl" style="font-size:52px;max-width:880px"><span data-en="Small">Doanh nghiệp</span> <span class="ink" data-en="businesses">nhỏ</span></h2>
+      <p class="lead" style="max-width:820px">Vài chục người, chưa cần cây đơn vị: một tổ chức, vài workspace là đủ để trò chuyện, giao việc, họp và làm tài liệu ở một nơi.</p>
     </div></div></div>
   </section>
 
-  <!-- 12 · ONE SCHOOL, MANY CAMPUSES -->
-  <section class="slide" id="s-org" data-chap="CHƯƠNG 03 · TRIỂN KHAI CHO TRƯỜNG HỌC">
-    <div class="ah"><div class="eyebrow dash b">Cơ cấu</div><h2 class="ttl b">Một trường, nhiều phân hiệu, nhiều tổ</h2><p class="lead b">Cơ cấu của trường dựng thành cây đơn vị: mỗi phân hiệu có tổ chuyên môn riêng, mỗi đơn vị có người phụ trách và workspace riêng.</p></div>
-    <div class="pageno">12</div>
+  <!-- 12 · ONE ORGANIZATION, A FEW WORKSPACES -->
+  <section data-part="small" class="slide" id="s-sorg" data-chap="CHƯƠNG 03 · DOANH NGHIỆP NHỎ">
+    <div class="ah"><div class="eyebrow dash b">Cơ cấu gọn</div><h2 class="ttl b">Một tổ chức, vài workspace</h2><p class="lead b">Không cần dựng cây: mời người vào workspace là làm việc được ngay. Khi công ty lớn hơn, bật cây đơn vị và gắn các workspace sẵn có vào.</p></div>
+    <div class="pageno">28</div>
     <span class="status live">ĐANG CHẠY</span>
-    <div class="canvas" style="left:64px;width:1472px"><h5>CÂY ĐƠN VỊ · TRƯỜNG THPT X</h5></div>
-    <svg class="layer" data-edges></svg>
-    <div class="legend st" style="right:80px;top:176px" data-st="4:in"><i><svg class="ic"><use href="#u-ws"/></svg></i><em>Workspace của đơn vị:</em><span data-en="Tasks">Việc</span><span>Cuộc họp</span><span>Tài liệu</span><span>Chat</span></div>
-    <div class="prof st" data-st="5:in"><span class="av">LA</span><b>Lan</b><span class="k">ĐƠN VỊ</span><span class="to">Tổ Toán – Tin · Phân hiệu A</span><span class="arr">→</span><span class="res">Tự vào workspace của tổ</span></div>
+    <div class="canvas" style="left:64px;width:1472px"><h5>TỔ CHỨC · CÔNG TY Y · 15 NGƯỜI</h5></div>
+    <svg class="layer" data-edges>
+      <path class="e3" data-st="2:in" d="M800 264V308"/>
+      <path class="e3" data-st="3:in" d="M800 286H340V308"/>
+      <path class="e3" data-st="3:in" d="M800 286H1260V308"/>
+    </svg>
+    <div class="un st" style="left:800px;top:236px;width:400px;--c:var(--teal)" data-st="1:in"><span class="ti"><svg class="ic"><use href="#u-office"/></svg></span><div><b>Công ty Y</b><span class="ro">Chủ: Giám đốc · Quản trị: 1 người</span></div></div>
+    <div class="wsc st" style="left:600px;--c:var(--teal)" data-st="2:in"><div class="wh"><span class="ti"><svg class="ic"><use href="#u-ws"/></svg></span><div><b>Toàn công ty</b><span>Mọi người · 15 người</span></div></div><div class="mods"><i data-en="Tasks">Việc</i><i>Cuộc họp</i><i>Tài liệu</i><i>Chat</i></div><div class="avs"><span class="av" style="--c:var(--pink)">LA</span><span class="av" style="--c:var(--green)">MI</span><span class="av" style="--c:var(--gold)">AN</span><span class="av more">+12</span></div><div class="unitg st" data-st="5:in">Vẫn là workspace chung của cả công ty</div></div>
+    <div class="wsc st" style="left:140px;--c:var(--blue)" data-st="3:in"><div class="wh"><span class="ti"><svg class="ic"><use href="#u-ws"/></svg></span><div><b>Kinh doanh</b><span>6 người</span></div></div><div class="mods"><i data-en="Tasks">Việc</i><i>Cuộc họp</i><i>Tài liệu</i><i>Chat</i></div><div class="avs"><span class="av" style="--c:var(--pink)">LA</span><span class="av" style="--c:var(--gold)">AN</span><span class="av more">+4</span></div><div class="unitg st" data-st="5:in">→ Gắn vào đơn vị Phòng Kinh doanh</div></div>
+    <div class="wsc st" style="left:1060px;--c:var(--violet)" data-st="3:in"><div class="wh"><span class="ti"><svg class="ic"><use href="#u-ws"/></svg></span><div><b>Kỹ thuật</b><span>8 người</span></div></div><div class="mods"><i data-en="Tasks">Việc</i><i>Cuộc họp</i><i>Tài liệu</i><i>Chat</i></div><div class="avs"><span class="av" style="--c:var(--green)">MI</span><span class="av" style="--c:var(--blue)">NA</span><span class="av more">+6</span></div><div class="unitg st" data-st="5:in">→ Gắn vào đơn vị Phòng Kỹ thuật</div></div>
+    <div class="roles st" data-st="4:in"><span class="k">PHÂN QUYỀN</span><span><b data-en="Owner">Chủ</b> toàn quyền tổ chức</span><span><b data-en="Admin">Quản trị</b> quản lý thành viên, workspace</span><span><b data-en="Member">Thành viên</b> làm việc trong workspace được mời</span></div>
   </section>
 
-  <!-- 13 · LINKS: DOCUMENTS DOWN, NUMBERS UP -->
-  <section class="slide fp" id="s-flow" data-chap="CHƯƠNG 03 · TRIỂN KHAI CHO TRƯỜNG HỌC">
-    <div class="ah"><div class="eyebrow dash b">Liên đới</div><h2 class="ttl b">Văn bản đi xuống, số liệu đi lên</h2><p class="lead b">Năm công tắc liên đới nối các đơn vị trong cây. Với một trường nhiều phân hiệu, nên bật cả năm.</p></div>
-    <div class="pageno">13</div>
+  <!-- 13 · A DAY IN A SMALL TEAM -->
+  <section data-part="small" class="slide" id="s-sday" data-chap="CHƯƠNG 03 · DOANH NGHIỆP NHỎ">
+    <div class="ah"><div class="eyebrow dash b">Một ngày làm việc</div><h2 class="ttl b">Một ngày của nhóm nhỏ</h2><p class="lead b">Chat, việc, họp với khách, báo giá và câu hỏi cho AI đều trong một ứng dụng, không phải nhảy qua lại giữa năm công cụ.</p></div>
+    <div class="pageno">29</div>
     <span class="status live">ĐANG CHẠY</span>
-    <div class="canvas" style="left:64px;width:740px"><h5>CÂY ĐƠN VỊ · TRƯỜNG THPT X</h5></div>
+    <svg class="layer" aria-hidden="true">
+      <path class="cx" data-st="2:hl" d="M328 228H363M357 222L363 228L357 234"/>
+      <path class="cx" data-st="3:hl" d="M631 228H666M660 222L666 228L660 234"/>
+      <path class="cx" data-st="4:hl" d="M934 228H969M963 222L969 228L963 234"/>
+      <path class="cx" data-st="5:hl" d="M1237 228H1272M1266 222L1272 228L1266 234"/>
+      <path class="loop" d="M1406 258V284H194V262"/>
+      <path class="loophd" d="M188 268L194 262L200 268"/>
+    </svg>
+    <div class="stn" style="left:194px" data-st="1:act 2:past"><span class="n">1</span><div><b>Đầu ngày</b><span data-en="Home">Trang chủ</span></div></div>
+    <div class="stn" style="left:497px" data-st="2:act 3:past"><span class="n">2</span><div><b>Trao đổi</b><span>UniChat · gọi thoại, video</span></div></div>
+    <div class="stn" style="left:800px" data-st="3:act 4:past"><span class="n">3</span><div><b>Họp với khách</b><span>Cuộc họp · link mời</span></div></div>
+    <div class="stn" style="left:1103px" data-st="4:act 5:past"><span class="n">4</span><div><b>Báo giá, gửi thư</b><span>uniOffice · Email Hub</span></div></div>
+    <div class="stn" style="left:1406px" data-st="5:act"><span class="n">5</span><div><b>Hỏi Mind</b><span>Trả lời có trích dẫn</span></div></div>
+    <span class="el in" style="left:800px;top:284px">Ngày mai mọi thứ vẫn ở đó, tìm lại được</span>
+    <div class="dt">
+      <div class="dtc st" data-st="1:in 2:off">
+        <div class="tx"><div class="lbl">TRANG CHỦ</div><h4>Biết ngay hôm nay làm gì</h4><p>Trang chủ cho thấy việc của tôi, lịch hôm nay và điều cần làm ngay, không phải lục lại nhóm chat.</p></div>
+        <div class="mk">
+          <div class="li" style="--c:var(--green)"><span class="ti"><svg class="ic"><use href="#g-task"/></svg></span><div><b>Gửi báo giá cho khách A</b><span>Kinh doanh · hạn hôm nay</span></div><em>VIỆC CỦA TÔI</em></div>
+          <div class="li" style="--c:var(--violet)"><span class="ti"><svg class="ic"><use href="#g-meet"/></svg></span><div><b>Demo sản phẩm cho khách A</b><span>10:00 · họp video</span></div><em>LỊCH HÔM NAY</em></div>
+          <div class="li" style="--c:var(--blue)"><span class="ti"><svg class="ic"><use href="#g-task"/></svg></span><div><b>Duyệt thiết kế trang chủ</b><span>Kỹ thuật · chờ bạn duyệt</span></div><em>VIỆC CỦA TÔI</em></div>
+        </div>
+      </div>
+      <div class="dtc st" data-st="2:in 3:off">
+        <div class="tx"><div class="lbl">UNICHAT · WEB, MÁY TÍNH, ĐIỆN THOẠI</div><h4>Trao đổi xong là thành việc</h4><p>Nhắn tin, gọi thoại, gọi video ngay trong UniWork. Tin nhắn nào cần làm thì tạo thành việc ngay từ tin đó.</p></div>
+        <div class="mk">
+          <div class="msg"><span class="av">LA</span><div><b>Lan · #Kinh doanh</b><p>Khách A muốn xem bản demo trước 10h và cần báo giá trong hôm nay nhé.</p></div></div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Tạo việc từ tin nhắn, có gợi ý bằng AI</div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Bắt kịp nhanh: AI tóm tắt các tin chưa đọc</div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Gọi thoại, video ngay trong cuộc trò chuyện</div>
+        </div>
+      </div>
+      <div class="dtc st" data-st="3:in 4:off">
+        <div class="tx"><div class="lbl">CUỘC HỌP · LINK MỜI</div><h4>Họp với khách, không cần tài khoản</h4><p>Gửi link cho khách: họ vào phòng họp ở chế độ khách. Cuộc họp nằm trong workspace của nhóm, xem lại được về sau.</p></div>
+        <div class="mk">
+          <div class="li" style="--c:var(--violet)"><span class="ti"><svg class="ic"><use href="#g-meet"/></svg></span><div><b>Demo sản phẩm cho khách A</b><span>10:00 · 2 người của khách vào bằng link</span></div><em>LINK MỜI</em></div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Họp video ngay trên trình duyệt, có ghi hình</div>
+          <div class="mb"><span class="mind" style="--ms:34px"><svg><use href="#mindmark"/></svg></span><div><b>Thư ký Mind</b><span>Ghi biên bản và việc cần làm sau buổi họp</span></div></div>
+        </div>
+      </div>
+      <div class="dtc st" data-st="4:in 5:off">
+        <div class="tx"><div class="lbl">UNIOFFICE · EMAIL HUB</div><h4>Báo giá soạn và gửi ngay tại chỗ</h4><p>Mở bảng tính, văn bản bằng uniOffice trên web hoặc máy tính; trả lời thư khách từ hộp thư đã kết nối.</p></div>
+        <div class="mk">
+          <div class="li" style="--c:var(--gold)"><span class="ti"><svg class="ic"><use href="#g-doc"/></svg></span><div><b>Báo giá khách A.xlsx</b><span>Tài liệu › Kinh doanh · có lịch sử phiên bản</span></div><em>UNIOFFICE</em></div>
+          <div class="li" style="--c:var(--blue)"><span class="ti"><svg class="ic"><use href="#g-chat"/></svg></span><div><b>Re: Báo giá gói Pro cho khách A</b><span>Email Hub · hộp thư đã kết nối</span></div><em>EMAIL</em></div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Đánh dấu xong việc "Gửi báo giá cho khách A"</div>
+        </div>
+      </div>
+      <div class="dtc st" data-st="5:in">
+        <div class="tx"><div class="lbl">MIND · CHỈ ĐỌC, CÓ TRÍCH DẪN</div><h4>Hỏi bằng câu thường, trả lời có nguồn</h4><p>Mind trả lời từ dữ liệu bạn được xem trong UniWork. Mỗi ý có trích dẫn để mở lại bản gốc; Mind chỉ đọc, không tự sửa gì.</p></div>
+        <div class="mk">
+          <div class="ask"><span class="av">AN</span><p>Việc báo giá cho khách A đang thế nào?</p></div>
+          <div class="ans"><div class="hd"><span class="mind"><svg><use href="#mindmark"/></svg></span>Mind trả lời</div><p><mark>Gửi báo giá cho khách A</mark>: An phụ trách, đang làm, hạn hôm nay. Bản mới nhất là Báo giá khách A.xlsx, sửa lúc 11:20.</p><div class="cites"><span>Gửi báo giá cho khách A</span><span>Báo giá khách A.xlsx</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 · START IN FOUR STEPS -->
+  <section data-part="small" class="slide" id="s-sstart" data-chap="CHƯƠNG 03 · DOANH NGHIỆP NHỎ">
+    <div class="ah"><div class="eyebrow dash b">Bắt đầu</div><h2 class="ttl b">Bắt đầu trong 4 bước</h2><p class="lead b">Không cần dự án triển khai: tạo tổ chức, mở workspace, mời đồng nghiệp, cài ứng dụng.</p></div>
+    <div class="pageno">30</div>
+    <span class="status live">ĐANG CHẠY</span>
+    <div class="dps four">
+      <div class="dp" data-st="1:act 2:past"><div class="dh"><span class="no">01</span><b>Tạo tổ chức</b></div><p>Đăng ký, đặt tên công ty. Người tạo là chủ tổ chức.</p><div class="meta"><div><span>Ai làm</span><i>Giám đốc</i></div><div><span data-en="Where">Ở đâu</span><i>Đăng ký</i></div></div></div>
+      <div class="dp" data-st="2:act 3:past"><div class="dh"><span class="no">02</span><b>Mở workspace</b></div><p>Bắt đầu với một workspace chung; thêm workspace khi có nhóm việc riêng.</p><div class="meta"><div><span>Ai làm</span><i>Chủ tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Workspace mới</i></div></div></div>
+      <div class="dp" data-st="3:act 4:past"><div class="dh"><span class="no">03</span><b>Mời đồng nghiệp</b></div><p>Gửi link mời hoặc lời mời qua email; người nhận vào thẳng workspace.</p><div class="meta"><div><span>Ai làm</span><i>Chủ hoặc quản trị</i></div><div><span data-en="Where">Ở đâu</span><i>Thành viên</i></div></div></div>
+      <div class="dp" data-st="4:act"><div class="dh"><span class="no">04</span><b>Cài ứng dụng</b></div><p>UniChat trên máy tính và điện thoại để trò chuyện, gọi, nhận thông báo; kết nối hộp thư nếu cần.</p><div class="meta"><div><span>Ai làm</span><i>Mọi người</i></div><div><span data-en="Where">Ở đâu</span><i>UniChat · Email Hub</i></div></div></div>
+    </div>
+    <div class="prof st" style="top:470px;padding-left:20px" data-st="4:in"><span class="k">KHI LỚN HƠN</span><span class="to">Bật cây đơn vị, gắn các workspace sẵn có vào</span><span class="arr">→</span><span class="res">Xem Chương 4</span></div>
+  </section>
+
+  <!-- 15 · CHAPTER 5 -->
+  <section data-part="company" class="slide" id="s-company" data-chap="CHƯƠNG 04 · DOANH NGHIỆP NHIỀU CẤP">
+    <svg class="chapbg tree3" id="tree5" viewBox="0 0 1600 788" aria-hidden="true"></svg>
+    <div class="chap"><div class="glass b"><div>
+      <span class="pill" data-n="4">CHƯƠNG 4</span>
+      <h2 class="ttl" style="font-size:52px;max-width:880px"><span data-en="Companies with">Doanh nghiệp</span> <span class="ink" data-en="many levels">nhiều cấp</span></h2>
+      <p class="lead" style="max-width:820px">Khối, phòng ban thành cây đơn vị: chính sách đi xuống, số liệu đi lên; người đến, người đi, cơ cấu đổi mà quyền và dữ liệu không lệch.</p>
+    </div></div></div>
+  </section>
+
+  <!-- 16 · COMPANY, DIVISIONS, DEPARTMENTS -->
+  <section data-part="company" class="slide" id="s-corg" data-chap="CHƯƠNG 04 · DOANH NGHIỆP NHIỀU CẤP">
+    <div class="ah"><div class="eyebrow dash b">Cơ cấu</div><h2 class="ttl b">Công ty, khối, phòng ban</h2><p class="lead b">Sơ đồ tổ chức thành cây đơn vị: mỗi khối, mỗi phòng có người phụ trách và workspace riêng; dự án liên phòng có workspace của dự án.</p></div>
+    <div class="pageno">23</div>
+    <span class="status live">ĐANG CHẠY</span>
+    <div class="canvas" style="left:64px;width:1472px"><h5>CÂY ĐƠN VỊ · CÔNG TY X</h5></div>
     <svg class="layer" data-edges></svg>
-    <span class="dirc st" data-st="1:in 2:off">↓ Quyền quản trị đi xuống cả nhánh</span>
-    <span class="dirc st" data-st="2:in 3:off">↓ Văn bản đến mọi đơn vị bên dưới</span>
-    <span class="dirc st" data-st="3:in 4:off">↓ Bài đăng đến cả nhánh Phân hiệu A</span>
-    <span class="dirc st" data-st="4:in 5:off">↓ Lời mời đến người của các đơn vị bên dưới</span>
-    <span class="dirc st" data-st="5:in">↑ Số liệu đi lên người phụ trách</span>
+    <div class="legend st" style="right:80px;top:176px" data-st="4:in"><i><svg class="ic"><use href="#u-ws"/></svg></i><em>Workspace của đơn vị:</em><span data-en="Tasks">Việc</span><span>Cuộc họp</span><span>Tài liệu</span><span>Chat</span></div>
+    <div class="prof st" style="padding-left:20px" data-st="5:in"><span class="k">WORKSPACE DỰ ÁN</span><span class="to">Ra mắt sản phẩm Y</span><span class="arr">←</span><span class="res">Người của Phòng KD Hà Nội, Phòng Sản phẩm, Phòng Kỹ thuật</span></div>
+  </section>
+
+  <!-- 17 · LINKS: POLICY DOWN, NUMBERS UP -->
+  <section data-part="company" class="slide fp" id="s-cflow" data-chap="CHƯƠNG 04 · DOANH NGHIỆP NHIỀU CẤP">
+    <div class="ah"><div class="eyebrow dash b">Liên đới</div><h2 class="ttl b">Chính sách đi xuống, số liệu đi lên</h2><p class="lead b">Năm công tắc liên đới nối ban giám đốc, các khối và phòng ban. Với doanh nghiệp nhiều cấp, nên bật cả năm.</p></div>
+    <div class="pageno">24</div>
+    <span class="status live">ĐANG CHẠY</span>
+    <div class="canvas" style="left:64px;width:740px"><h5>CÂY ĐƠN VỊ · CÔNG TY X</h5></div>
+    <svg class="layer" data-edges></svg>
+    <span class="dirc st" data-st="1:in 2:off">↓ Ban giám đốc, giám đốc khối vào thẳng cấp dưới</span>
+    <span class="dirc st" data-st="2:in 3:off">↓ Quy chế đến mọi khối và phòng ban</span>
+    <span class="dirc st" data-st="3:in 4:off">↓ Bài đăng đến cả Khối Kinh doanh</span>
+    <span class="dirc st" data-st="4:in 5:off">↓ Lời mời đến mọi khối bên dưới</span>
+    <span class="dirc st" data-st="5:in">↑ Số liệu đi lên giám đốc khối</span>
     <div class="sw">
       <h5>5 CÔNG TẮC LIÊN ĐỚI · CẤU HÌNH ĐỀ XUẤT</h5>
       <div class="sr" data-k="1"><i class="tg" aria-hidden="true"></i><b>Phụ trách cấp dưới</b><span>Cấp trên vào được workspace của cấp dưới</span></div>
@@ -879,139 +1005,130 @@ body.fs:not(.awake){cursor:none}
         <div class="exc st" data-st="1:in 2:off" style="--c:var(--gold)">
           <div class="lbl"><span>VÍ DỤ · PHỤ TRÁCH CẤP DƯỚI</span></div>
           <b class="t">Ai vào được workspace nào</b>
-          <div class="kv"><span>Hiệu trưởng</span><b>Mọi phân hiệu và mọi tổ</b><span>Phó hiệu trưởng Phân hiệu A</span><b>3 tổ của Phân hiệu A</b></div>
-          <p class="nt">Vào với quyền quản trị, không cần là thành viên của tổ.</p>
+          <div class="kv"><span>Tổng giám đốc, các Phó tổng</span><b>Mọi khối và phòng ban</b><span>Giám đốc Khối Kinh doanh</span><b>3 phòng của Khối Kinh doanh</b></div>
+          <p class="nt">Vào với quyền quản trị, không cần là thành viên của từng đơn vị.</p>
         </div>
         <div class="exc st" data-st="2:in 3:off" style="--c:var(--teal)">
           <div class="lbl"><span>VÍ DỤ · BAN HÀNH TÀI LIỆU</span></div>
-          <div class="li"><span class="ti"><svg class="ic"><use href="#g-doc"/></svg></span><div><b>Kế hoạch năm học 2026–2027</b><span>Trường THPT X ban hành · mức Xem</span></div></div>
-          <div class="kv"><span>Đến</span><b>3 đơn vị và 9 tổ bên dưới</b><span>Hiện ở</span><b>Tài liệu › Từ cấp trên · Trang chủ</b></div>
+          <div class="li"><span class="ti"><svg class="ic"><use href="#g-doc"/></svg></span><div><b>Quy chế lương thưởng 2027</b><span>Công ty X ban hành · mức Xem</span></div></div>
+          <div class="kv"><span>Đến</span><b>3 khối và 9 phòng ban</b><span>Hiện ở</span><b>Tài liệu › Từ cấp trên · Trang chủ</b></div>
         </div>
         <div class="exc st" data-st="3:in 4:off" style="--c:var(--blue)">
-          <div class="lbl"><span>VÍ DỤ · KÊNH THÔNG BÁO</span><span>PHÂN HIỆU A</span></div>
-          <div class="msg"><span class="av">PH</span><div><b>Phó hiệu trưởng</b><p>Lịch kiểm tra giữa kỳ I đã cập nhật. Các tổ phân công coi thi trước thứ Sáu.</p></div></div>
-          <p class="nt">Chỉ người phụ trách đăng; cả nhánh đọc trên web, máy tính và điện thoại.</p>
+          <div class="lbl"><span>VÍ DỤ · KÊNH THÔNG BÁO</span><span>KHỐI KINH DOANH</span></div>
+          <div class="msg"><span class="av">GD</span><div><b>Giám đốc Khối Kinh doanh</b><p>Chính sách giá quý I áp dụng từ 01/01. Các phòng cập nhật báo giá trước thứ Sáu.</p></div></div>
+          <p class="nt">Người phụ trách và người được chỉ định đăng; mọi người nhận thông báo đẩy trên điện thoại.</p>
         </div>
         <div class="exc st" data-st="4:in 5:off" style="--c:var(--violet)">
           <div class="lbl"><span>VÍ DỤ · MỜI HỌP TRONG NHÁNH</span></div>
-          <div class="li"><span class="ti"><svg class="ic"><use href="#g-cal"/></svg></span><div><b>Họp Hội đồng sư phạm tháng 12</b><span>Chủ trì: Hiệu trưởng · 07:30 thứ Hai</span></div></div>
-          <div class="inv"><span>Mời cả đơn vị</span><i>Trường chính</i><i>Phân hiệu A</i><i>Phân hiệu B</i></div>
+          <div class="li"><span class="ti"><svg class="ic"><use href="#g-cal"/></svg></span><div><b>Họp toàn công ty cuối năm</b><span>Chủ trì: Tổng giám đốc · 15:00 thứ Sáu</span></div></div>
+          <div class="inv"><span>Mời cả đơn vị</span><i>Khối Kinh doanh</i><i>Khối Vận hành</i><i>Khối Công nghệ</i></div>
           <p class="nt">Mời thẳng người của cấp trên và cấp dưới, không cần gửi link mời.</p>
         </div>
         <div class="exc st" data-st="5:in" style="--c:var(--green)">
           <div class="lbl"><span>VÍ DỤ · TỔNG HỢP CÔNG VIỆC</span><span class="mh">MINH HỌA</span></div>
-          <b class="t">Phó hiệu trưởng Phân hiệu A thấy số liệu từng tổ</b>
+          <b class="t">Giám đốc Khối Công nghệ thấy số liệu từng phòng</b>
           <table class="rt"><thead><tr><th>Đơn vị</th><th>Chưa làm</th><th>Đang làm</th><th>Hoàn thành</th><th>Quá hạn</th></tr></thead>
-            <tbody><tr><td>Tổ Toán – Tin</td><td>4</td><td>6</td><td>11</td><td class="od">1</td></tr><tr><td>Tổ Ngữ văn</td><td>3</td><td>5</td><td>9</td><td>0</td></tr><tr><td>Tổ Văn phòng</td><td>2</td><td>3</td><td>7</td><td class="od">2</td></tr></tbody></table>
+            <tbody><tr><td>Phòng Sản phẩm</td><td>12</td><td>9</td><td>40</td><td class="od">2</td></tr><tr><td>Phòng Kỹ thuật</td><td>18</td><td>15</td><td>63</td><td class="od">4</td></tr><tr><td>Phòng Dữ liệu</td><td>6</td><td>4</td><td>22</td><td>0</td></tr></tbody></table>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 14 · A SUBJECT TEAM'S CYCLE -->
-  <section class="slide" id="s-cycle" data-chap="CHƯƠNG 03 · TRIỂN KHAI CHO TRƯỜNG HỌC">
-    <div class="ah"><div class="eyebrow dash b">Tổ chuyên môn</div><h2 class="ttl b">Một chu kỳ của tổ chuyên môn</h2><p class="lead b">Từ chỉ đạo của trường đến tiến độ của từng giáo viên, ở một nơi, mỗi hai tuần.</p></div>
-    <div class="pageno">14</div>
+  <!-- 18 · PEOPLE COME AND GO, THE STRUCTURE CHANGES -->
+  <section data-part="company" class="slide" id="s-life" data-chap="CHƯƠNG 04 · DOANH NGHIỆP NHIỀU CẤP">
+    <div class="ah"><div class="eyebrow dash b">Vòng đời nhân sự</div><h2 class="ttl b">Người đến, người đi, cơ cấu đổi</h2><p class="lead b">Mỗi thay đổi nhân sự là một thao tác trên cây đơn vị; quyền tự đi theo và dữ liệu không mất.</p></div>
+    <div class="pageno">25</div>
     <span class="status live">ĐANG CHẠY</span>
     <svg class="layer" aria-hidden="true">
       <path class="cx" data-st="2:hl" d="M328 228H363M357 222L363 228L357 234"/>
       <path class="cx" data-st="3:hl" d="M631 228H666M660 222L666 228L660 234"/>
       <path class="cx" data-st="4:hl" d="M934 228H969M963 222L969 228L963 234"/>
       <path class="cx" data-st="5:hl" d="M1237 228H1272M1266 222L1272 228L1266 234"/>
-      <path class="loop" d="M1406 258V284H194V262"/>
-      <path class="loophd" d="M188 268L194 262L200 268"/>
     </svg>
-    <div class="stn" style="left:194px" data-st="1:act 2:past"><span class="n">1</span><div><b>Nhận chỉ đạo</b><span>Trang chủ · Từ cấp trên</span></div></div>
-    <div class="stn" style="left:497px" data-st="2:act 3:past"><span class="n">2</span><div><b>Lập kế hoạch tổ</b><span>Tài liệu · uniOffice</span></div></div>
-    <div class="stn" style="left:800px" data-st="3:act 4:past"><span class="n">3</span><div><b>Sinh hoạt chuyên môn</b><span>Cuộc họp · Lịch</span></div></div>
-    <div class="stn" style="left:1103px" data-st="4:act 5:past"><span class="n">4</span><div><b>Giao việc</b><span>Công việc</span></div></div>
-    <div class="stn" style="left:1406px" data-st="5:act 6:past"><span class="n">5</span><div><b>Theo dõi tiến độ</b><span>Trang chủ · Nhánh của tôi</span></div></div>
-    <span class="el in" style="left:800px;top:284px">2 tuần sau, chu kỳ mới</span>
+    <div class="stn" style="left:194px" data-st="1:act 2:past"><span class="n">1</span><div><b>Vào làm</b><span>Hồ sơ · Đơn vị</span></div></div>
+    <div class="stn" style="left:497px" data-st="2:act 3:past"><span class="n">2</span><div><b>Chuyển phòng</b><span>Hồ sơ · Đơn vị</span></div></div>
+    <div class="stn" style="left:800px" data-st="3:act 4:past"><span class="n">3</span><div><b>Lên quản lý</b><span>Cây đơn vị · Người phụ trách</span></div></div>
+    <div class="stn" style="left:1103px" data-st="4:act 5:past"><span class="n">4</span><div><b>Tái cơ cấu</b><span>Cây đơn vị · Xem trước</span></div></div>
+    <div class="stn" style="left:1406px" data-st="5:act"><span class="n">5</span><div><b>Nghỉ việc</b><span>Thành viên · Ngừng hoạt động</span></div></div>
+    <span class="el in" style="left:800px;top:284px">Mọi thay đổi đều ghi vào nhật ký kiểm toán</span>
     <div class="dt">
       <div class="dtc st" data-st="1:in 2:off">
-        <div class="tx"><div class="lbl">TRANG CHỦ · TỪ CẤP TRÊN</div><h4>Nhận chỉ đạo ngay trên Trang chủ</h4><p>Văn bản trường ban hành, thông báo của phân hiệu và lời mời họp của cấp trên về một chỗ, không trôi trong nhóm chat.</p></div>
+        <div class="tx"><div class="lbl">HỒ SƠ · ĐƠN VỊ</div><h4>Ngày đầu đã đúng chỗ</h4><p>Nhân sự đặt đơn vị trong hồ sơ: nhân viên mới tự vào workspace của phòng, thấy ngay quy chế và thông báo từ cấp trên.</p></div>
         <div class="mk">
-          <div class="li" style="--c:var(--teal)"><span class="ti"><svg class="ic"><use href="#g-doc"/></svg></span><div><b>Kế hoạch năm học 2026–2027</b><span>Trường THPT X · ban hành</span></div><em>VĂN BẢN</em></div>
-          <div class="li" style="--c:var(--blue)"><span class="ti"><svg class="ic"><use href="#g-mega"/></svg></span><div><b>Lịch kiểm tra giữa kỳ I</b><span>Kênh thông báo · Phân hiệu A</span></div><em>THÔNG BÁO</em></div>
-          <div class="li" style="--c:var(--violet)"><span class="ti"><svg class="ic"><use href="#g-cal"/></svg></span><div><b>Họp Hội đồng sư phạm tháng 12</b><span>Lời mời từ Trường THPT X</span></div><em>LỜI MỜI</em></div>
+          <div class="li" style="--c:var(--pink)"><span class="av">AN</span><div><b>An · Nhân viên kinh doanh</b><span>Đơn vị: Phòng KD Hà Nội</span></div><em>NGÀY ĐẦU</em></div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Vào workspace Phòng KD Hà Nội: việc, lịch họp, tài liệu</div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Từ cấp trên: Quy chế lương thưởng 2027, Sổ tay nhân viên</div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Kênh thông báo của công ty và của Khối Kinh doanh</div>
         </div>
       </div>
       <div class="dtc st" data-st="2:in 3:off">
-        <div class="tx"><div class="lbl">TÀI LIỆU CỦA TỔ · UNIOFFICE</div><h4>Lập kế hoạch tổ, có lịch sử phiên bản</h4><p>Tổ trưởng soạn kế hoạch tháng, học kỳ ngay trong tài liệu của tổ; mở bằng uniOffice trên web hoặc máy tính, cả tổ góp ý bằng bình luận.</p></div>
+        <div class="tx"><div class="lbl">CHUYỂN PHÒNG</div><h4>Đổi đơn vị trong hồ sơ, quyền đi theo</h4><p>Không phải mời lại, không phải gỡ tay khỏi từng nhóm. Việc cũ ở lại để người kế nhiệm tiếp tục.</p></div>
         <div class="mk">
-          <div class="li" style="--c:var(--gold)"><span class="ti"><svg class="ic"><use href="#g-doc"/></svg></span><div><b>Kế hoạch tổ Toán – Tin · Học kỳ I.docx</b><span>Tài liệu › Tổ Toán – Tin</span></div><em>UNIOFFICE</em></div>
-          <div class="vr cur"><span>Phiên bản 3</span><b>Tổ trưởng</b><time>18/11</time></div>
-          <div class="vr"><span>Phiên bản 2</span><b>Tổ phó</b><time>15/11</time></div>
-          <div class="vr"><span>Phiên bản 1</span><b>Tổ trưởng</b><time>10/11</time></div>
+          <div class="li" style="--c:var(--gold)"><span class="av">MA</span><div><b>Mai · Nhân viên kinh doanh</b><span>Đổi đơn vị trong hồ sơ</span></div></div>
+          <div class="mv"><span class="fr">Phòng KD Hà Nội</span><span class="arr">→</span><span class="to">Chăm sóc khách hàng</span></div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Vào workspace của phòng mới: việc, lịch họp, tài liệu</div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Rời workspace của phòng cũ</div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Việc và tài liệu đã làm ở lại phòng cũ cho người kế nhiệm</div>
         </div>
       </div>
       <div class="dtc st" data-st="3:in 4:off">
-        <div class="tx"><div class="lbl">CUỘC HỌP · LỊCH CỦA TỔ</div><h4>Sinh hoạt chuyên môn, ít nhất 2 tuần một lần</h4><p>Họp trực tiếp hoặc họp video ngay trong workspace của tổ. Biên bản và việc cần làm có thể do Thư ký Mind ghi.</p><div class="src">Điều lệ trường trung học · Thông tư 32/2020/TT-BGDĐT, Điều 14</div></div>
+        <div class="tx"><div class="lbl">LÊN QUẢN LÝ</div><h4>Bổ nhiệm trưởng phòng mới</h4><p>Đổi người phụ trách của đơn vị: người mới thành quản trị workspace của phòng, người cũ trở lại là thành viên.</p></div>
         <div class="mk">
-          <div class="li" style="--c:var(--violet)"><span class="ti"><svg class="ic"><use href="#g-meet"/></svg></span><div><b>Sinh hoạt chuyên môn tổ Toán – Tin</b><span>Thứ Năm 14:00 · trực tiếp hoặc họp video</span></div><em>9 GIÁO VIÊN</em></div>
-          <div class="avs"><span class="av" style="--c:var(--pink)">LA</span><span class="av" style="--c:var(--green)">MI</span><span class="av" style="--c:var(--gold)">HA</span><span class="av more">+6</span></div>
-          <div class="mb"><span class="mind" style="--ms:34px"><svg><use href="#mindmark"/></svg></span><div><b>Thư ký Mind</b><span>Ghi biên bản và việc cần làm sau buổi họp</span></div></div>
+          <div class="li" style="--c:var(--green)"><span class="av">NA</span><div><b>Nam · Trưởng phòng mới</b><span>Phòng Kỹ thuật</span></div><em>NGƯỜI PHỤ TRÁCH</em></div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Quản trị workspace Phòng Kỹ thuật</div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Trưởng phòng cũ về làm thành viên, lịch sử giữ nguyên</div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Xem trước ai được thêm, ai mất quyền rồi mới lưu</div>
         </div>
       </div>
       <div class="dtc st" data-st="4:in 5:off">
-        <div class="tx"><div class="lbl">CÔNG VIỆC CỦA TỔ</div><h4>Kết luận thành việc, có người và hạn</h4><p>Sau buổi họp, tổ trưởng giao việc cho từng giáo viên. Mỗi việc nối về buổi họp đã sinh ra nó.</p></div>
+        <div class="tx"><div class="lbl">TÁI CƠ CẤU</div><h4>Chuyển cả một phòng sang khối khác</h4><p>Chuyển Phòng Dữ liệu từ Khối Công nghệ sang Khối Vận hành: quyền được tính lại theo cây, có bản xem trước trước khi lưu.</p></div>
         <div class="mk">
-          <div class="tk"><i class="ck"></i><b>Soạn đề kiểm tra giữa kỳ khối 10</b><span class="av" style="--c:var(--pink)">LA</span><time>05/12</time></div>
-          <div class="tk"><i class="ck"></i><b>Dự giờ, góp ý tiết thao giảng</b><span class="av" style="--c:var(--green)">MI</span><time>08/12</time></div>
-          <div class="tk"><i class="ck"></i><b>Chuyên đề hình học không gian</b><span class="av" style="--c:var(--gold)">HA</span><time>12/12</time></div>
-          <div class="from"><svg class="ic"><use href="#g-meet"/></svg>Xuất phát từ: Sinh hoạt chuyên môn 28/11</div>
+          <div class="li" style="--c:var(--violet)"><span class="ti"><svg class="ic"><use href="#u-team"/></svg></span><div><b>Phòng Dữ liệu</b><span>Đổi đơn vị cha</span></div><em>XEM TRƯỚC</em></div>
+          <div class="mv"><span class="fr">Khối Công nghệ</span><span class="arr">→</span><span class="to">Khối Vận hành</span></div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Giám đốc Khối Vận hành: được quản trị workspace Phòng Dữ liệu</div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Giám đốc Khối Công nghệ: thôi quản trị workspace đó</div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Nhân viên của phòng: không đổi gì</div>
         </div>
       </div>
-      <div class="dtc st" data-st="5:in 6:off">
-        <div class="tx"><div class="lbl">TRANG CHỦ · NHÁNH CỦA TÔI</div><h4>Tổ trưởng và phó hiệu trưởng cùng thấy tiến độ</h4><p>Tổ trưởng theo dõi việc của tổ; phó hiệu trưởng thấy số liệu từng tổ ở Trang chủ mà không cần gọi hỏi.</p></div>
+      <div class="dtc st" data-st="5:in">
+        <div class="tx"><div class="lbl">NGHỈ VIỆC</div><h4>Người đi, dữ liệu ở lại</h4><p>Quản trị ngừng kích hoạt tài khoản: người đó không vào được nữa, còn việc, tài liệu và lịch sử họ để lại vẫn nguyên.</p></div>
         <div class="mk">
-          <div class="bh"><span>NHÁNH CỦA TÔI · PHÂN HIỆU A</span><span class="mh">MINH HỌA</span></div>
-          <div class="bw"><b>Tổ Toán – Tin</b><div class="bar"><i class="s1" style="flex:4">4</i><i class="s2" style="flex:6">6</i><i class="s3" style="flex:11">11</i></div><span class="od">1 quá hạn</span></div>
-          <div class="bw"><b>Tổ Ngữ văn</b><div class="bar"><i class="s1" style="flex:3">3</i><i class="s2" style="flex:5">5</i><i class="s3" style="flex:9">9</i></div><span class="od zero">0 quá hạn</span></div>
-          <div class="bw"><b>Tổ Văn phòng</b><div class="bar"><i class="s1" style="flex:2">2</i><i class="s2" style="flex:3">3</i><i class="s3" style="flex:7">7</i></div><span class="od">2 quá hạn</span></div>
-          <div class="lg"><i class="s1"></i>Chưa làm<i class="s2"></i>Đang làm<i class="s3"></i>Hoàn thành</div>
-        </div>
-      </div>
-      <div class="dtc st" data-st="6:in">
-        <div class="tx"><div class="lbl">KHI GIÁO VIÊN CHUYỂN PHÂN HIỆU</div><h4>Đổi đơn vị trong hồ sơ, quyền đi theo</h4><p>Không phải mời lại, không phải gỡ tay khỏi từng nhóm. Việc cũ ở lại để người kế nhiệm tiếp tục.</p></div>
-        <div class="mk">
-          <div class="li" style="--c:var(--gold)"><span class="av">HA</span><div><b>Hà · Giáo viên Toán</b><span>Đổi đơn vị trong hồ sơ</span></div></div>
-          <div class="mv"><span class="fr">Tổ Toán – Tin · Phân hiệu A</span><span class="arr">→</span><span class="to">Tổ Toán – Tin · Trường chính</span></div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Vào workspace của tổ mới: việc, lịch họp, tài liệu</div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Rời workspace của tổ cũ</div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Việc và tài liệu đã làm ở lại tổ cũ cho người kế nhiệm</div>
+          <div class="li" style="--c:var(--blue)"><span class="av">MI</span><div><b>Minh · Kỹ sư</b><span>Tài khoản ngừng hoạt động</span></div></div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Không vào được tổ chức và workspace nào</div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Việc đang làm giao lại cho người khác</div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Tài liệu, bình luận, lịch sử phụ trách giữ nguyên</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 15 · DEPLOYMENT IN SIX STEPS -->
-  <section class="slide" id="s-deploy" data-chap="CHƯƠNG 03 · TRIỂN KHAI CHO TRƯỜNG HỌC">
-    <div class="ah"><div class="eyebrow dash b">Cách triển khai</div><h2 class="ttl b">Triển khai trong 6 bước</h2><p class="lead b">Dựng một lần theo cơ cấu của trường; sau đó mỗi thay đổi nhân sự chỉ là đổi đơn vị trong hồ sơ.</p></div>
-    <div class="pageno">15</div>
+  <!-- 19 · DEPLOYMENT IN SIX STEPS -->
+  <section data-part="company" class="slide" id="s-cdeploy" data-chap="CHƯƠNG 04 · DOANH NGHIỆP NHIỀU CẤP">
+    <div class="ah"><div class="eyebrow dash b">Cách triển khai</div><h2 class="ttl b">Triển khai trong 6 bước</h2><p class="lead b">Dựng một lần theo sơ đồ tổ chức; sau đó nhân sự cập nhật đơn vị trong hồ sơ là quyền tự theo.</p></div>
+    <div class="pageno">26</div>
     <span class="status live">ĐANG CHẠY</span>
     <div class="dps">
-      <div class="dp" data-st="1:act 2:past"><div class="dh"><span class="no">01</span><b>Tạo tổ chức của trường</b></div><p>Cả trường là một tổ chức. Hiệu trưởng là chủ; cán bộ CNTT hoặc văn thư được giao quyền quản trị.</p><div class="meta"><div><span>Ai làm</span><i>Hiệu trưởng</i></div><div><span data-en="Where">Ở đâu</span><i>Đăng ký · Cài đặt tổ chức</i></div></div></div>
-      <div class="dp" data-st="2:act 3:past"><div class="dh"><span class="no">02</span><b>Dựng cây đơn vị</b></div><p>Trường → trường chính và các phân hiệu → tổ chuyên môn của từng phân hiệu. Mỗi đơn vị có sẵn một workspace.</p><div class="ext">Hoặc nhờ trợ lý AI dựng từ danh sách tổ, qua MCP</div><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cài đặt › Cơ cấu tổ chức</i></div></div></div>
-      <div class="dp" data-st="3:act 4:past"><div class="dh"><span class="no">03</span><b>Gán người phụ trách</b></div><p>Hiệu trưởng ở đơn vị gốc; phó hiệu trưởng ở trường chính và từng phân hiệu; tổ trưởng, tổ phó ở từng tổ.</p><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cơ cấu tổ chức › Cây đơn vị</i></div></div></div>
-      <div class="dp" data-st="4:act 5:past"><div class="dh"><span class="no">04</span><b>Mời giáo viên theo đơn vị</b></div><p>Gửi link mời cho giáo viên; đặt đơn vị trong hồ sơ là họ tự vào workspace của tổ mình.</p><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Thành viên · Hồ sơ</i></div></div></div>
+      <div class="dp" data-st="1:act 2:past"><div class="dh"><span class="no">01</span><b>Tạo tổ chức của công ty</b></div><p>Cả công ty là một tổ chức. Tổng giám đốc là chủ; bộ phận IT hoặc nhân sự được giao quyền quản trị.</p><div class="meta"><div><span>Ai làm</span><i>Tổng giám đốc</i></div><div><span data-en="Where">Ở đâu</span><i>Đăng ký · Cài đặt tổ chức</i></div></div></div>
+      <div class="dp" data-st="2:act 3:past"><div class="dh"><span class="no">02</span><b>Dựng cây đơn vị</b></div><p>Công ty → khối → phòng ban, chi nhánh; sâu bao nhiêu cấp cũng được. Mỗi đơn vị có sẵn một workspace.</p><div class="ext">Hoặc nhờ trợ lý AI dựng từ danh sách đơn vị, qua MCP</div><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cài đặt › Cơ cấu tổ chức</i></div></div></div>
+      <div class="dp" data-st="3:act 4:past"><div class="dh"><span class="no">03</span><b>Gán người phụ trách</b></div><p>Tổng giám đốc ở đơn vị gốc, các Phó tổng là cấp phó; giám đốc khối; trưởng, phó từng phòng.</p><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cơ cấu tổ chức › Cây đơn vị</i></div></div></div>
+      <div class="dp" data-st="4:act 5:past"><div class="dh"><span class="no">04</span><b>Mời nhân viên theo đơn vị</b></div><p>Gửi link mời; nhân sự đặt đơn vị trong hồ sơ, nhân viên tự vào workspace của phòng mình.</p><div class="meta"><div><span>Ai làm</span><i>Nhân sự</i></div><div><span data-en="Where">Ở đâu</span><i>Thành viên · Hồ sơ</i></div></div></div>
       <div class="dp" data-st="5:act 6:past"><div class="dh"><span class="no">05</span><b>Bật liên đới</b></div><p>Bật thêm Phụ trách cấp dưới và Tổng hợp công việc (mặc định tắt). Xem trước ai được thêm quyền rồi mới áp dụng.</p><div class="meta"><div><span>Ai làm</span><i>Chủ hoặc quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cơ cấu tổ chức › Liên đới</i></div></div></div>
-      <div class="dp" data-st="6:act"><div class="dh"><span class="no">06</span><b>Vận hành năm học</b></div><p>Ban hành kế hoạch năm học, lên lịch sinh hoạt chuyên môn 2 tuần một lần, hướng dẫn ngắn cho từng vai trò.</p><div class="meta"><div><span>Ai làm</span><i>Ban giám hiệu · tổ trưởng</i></div><div><span data-en="Where">Ở đâu</span><i>Tài liệu · Cuộc họp · Trang chủ</i></div></div></div>
+      <div class="dp" data-st="6:act"><div class="dh"><span class="no">06</span><b>Dự án và vận hành</b></div><p>Mở workspace riêng cho dự án liên phòng; ban hành quy chế, thông báo theo khối, theo dõi số liệu trên Trang chủ.</p><div class="meta"><div><span>Ai làm</span><i>Ban giám đốc · trưởng phòng</i></div><div><span data-en="Where">Ở đâu</span><i>Workspace · Tài liệu · Trang chủ</i></div></div></div>
     </div>
   </section>
 
-  <!-- 16 · CHAPTER 4 -->
-  <section class="slide" id="s-chap4" data-chap="CHƯƠNG 04 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
+  <!-- 20 · CHAPTER 4 -->
+  <section data-part="commune" class="slide" id="s-commune" data-chap="CHƯƠNG 05 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
     <svg class="chapbg tree3" id="tree4" viewBox="0 0 1600 788" aria-hidden="true"></svg>
     <div class="chap"><div class="glass b"><div>
-      <span class="pill">CHƯƠNG 4</span>
+      <span class="pill" data-n="5">CHƯƠNG 5</span>
       <h2 class="ttl" style="font-size:52px;max-width:880px">Triển khai cho <span class="ink" data-en="communes &amp; wards">xã, phường</span></h2>
       <p class="lead" style="max-width:820px">Chính quyền hai cấp: UBND xã, phường điều hành thẳng các phòng, trường học, trạm y tế và từng thôn, tổ dân phố. Chỉ đạo đi xuống, báo cáo đi lên trên một nền tảng.</p>
     </div></div></div>
   </section>
 
-  <!-- 17 · ONE COMMITTEE, ITS DIVISIONS, EVERY VILLAGE -->
-  <section class="slide" id="s-xorg" data-chap="CHƯƠNG 04 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
+  <!-- 21 · ONE COMMITTEE, ITS DIVISIONS, EVERY VILLAGE -->
+  <section data-part="commune" class="slide" id="s-xorg" data-chap="CHƯƠNG 05 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
     <div class="ah"><div class="eyebrow dash b">Bộ máy</div><h2 class="ttl b">Một UBND, các phòng và từng thôn</h2><p class="lead b">Bộ máy của xã thành cây đơn vị: các phòng, trung tâm và từng thôn, mỗi đơn vị có người phụ trách và workspace riêng.</p></div>
     <div class="pageno">17</div>
     <span class="status live">ĐANG CHẠY</span>
@@ -1024,8 +1141,8 @@ body.fs:not(.awake){cursor:none}
     <div class="prof st" style="top:642px" data-st="5:in"><span class="av">LO</span><b>Long</b><span class="k">TRƯỞNG THÔN MỚI</span><span class="to">Thôn 3</span><span class="arr">→</span><span class="res">Thành quản trị workspace của thôn</span></div>
   </section>
 
-  <!-- 18 · SCHOOLS AND HEALTH IN THE SAME TREE -->
-  <section class="slide" id="s-xsvc" data-chap="CHƯƠNG 04 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
+  <!-- 22 · SCHOOLS AND HEALTH IN THE SAME TREE -->
+  <section data-part="commune" class="slide" id="s-xsvc" data-chap="CHƯƠNG 05 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
     <div class="ah"><div class="eyebrow dash b">Đơn vị sự nghiệp</div><h2 class="ttl b">Trường học, trạm y tế trong cây của xã</h2><p class="lead b">Trường mầm non, tiểu học, THCS và trạm y tế xã đều do UBND xã quản lý. Đưa cả vào cây đơn vị, mỗi nơi giữ workspace riêng.</p></div>
     <div class="pageno">18</div>
     <span class="status live">ĐANG CHẠY</span>
@@ -1034,8 +1151,8 @@ body.fs:not(.awake){cursor:none}
     <div class="prof st" style="padding-left:20px" data-st="4:in"><span class="k">CHUNG MỘT ĐƯỜNG</span><span class="to">Văn bản, kênh thông báo, lời mời họp của xã đến cả giáo viên và nhân viên y tế</span><span class="arr">↑</span><span class="res">Số liệu công việc đi lên</span></div>
   </section>
 
-  <!-- 19 · LINKS: DIRECTION DOWN, REPORTS UP -->
-  <section class="slide fp" id="s-xflow" data-chap="CHƯƠNG 04 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
+  <!-- 23 · LINKS: DIRECTION DOWN, REPORTS UP -->
+  <section data-part="commune" class="slide fp" id="s-xflow" data-chap="CHƯƠNG 05 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
     <div class="ah"><div class="eyebrow dash b">Liên đới</div><h2 class="ttl b">Chỉ đạo đi xuống, báo cáo đi lên</h2><p class="lead b">Năm công tắc liên đới nối UBND với các phòng, trường học, trạm y tế và từng thôn. Với xã, phường, nên bật cả năm.</p></div>
     <div class="pageno">19</div>
     <span class="status live">ĐANG CHẠY</span>
@@ -1096,8 +1213,8 @@ body.fs:not(.awake){cursor:none}
     </div>
   </section>
 
-  <!-- 20 · STORM RESPONSE -->
-  <section class="slide" id="s-storm" data-chap="CHƯƠNG 04 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
+  <!-- 24 · STORM RESPONSE -->
+  <section data-part="commune" class="slide" id="s-storm" data-chap="CHƯƠNG 05 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
     <div class="ah"><div class="eyebrow dash b">Tình huống</div><h2 class="ttl b">Ứng phó bão: từ chỉ đạo đến từng thôn</h2><p class="lead b">Khi có bão, chỉ đạo, phương án, thông báo và việc cần làm đi trên một đường; ai làm gì đều thấy được.</p></div>
     <div class="pageno">20</div>
     <span class="status live">ĐANG CHẠY</span>
@@ -1173,8 +1290,8 @@ body.fs:not(.awake){cursor:none}
     </div>
   </section>
 
-  <!-- 21 · DEPLOYMENT IN SIX STEPS -->
-  <section class="slide" id="s-xdeploy" data-chap="CHƯƠNG 04 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
+  <!-- 25 · DEPLOYMENT IN SIX STEPS -->
+  <section data-part="commune" class="slide" id="s-xdeploy" data-chap="CHƯƠNG 05 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
     <div class="ah"><div class="eyebrow dash b">Cách triển khai</div><h2 class="ttl b">Triển khai trong 6 bước</h2><p class="lead b">Dựng một lần theo bộ máy của xã; khi nhân sự đổi, chỉ cần đổi đơn vị trong hồ sơ hoặc người phụ trách.</p></div>
     <div class="pageno">21</div>
     <span class="status live">ĐANG CHẠY</span>
@@ -1188,39 +1305,39 @@ body.fs:not(.awake){cursor:none}
     </div>
   </section>
 
-  <!-- 22 · CHAPTER 5 -->
-  <section class="slide" id="s-chap5" data-chap="CHƯƠNG 05 · DOANH NGHIỆP NHIỀU CẤP">
-    <svg class="chapbg tree3" id="tree5" viewBox="0 0 1600 788" aria-hidden="true"></svg>
+  <!-- 26 · CHAPTER 3 -->
+  <section data-part="school" class="slide" id="s-school" data-chap="CHƯƠNG 06 · TRIỂN KHAI CHO TRƯỜNG HỌC">
+    <svg class="chapbg tree3" id="tree3" viewBox="0 0 1600 788" aria-hidden="true"></svg>
     <div class="chap"><div class="glass b"><div>
-      <span class="pill">CHƯƠNG 5</span>
-      <h2 class="ttl" style="font-size:52px;max-width:880px"><span data-en="Companies with">Doanh nghiệp</span> <span class="ink" data-en="many levels">nhiều cấp</span></h2>
-      <p class="lead" style="max-width:820px">Khối, phòng ban thành cây đơn vị: chính sách đi xuống, số liệu đi lên; người đến, người đi, cơ cấu đổi mà quyền và dữ liệu không lệch.</p>
+      <span class="pill" data-n="6">CHƯƠNG 6</span>
+      <h2 class="ttl" style="font-size:52px;max-width:880px">Triển khai cho <span class="ink" data-en="a school">trường học</span></h2>
+      <p class="lead" style="max-width:820px">Một trường công nhiều phân hiệu, mỗi phân hiệu có tổ chuyên môn riêng: dựng thành cây đơn vị, văn bản đi xuống, số liệu đi lên.</p>
     </div></div></div>
   </section>
 
-  <!-- 23 · COMPANY, DIVISIONS, DEPARTMENTS -->
-  <section class="slide" id="s-corg" data-chap="CHƯƠNG 05 · DOANH NGHIỆP NHIỀU CẤP">
-    <div class="ah"><div class="eyebrow dash b">Cơ cấu</div><h2 class="ttl b">Công ty, khối, phòng ban</h2><p class="lead b">Sơ đồ tổ chức thành cây đơn vị: mỗi khối, mỗi phòng có người phụ trách và workspace riêng; dự án liên phòng có workspace của dự án.</p></div>
-    <div class="pageno">23</div>
+  <!-- 27 · ONE SCHOOL, MANY CAMPUSES -->
+  <section data-part="school" class="slide" id="s-org" data-chap="CHƯƠNG 06 · TRIỂN KHAI CHO TRƯỜNG HỌC">
+    <div class="ah"><div class="eyebrow dash b">Cơ cấu</div><h2 class="ttl b">Một trường, nhiều phân hiệu, nhiều tổ</h2><p class="lead b">Cơ cấu của trường dựng thành cây đơn vị: mỗi phân hiệu có tổ chuyên môn riêng, mỗi đơn vị có người phụ trách và workspace riêng.</p></div>
+    <div class="pageno">12</div>
     <span class="status live">ĐANG CHẠY</span>
-    <div class="canvas" style="left:64px;width:1472px"><h5>CÂY ĐƠN VỊ · CÔNG TY X</h5></div>
+    <div class="canvas" style="left:64px;width:1472px"><h5>CÂY ĐƠN VỊ · TRƯỜNG THPT X</h5></div>
     <svg class="layer" data-edges></svg>
     <div class="legend st" style="right:80px;top:176px" data-st="4:in"><i><svg class="ic"><use href="#u-ws"/></svg></i><em>Workspace của đơn vị:</em><span data-en="Tasks">Việc</span><span>Cuộc họp</span><span>Tài liệu</span><span>Chat</span></div>
-    <div class="prof st" style="padding-left:20px" data-st="5:in"><span class="k">WORKSPACE DỰ ÁN</span><span class="to">Ra mắt sản phẩm Y</span><span class="arr">←</span><span class="res">Người của Phòng KD Hà Nội, Phòng Sản phẩm, Phòng Kỹ thuật</span></div>
+    <div class="prof st" data-st="5:in"><span class="av">LA</span><b>Lan</b><span class="k">ĐƠN VỊ</span><span class="to">Tổ Toán – Tin · Phân hiệu A</span><span class="arr">→</span><span class="res">Tự vào workspace của tổ</span></div>
   </section>
 
-  <!-- 24 · LINKS: POLICY DOWN, NUMBERS UP -->
-  <section class="slide fp" id="s-cflow" data-chap="CHƯƠNG 05 · DOANH NGHIỆP NHIỀU CẤP">
-    <div class="ah"><div class="eyebrow dash b">Liên đới</div><h2 class="ttl b">Chính sách đi xuống, số liệu đi lên</h2><p class="lead b">Năm công tắc liên đới nối ban giám đốc, các khối và phòng ban. Với doanh nghiệp nhiều cấp, nên bật cả năm.</p></div>
-    <div class="pageno">24</div>
+  <!-- 28 · LINKS: DOCUMENTS DOWN, NUMBERS UP -->
+  <section data-part="school" class="slide fp" id="s-flow" data-chap="CHƯƠNG 06 · TRIỂN KHAI CHO TRƯỜNG HỌC">
+    <div class="ah"><div class="eyebrow dash b">Liên đới</div><h2 class="ttl b">Văn bản đi xuống, số liệu đi lên</h2><p class="lead b">Năm công tắc liên đới nối các đơn vị trong cây. Với một trường nhiều phân hiệu, nên bật cả năm.</p></div>
+    <div class="pageno">13</div>
     <span class="status live">ĐANG CHẠY</span>
-    <div class="canvas" style="left:64px;width:740px"><h5>CÂY ĐƠN VỊ · CÔNG TY X</h5></div>
+    <div class="canvas" style="left:64px;width:740px"><h5>CÂY ĐƠN VỊ · TRƯỜNG THPT X</h5></div>
     <svg class="layer" data-edges></svg>
-    <span class="dirc st" data-st="1:in 2:off">↓ Ban giám đốc, giám đốc khối vào thẳng cấp dưới</span>
-    <span class="dirc st" data-st="2:in 3:off">↓ Quy chế đến mọi khối và phòng ban</span>
-    <span class="dirc st" data-st="3:in 4:off">↓ Bài đăng đến cả Khối Kinh doanh</span>
-    <span class="dirc st" data-st="4:in 5:off">↓ Lời mời đến mọi khối bên dưới</span>
-    <span class="dirc st" data-st="5:in">↑ Số liệu đi lên giám đốc khối</span>
+    <span class="dirc st" data-st="1:in 2:off">↓ Quyền quản trị đi xuống cả nhánh</span>
+    <span class="dirc st" data-st="2:in 3:off">↓ Văn bản đến mọi đơn vị bên dưới</span>
+    <span class="dirc st" data-st="3:in 4:off">↓ Bài đăng đến cả nhánh Phân hiệu A</span>
+    <span class="dirc st" data-st="4:in 5:off">↓ Lời mời đến người của các đơn vị bên dưới</span>
+    <span class="dirc st" data-st="5:in">↑ Số liệu đi lên người phụ trách</span>
     <div class="sw">
       <h5>5 CÔNG TẮC LIÊN ĐỚI · CẤU HÌNH ĐỀ XUẤT</h5>
       <div class="sr" data-k="1"><i class="tg" aria-hidden="true"></i><b>Phụ trách cấp dưới</b><span>Cấp trên vào được workspace của cấp dưới</span></div>
@@ -1232,150 +1349,39 @@ body.fs:not(.awake){cursor:none}
         <div class="exc st" data-st="1:in 2:off" style="--c:var(--gold)">
           <div class="lbl"><span>VÍ DỤ · PHỤ TRÁCH CẤP DƯỚI</span></div>
           <b class="t">Ai vào được workspace nào</b>
-          <div class="kv"><span>Tổng giám đốc, các Phó tổng</span><b>Mọi khối và phòng ban</b><span>Giám đốc Khối Kinh doanh</span><b>3 phòng của Khối Kinh doanh</b></div>
-          <p class="nt">Vào với quyền quản trị, không cần là thành viên của từng đơn vị.</p>
+          <div class="kv"><span>Hiệu trưởng</span><b>Mọi phân hiệu và mọi tổ</b><span>Phó hiệu trưởng Phân hiệu A</span><b>3 tổ của Phân hiệu A</b></div>
+          <p class="nt">Vào với quyền quản trị, không cần là thành viên của tổ.</p>
         </div>
         <div class="exc st" data-st="2:in 3:off" style="--c:var(--teal)">
           <div class="lbl"><span>VÍ DỤ · BAN HÀNH TÀI LIỆU</span></div>
-          <div class="li"><span class="ti"><svg class="ic"><use href="#g-doc"/></svg></span><div><b>Quy chế lương thưởng 2027</b><span>Công ty X ban hành · mức Xem</span></div></div>
-          <div class="kv"><span>Đến</span><b>3 khối và 9 phòng ban</b><span>Hiện ở</span><b>Tài liệu › Từ cấp trên · Trang chủ</b></div>
+          <div class="li"><span class="ti"><svg class="ic"><use href="#g-doc"/></svg></span><div><b>Kế hoạch năm học 2026–2027</b><span>Trường THPT X ban hành · mức Xem</span></div></div>
+          <div class="kv"><span>Đến</span><b>3 đơn vị và 9 tổ bên dưới</b><span>Hiện ở</span><b>Tài liệu › Từ cấp trên · Trang chủ</b></div>
         </div>
         <div class="exc st" data-st="3:in 4:off" style="--c:var(--blue)">
-          <div class="lbl"><span>VÍ DỤ · KÊNH THÔNG BÁO</span><span>KHỐI KINH DOANH</span></div>
-          <div class="msg"><span class="av">GD</span><div><b>Giám đốc Khối Kinh doanh</b><p>Chính sách giá quý I áp dụng từ 01/01. Các phòng cập nhật báo giá trước thứ Sáu.</p></div></div>
-          <p class="nt">Người phụ trách và người được chỉ định đăng; mọi người nhận thông báo đẩy trên điện thoại.</p>
+          <div class="lbl"><span>VÍ DỤ · KÊNH THÔNG BÁO</span><span>PHÂN HIỆU A</span></div>
+          <div class="msg"><span class="av">PH</span><div><b>Phó hiệu trưởng</b><p>Lịch kiểm tra giữa kỳ I đã cập nhật. Các tổ phân công coi thi trước thứ Sáu.</p></div></div>
+          <p class="nt">Chỉ người phụ trách đăng; cả nhánh đọc trên web, máy tính và điện thoại.</p>
         </div>
         <div class="exc st" data-st="4:in 5:off" style="--c:var(--violet)">
           <div class="lbl"><span>VÍ DỤ · MỜI HỌP TRONG NHÁNH</span></div>
-          <div class="li"><span class="ti"><svg class="ic"><use href="#g-cal"/></svg></span><div><b>Họp toàn công ty cuối năm</b><span>Chủ trì: Tổng giám đốc · 15:00 thứ Sáu</span></div></div>
-          <div class="inv"><span>Mời cả đơn vị</span><i>Khối Kinh doanh</i><i>Khối Vận hành</i><i>Khối Công nghệ</i></div>
+          <div class="li"><span class="ti"><svg class="ic"><use href="#g-cal"/></svg></span><div><b>Họp Hội đồng sư phạm tháng 12</b><span>Chủ trì: Hiệu trưởng · 07:30 thứ Hai</span></div></div>
+          <div class="inv"><span>Mời cả đơn vị</span><i>Trường chính</i><i>Phân hiệu A</i><i>Phân hiệu B</i></div>
           <p class="nt">Mời thẳng người của cấp trên và cấp dưới, không cần gửi link mời.</p>
         </div>
         <div class="exc st" data-st="5:in" style="--c:var(--green)">
           <div class="lbl"><span>VÍ DỤ · TỔNG HỢP CÔNG VIỆC</span><span class="mh">MINH HỌA</span></div>
-          <b class="t">Giám đốc Khối Công nghệ thấy số liệu từng phòng</b>
+          <b class="t">Phó hiệu trưởng Phân hiệu A thấy số liệu từng tổ</b>
           <table class="rt"><thead><tr><th>Đơn vị</th><th>Chưa làm</th><th>Đang làm</th><th>Hoàn thành</th><th>Quá hạn</th></tr></thead>
-            <tbody><tr><td>Phòng Sản phẩm</td><td>12</td><td>9</td><td>40</td><td class="od">2</td></tr><tr><td>Phòng Kỹ thuật</td><td>18</td><td>15</td><td>63</td><td class="od">4</td></tr><tr><td>Phòng Dữ liệu</td><td>6</td><td>4</td><td>22</td><td>0</td></tr></tbody></table>
+            <tbody><tr><td>Tổ Toán – Tin</td><td>4</td><td>6</td><td>11</td><td class="od">1</td></tr><tr><td>Tổ Ngữ văn</td><td>3</td><td>5</td><td>9</td><td>0</td></tr><tr><td>Tổ Văn phòng</td><td>2</td><td>3</td><td>7</td><td class="od">2</td></tr></tbody></table>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 25 · PEOPLE COME AND GO, THE STRUCTURE CHANGES -->
-  <section class="slide" id="s-life" data-chap="CHƯƠNG 05 · DOANH NGHIỆP NHIỀU CẤP">
-    <div class="ah"><div class="eyebrow dash b">Vòng đời nhân sự</div><h2 class="ttl b">Người đến, người đi, cơ cấu đổi</h2><p class="lead b">Mỗi thay đổi nhân sự là một thao tác trên cây đơn vị; quyền tự đi theo và dữ liệu không mất.</p></div>
-    <div class="pageno">25</div>
-    <span class="status live">ĐANG CHẠY</span>
-    <svg class="layer" aria-hidden="true">
-      <path class="cx" data-st="2:hl" d="M328 228H363M357 222L363 228L357 234"/>
-      <path class="cx" data-st="3:hl" d="M631 228H666M660 222L666 228L660 234"/>
-      <path class="cx" data-st="4:hl" d="M934 228H969M963 222L969 228L963 234"/>
-      <path class="cx" data-st="5:hl" d="M1237 228H1272M1266 222L1272 228L1266 234"/>
-    </svg>
-    <div class="stn" style="left:194px" data-st="1:act 2:past"><span class="n">1</span><div><b>Vào làm</b><span>Hồ sơ · Đơn vị</span></div></div>
-    <div class="stn" style="left:497px" data-st="2:act 3:past"><span class="n">2</span><div><b>Chuyển phòng</b><span>Hồ sơ · Đơn vị</span></div></div>
-    <div class="stn" style="left:800px" data-st="3:act 4:past"><span class="n">3</span><div><b>Lên quản lý</b><span>Cây đơn vị · Người phụ trách</span></div></div>
-    <div class="stn" style="left:1103px" data-st="4:act 5:past"><span class="n">4</span><div><b>Tái cơ cấu</b><span>Cây đơn vị · Xem trước</span></div></div>
-    <div class="stn" style="left:1406px" data-st="5:act"><span class="n">5</span><div><b>Nghỉ việc</b><span>Thành viên · Ngừng hoạt động</span></div></div>
-    <span class="el in" style="left:800px;top:284px">Mọi thay đổi đều ghi vào nhật ký kiểm toán</span>
-    <div class="dt">
-      <div class="dtc st" data-st="1:in 2:off">
-        <div class="tx"><div class="lbl">HỒ SƠ · ĐƠN VỊ</div><h4>Ngày đầu đã đúng chỗ</h4><p>Nhân sự đặt đơn vị trong hồ sơ: nhân viên mới tự vào workspace của phòng, thấy ngay quy chế và thông báo từ cấp trên.</p></div>
-        <div class="mk">
-          <div class="li" style="--c:var(--pink)"><span class="av">AN</span><div><b>An · Nhân viên kinh doanh</b><span>Đơn vị: Phòng KD Hà Nội</span></div><em>NGÀY ĐẦU</em></div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Vào workspace Phòng KD Hà Nội: việc, lịch họp, tài liệu</div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Từ cấp trên: Quy chế lương thưởng 2027, Sổ tay nhân viên</div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Kênh thông báo của công ty và của Khối Kinh doanh</div>
-        </div>
-      </div>
-      <div class="dtc st" data-st="2:in 3:off">
-        <div class="tx"><div class="lbl">CHUYỂN PHÒNG</div><h4>Đổi đơn vị trong hồ sơ, quyền đi theo</h4><p>Không phải mời lại, không phải gỡ tay khỏi từng nhóm. Việc cũ ở lại để người kế nhiệm tiếp tục.</p></div>
-        <div class="mk">
-          <div class="li" style="--c:var(--gold)"><span class="av">MA</span><div><b>Mai · Nhân viên kinh doanh</b><span>Đổi đơn vị trong hồ sơ</span></div></div>
-          <div class="mv"><span class="fr">Phòng KD Hà Nội</span><span class="arr">→</span><span class="to">Chăm sóc khách hàng</span></div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Vào workspace của phòng mới: việc, lịch họp, tài liệu</div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Rời workspace của phòng cũ</div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Việc và tài liệu đã làm ở lại phòng cũ cho người kế nhiệm</div>
-        </div>
-      </div>
-      <div class="dtc st" data-st="3:in 4:off">
-        <div class="tx"><div class="lbl">LÊN QUẢN LÝ</div><h4>Bổ nhiệm trưởng phòng mới</h4><p>Đổi người phụ trách của đơn vị: người mới thành quản trị workspace của phòng, người cũ trở lại là thành viên.</p></div>
-        <div class="mk">
-          <div class="li" style="--c:var(--green)"><span class="av">NA</span><div><b>Nam · Trưởng phòng mới</b><span>Phòng Kỹ thuật</span></div><em>NGƯỜI PHỤ TRÁCH</em></div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Quản trị workspace Phòng Kỹ thuật</div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Trưởng phòng cũ về làm thành viên, lịch sử giữ nguyên</div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Xem trước ai được thêm, ai mất quyền rồi mới lưu</div>
-        </div>
-      </div>
-      <div class="dtc st" data-st="4:in 5:off">
-        <div class="tx"><div class="lbl">TÁI CƠ CẤU</div><h4>Chuyển cả một phòng sang khối khác</h4><p>Chuyển Phòng Dữ liệu từ Khối Công nghệ sang Khối Vận hành: quyền được tính lại theo cây, có bản xem trước trước khi lưu.</p></div>
-        <div class="mk">
-          <div class="li" style="--c:var(--violet)"><span class="ti"><svg class="ic"><use href="#u-team"/></svg></span><div><b>Phòng Dữ liệu</b><span>Đổi đơn vị cha</span></div><em>XEM TRƯỚC</em></div>
-          <div class="mv"><span class="fr">Khối Công nghệ</span><span class="arr">→</span><span class="to">Khối Vận hành</span></div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Giám đốc Khối Vận hành: được quản trị workspace Phòng Dữ liệu</div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Giám đốc Khối Công nghệ: thôi quản trị workspace đó</div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Nhân viên của phòng: không đổi gì</div>
-        </div>
-      </div>
-      <div class="dtc st" data-st="5:in">
-        <div class="tx"><div class="lbl">NGHỈ VIỆC</div><h4>Người đi, dữ liệu ở lại</h4><p>Quản trị ngừng kích hoạt tài khoản: người đó không vào được nữa, còn việc, tài liệu và lịch sử họ để lại vẫn nguyên.</p></div>
-        <div class="mk">
-          <div class="li" style="--c:var(--blue)"><span class="av">MI</span><div><b>Minh · Kỹ sư</b><span>Tài khoản ngừng hoạt động</span></div></div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Không vào được tổ chức và workspace nào</div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Việc đang làm giao lại cho người khác</div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Tài liệu, bình luận, lịch sử phụ trách giữ nguyên</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 26 · DEPLOYMENT IN SIX STEPS -->
-  <section class="slide" id="s-cdeploy" data-chap="CHƯƠNG 05 · DOANH NGHIỆP NHIỀU CẤP">
-    <div class="ah"><div class="eyebrow dash b">Cách triển khai</div><h2 class="ttl b">Triển khai trong 6 bước</h2><p class="lead b">Dựng một lần theo sơ đồ tổ chức; sau đó nhân sự cập nhật đơn vị trong hồ sơ là quyền tự theo.</p></div>
-    <div class="pageno">26</div>
-    <span class="status live">ĐANG CHẠY</span>
-    <div class="dps">
-      <div class="dp" data-st="1:act 2:past"><div class="dh"><span class="no">01</span><b>Tạo tổ chức của công ty</b></div><p>Cả công ty là một tổ chức. Tổng giám đốc là chủ; bộ phận IT hoặc nhân sự được giao quyền quản trị.</p><div class="meta"><div><span>Ai làm</span><i>Tổng giám đốc</i></div><div><span data-en="Where">Ở đâu</span><i>Đăng ký · Cài đặt tổ chức</i></div></div></div>
-      <div class="dp" data-st="2:act 3:past"><div class="dh"><span class="no">02</span><b>Dựng cây đơn vị</b></div><p>Công ty → khối → phòng ban, chi nhánh; sâu bao nhiêu cấp cũng được. Mỗi đơn vị có sẵn một workspace.</p><div class="ext">Hoặc nhờ trợ lý AI dựng từ danh sách đơn vị, qua MCP</div><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cài đặt › Cơ cấu tổ chức</i></div></div></div>
-      <div class="dp" data-st="3:act 4:past"><div class="dh"><span class="no">03</span><b>Gán người phụ trách</b></div><p>Tổng giám đốc ở đơn vị gốc, các Phó tổng là cấp phó; giám đốc khối; trưởng, phó từng phòng.</p><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cơ cấu tổ chức › Cây đơn vị</i></div></div></div>
-      <div class="dp" data-st="4:act 5:past"><div class="dh"><span class="no">04</span><b>Mời nhân viên theo đơn vị</b></div><p>Gửi link mời; nhân sự đặt đơn vị trong hồ sơ, nhân viên tự vào workspace của phòng mình.</p><div class="meta"><div><span>Ai làm</span><i>Nhân sự</i></div><div><span data-en="Where">Ở đâu</span><i>Thành viên · Hồ sơ</i></div></div></div>
-      <div class="dp" data-st="5:act 6:past"><div class="dh"><span class="no">05</span><b>Bật liên đới</b></div><p>Bật thêm Phụ trách cấp dưới và Tổng hợp công việc (mặc định tắt). Xem trước ai được thêm quyền rồi mới áp dụng.</p><div class="meta"><div><span>Ai làm</span><i>Chủ hoặc quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cơ cấu tổ chức › Liên đới</i></div></div></div>
-      <div class="dp" data-st="6:act"><div class="dh"><span class="no">06</span><b>Dự án và vận hành</b></div><p>Mở workspace riêng cho dự án liên phòng; ban hành quy chế, thông báo theo khối, theo dõi số liệu trên Trang chủ.</p><div class="meta"><div><span>Ai làm</span><i>Ban giám đốc · trưởng phòng</i></div><div><span data-en="Where">Ở đâu</span><i>Workspace · Tài liệu · Trang chủ</i></div></div></div>
-    </div>
-  </section>
-
-  <!-- 27 · CHAPTER 6 -->
-  <section class="slide" id="s-chap6" data-chap="CHƯƠNG 06 · DOANH NGHIỆP NHỎ">
-    <svg class="chapbg tree3" id="tree6" viewBox="0 0 1600 788" aria-hidden="true"></svg>
-    <div class="chap"><div class="glass b"><div>
-      <span class="pill">CHƯƠNG 6</span>
-      <h2 class="ttl" style="font-size:52px;max-width:880px"><span data-en="Small">Doanh nghiệp</span> <span class="ink" data-en="businesses">nhỏ</span></h2>
-      <p class="lead" style="max-width:820px">Vài chục người, chưa cần cây đơn vị: một tổ chức, vài workspace là đủ để trò chuyện, giao việc, họp và làm tài liệu ở một nơi.</p>
-    </div></div></div>
-  </section>
-
-  <!-- 28 · ONE ORGANIZATION, A FEW WORKSPACES -->
-  <section class="slide" id="s-sorg" data-chap="CHƯƠNG 06 · DOANH NGHIỆP NHỎ">
-    <div class="ah"><div class="eyebrow dash b">Cơ cấu gọn</div><h2 class="ttl b">Một tổ chức, vài workspace</h2><p class="lead b">Không cần dựng cây: mời người vào workspace là làm việc được ngay. Khi công ty lớn hơn, bật cây đơn vị và gắn các workspace sẵn có vào.</p></div>
-    <div class="pageno">28</div>
-    <span class="status live">ĐANG CHẠY</span>
-    <div class="canvas" style="left:64px;width:1472px"><h5>TỔ CHỨC · CÔNG TY Y · 15 NGƯỜI</h5></div>
-    <svg class="layer" data-edges>
-      <path class="e3" data-st="2:in" d="M800 264V308"/>
-      <path class="e3" data-st="3:in" d="M800 286H340V308"/>
-      <path class="e3" data-st="3:in" d="M800 286H1260V308"/>
-    </svg>
-    <div class="un st" style="left:800px;top:236px;width:400px;--c:var(--teal)" data-st="1:in"><span class="ti"><svg class="ic"><use href="#u-office"/></svg></span><div><b>Công ty Y</b><span class="ro">Chủ: Giám đốc · Quản trị: 1 người</span></div></div>
-    <div class="wsc st" style="left:600px;--c:var(--teal)" data-st="2:in"><div class="wh"><span class="ti"><svg class="ic"><use href="#u-ws"/></svg></span><div><b>Toàn công ty</b><span>Mọi người · 15 người</span></div></div><div class="mods"><i data-en="Tasks">Việc</i><i>Cuộc họp</i><i>Tài liệu</i><i>Chat</i></div><div class="avs"><span class="av" style="--c:var(--pink)">LA</span><span class="av" style="--c:var(--green)">MI</span><span class="av" style="--c:var(--gold)">AN</span><span class="av more">+12</span></div><div class="unitg st" data-st="5:in">Vẫn là workspace chung của cả công ty</div></div>
-    <div class="wsc st" style="left:140px;--c:var(--blue)" data-st="3:in"><div class="wh"><span class="ti"><svg class="ic"><use href="#u-ws"/></svg></span><div><b>Kinh doanh</b><span>6 người</span></div></div><div class="mods"><i data-en="Tasks">Việc</i><i>Cuộc họp</i><i>Tài liệu</i><i>Chat</i></div><div class="avs"><span class="av" style="--c:var(--pink)">LA</span><span class="av" style="--c:var(--gold)">AN</span><span class="av more">+4</span></div><div class="unitg st" data-st="5:in">→ Gắn vào đơn vị Phòng Kinh doanh</div></div>
-    <div class="wsc st" style="left:1060px;--c:var(--violet)" data-st="3:in"><div class="wh"><span class="ti"><svg class="ic"><use href="#u-ws"/></svg></span><div><b>Kỹ thuật</b><span>8 người</span></div></div><div class="mods"><i data-en="Tasks">Việc</i><i>Cuộc họp</i><i>Tài liệu</i><i>Chat</i></div><div class="avs"><span class="av" style="--c:var(--green)">MI</span><span class="av" style="--c:var(--blue)">NA</span><span class="av more">+6</span></div><div class="unitg st" data-st="5:in">→ Gắn vào đơn vị Phòng Kỹ thuật</div></div>
-    <div class="roles st" data-st="4:in"><span class="k">PHÂN QUYỀN</span><span><b data-en="Owner">Chủ</b> toàn quyền tổ chức</span><span><b data-en="Admin">Quản trị</b> quản lý thành viên, workspace</span><span><b data-en="Member">Thành viên</b> làm việc trong workspace được mời</span></div>
-  </section>
-
-  <!-- 29 · A DAY IN A SMALL TEAM -->
-  <section class="slide" id="s-sday" data-chap="CHƯƠNG 06 · DOANH NGHIỆP NHỎ">
-    <div class="ah"><div class="eyebrow dash b">Một ngày làm việc</div><h2 class="ttl b">Một ngày của nhóm nhỏ</h2><p class="lead b">Chat, việc, họp với khách, báo giá và câu hỏi cho AI đều trong một ứng dụng, không phải nhảy qua lại giữa năm công cụ.</p></div>
-    <div class="pageno">29</div>
+  <!-- 29 · A SUBJECT TEAM'S CYCLE -->
+  <section data-part="school" class="slide" id="s-cycle" data-chap="CHƯƠNG 06 · TRIỂN KHAI CHO TRƯỜNG HỌC">
+    <div class="ah"><div class="eyebrow dash b">Tổ chuyên môn</div><h2 class="ttl b">Một chu kỳ của tổ chuyên môn</h2><p class="lead b">Từ chỉ đạo của trường đến tiến độ của từng giáo viên, ở một nơi, mỗi hai tuần.</p></div>
+    <div class="pageno">14</div>
     <span class="status live">ĐANG CHẠY</span>
     <svg class="layer" aria-hidden="true">
       <path class="cx" data-st="2:hl" d="M328 228H363M357 222L363 228L357 234"/>
@@ -1385,72 +1391,87 @@ body.fs:not(.awake){cursor:none}
       <path class="loop" d="M1406 258V284H194V262"/>
       <path class="loophd" d="M188 268L194 262L200 268"/>
     </svg>
-    <div class="stn" style="left:194px" data-st="1:act 2:past"><span class="n">1</span><div><b>Đầu ngày</b><span data-en="Home">Trang chủ</span></div></div>
-    <div class="stn" style="left:497px" data-st="2:act 3:past"><span class="n">2</span><div><b>Trao đổi</b><span>UniChat · gọi thoại, video</span></div></div>
-    <div class="stn" style="left:800px" data-st="3:act 4:past"><span class="n">3</span><div><b>Họp với khách</b><span>Cuộc họp · link mời</span></div></div>
-    <div class="stn" style="left:1103px" data-st="4:act 5:past"><span class="n">4</span><div><b>Báo giá, gửi thư</b><span>uniOffice · Email Hub</span></div></div>
-    <div class="stn" style="left:1406px" data-st="5:act"><span class="n">5</span><div><b>Hỏi Mind</b><span>Trả lời có trích dẫn</span></div></div>
-    <span class="el in" style="left:800px;top:284px">Ngày mai mọi thứ vẫn ở đó, tìm lại được</span>
+    <div class="stn" style="left:194px" data-st="1:act 2:past"><span class="n">1</span><div><b>Nhận chỉ đạo</b><span>Trang chủ · Từ cấp trên</span></div></div>
+    <div class="stn" style="left:497px" data-st="2:act 3:past"><span class="n">2</span><div><b>Lập kế hoạch tổ</b><span>Tài liệu · uniOffice</span></div></div>
+    <div class="stn" style="left:800px" data-st="3:act 4:past"><span class="n">3</span><div><b>Sinh hoạt chuyên môn</b><span>Cuộc họp · Lịch</span></div></div>
+    <div class="stn" style="left:1103px" data-st="4:act 5:past"><span class="n">4</span><div><b>Giao việc</b><span>Công việc</span></div></div>
+    <div class="stn" style="left:1406px" data-st="5:act 6:past"><span class="n">5</span><div><b>Theo dõi tiến độ</b><span>Trang chủ · Nhánh của tôi</span></div></div>
+    <span class="el in" style="left:800px;top:284px">2 tuần sau, chu kỳ mới</span>
     <div class="dt">
       <div class="dtc st" data-st="1:in 2:off">
-        <div class="tx"><div class="lbl">TRANG CHỦ</div><h4>Biết ngay hôm nay làm gì</h4><p>Trang chủ cho thấy việc của tôi, lịch hôm nay và điều cần làm ngay, không phải lục lại nhóm chat.</p></div>
+        <div class="tx"><div class="lbl">TRANG CHỦ · TỪ CẤP TRÊN</div><h4>Nhận chỉ đạo ngay trên Trang chủ</h4><p>Văn bản trường ban hành, thông báo của phân hiệu và lời mời họp của cấp trên về một chỗ, không trôi trong nhóm chat.</p></div>
         <div class="mk">
-          <div class="li" style="--c:var(--green)"><span class="ti"><svg class="ic"><use href="#g-task"/></svg></span><div><b>Gửi báo giá cho khách A</b><span>Kinh doanh · hạn hôm nay</span></div><em>VIỆC CỦA TÔI</em></div>
-          <div class="li" style="--c:var(--violet)"><span class="ti"><svg class="ic"><use href="#g-meet"/></svg></span><div><b>Demo sản phẩm cho khách A</b><span>10:00 · họp video</span></div><em>LỊCH HÔM NAY</em></div>
-          <div class="li" style="--c:var(--blue)"><span class="ti"><svg class="ic"><use href="#g-task"/></svg></span><div><b>Duyệt thiết kế trang chủ</b><span>Kỹ thuật · chờ bạn duyệt</span></div><em>VIỆC CỦA TÔI</em></div>
+          <div class="li" style="--c:var(--teal)"><span class="ti"><svg class="ic"><use href="#g-doc"/></svg></span><div><b>Kế hoạch năm học 2026–2027</b><span>Trường THPT X · ban hành</span></div><em>VĂN BẢN</em></div>
+          <div class="li" style="--c:var(--blue)"><span class="ti"><svg class="ic"><use href="#g-mega"/></svg></span><div><b>Lịch kiểm tra giữa kỳ I</b><span>Kênh thông báo · Phân hiệu A</span></div><em>THÔNG BÁO</em></div>
+          <div class="li" style="--c:var(--violet)"><span class="ti"><svg class="ic"><use href="#g-cal"/></svg></span><div><b>Họp Hội đồng sư phạm tháng 12</b><span>Lời mời từ Trường THPT X</span></div><em>LỜI MỜI</em></div>
         </div>
       </div>
       <div class="dtc st" data-st="2:in 3:off">
-        <div class="tx"><div class="lbl">UNICHAT · WEB, MÁY TÍNH, ĐIỆN THOẠI</div><h4>Trao đổi xong là thành việc</h4><p>Nhắn tin, gọi thoại, gọi video ngay trong UniWork. Tin nhắn nào cần làm thì tạo thành việc ngay từ tin đó.</p></div>
+        <div class="tx"><div class="lbl">TÀI LIỆU CỦA TỔ · UNIOFFICE</div><h4>Lập kế hoạch tổ, có lịch sử phiên bản</h4><p>Tổ trưởng soạn kế hoạch tháng, học kỳ ngay trong tài liệu của tổ; mở bằng uniOffice trên web hoặc máy tính, cả tổ góp ý bằng bình luận.</p></div>
         <div class="mk">
-          <div class="msg"><span class="av">LA</span><div><b>Lan · #Kinh doanh</b><p>Khách A muốn xem bản demo trước 10h và cần báo giá trong hôm nay nhé.</p></div></div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Tạo việc từ tin nhắn, có gợi ý bằng AI</div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Bắt kịp nhanh: AI tóm tắt các tin chưa đọc</div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Gọi thoại, video ngay trong cuộc trò chuyện</div>
+          <div class="li" style="--c:var(--gold)"><span class="ti"><svg class="ic"><use href="#g-doc"/></svg></span><div><b>Kế hoạch tổ Toán – Tin · Học kỳ I.docx</b><span>Tài liệu › Tổ Toán – Tin</span></div><em>UNIOFFICE</em></div>
+          <div class="vr cur"><span>Phiên bản 3</span><b>Tổ trưởng</b><time>18/11</time></div>
+          <div class="vr"><span>Phiên bản 2</span><b>Tổ phó</b><time>15/11</time></div>
+          <div class="vr"><span>Phiên bản 1</span><b>Tổ trưởng</b><time>10/11</time></div>
         </div>
       </div>
       <div class="dtc st" data-st="3:in 4:off">
-        <div class="tx"><div class="lbl">CUỘC HỌP · LINK MỜI</div><h4>Họp với khách, không cần tài khoản</h4><p>Gửi link cho khách: họ vào phòng họp ở chế độ khách. Cuộc họp nằm trong workspace của nhóm, xem lại được về sau.</p></div>
+        <div class="tx"><div class="lbl">CUỘC HỌP · LỊCH CỦA TỔ</div><h4>Sinh hoạt chuyên môn, ít nhất 2 tuần một lần</h4><p>Họp trực tiếp hoặc họp video ngay trong workspace của tổ. Biên bản và việc cần làm có thể do Thư ký Mind ghi.</p><div class="src">Điều lệ trường trung học · Thông tư 32/2020/TT-BGDĐT, Điều 14</div></div>
         <div class="mk">
-          <div class="li" style="--c:var(--violet)"><span class="ti"><svg class="ic"><use href="#g-meet"/></svg></span><div><b>Demo sản phẩm cho khách A</b><span>10:00 · 2 người của khách vào bằng link</span></div><em>LINK MỜI</em></div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Họp video ngay trên trình duyệt, có ghi hình</div>
+          <div class="li" style="--c:var(--violet)"><span class="ti"><svg class="ic"><use href="#g-meet"/></svg></span><div><b>Sinh hoạt chuyên môn tổ Toán – Tin</b><span>Thứ Năm 14:00 · trực tiếp hoặc họp video</span></div><em>9 GIÁO VIÊN</em></div>
+          <div class="avs"><span class="av" style="--c:var(--pink)">LA</span><span class="av" style="--c:var(--green)">MI</span><span class="av" style="--c:var(--gold)">HA</span><span class="av more">+6</span></div>
           <div class="mb"><span class="mind" style="--ms:34px"><svg><use href="#mindmark"/></svg></span><div><b>Thư ký Mind</b><span>Ghi biên bản và việc cần làm sau buổi họp</span></div></div>
         </div>
       </div>
       <div class="dtc st" data-st="4:in 5:off">
-        <div class="tx"><div class="lbl">UNIOFFICE · EMAIL HUB</div><h4>Báo giá soạn và gửi ngay tại chỗ</h4><p>Mở bảng tính, văn bản bằng uniOffice trên web hoặc máy tính; trả lời thư khách từ hộp thư đã kết nối.</p></div>
+        <div class="tx"><div class="lbl">CÔNG VIỆC CỦA TỔ</div><h4>Kết luận thành việc, có người và hạn</h4><p>Sau buổi họp, tổ trưởng giao việc cho từng giáo viên. Mỗi việc nối về buổi họp đã sinh ra nó.</p></div>
         <div class="mk">
-          <div class="li" style="--c:var(--gold)"><span class="ti"><svg class="ic"><use href="#g-doc"/></svg></span><div><b>Báo giá khách A.xlsx</b><span>Tài liệu › Kinh doanh · có lịch sử phiên bản</span></div><em>UNIOFFICE</em></div>
-          <div class="li" style="--c:var(--blue)"><span class="ti"><svg class="ic"><use href="#g-chat"/></svg></span><div><b>Re: Báo giá gói Pro cho khách A</b><span>Email Hub · hộp thư đã kết nối</span></div><em>EMAIL</em></div>
-          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Đánh dấu xong việc "Gửi báo giá cho khách A"</div>
+          <div class="tk"><i class="ck"></i><b>Soạn đề kiểm tra giữa kỳ khối 10</b><span class="av" style="--c:var(--pink)">LA</span><time>05/12</time></div>
+          <div class="tk"><i class="ck"></i><b>Dự giờ, góp ý tiết thao giảng</b><span class="av" style="--c:var(--green)">MI</span><time>08/12</time></div>
+          <div class="tk"><i class="ck"></i><b>Chuyên đề hình học không gian</b><span class="av" style="--c:var(--gold)">HA</span><time>12/12</time></div>
+          <div class="from"><svg class="ic"><use href="#g-meet"/></svg>Xuất phát từ: Sinh hoạt chuyên môn 28/11</div>
         </div>
       </div>
-      <div class="dtc st" data-st="5:in">
-        <div class="tx"><div class="lbl">MIND · CHỈ ĐỌC, CÓ TRÍCH DẪN</div><h4>Hỏi bằng câu thường, trả lời có nguồn</h4><p>Mind trả lời từ dữ liệu bạn được xem trong UniWork. Mỗi ý có trích dẫn để mở lại bản gốc; Mind chỉ đọc, không tự sửa gì.</p></div>
+      <div class="dtc st" data-st="5:in 6:off">
+        <div class="tx"><div class="lbl">TRANG CHỦ · NHÁNH CỦA TÔI</div><h4>Tổ trưởng và phó hiệu trưởng cùng thấy tiến độ</h4><p>Tổ trưởng theo dõi việc của tổ; phó hiệu trưởng thấy số liệu từng tổ ở Trang chủ mà không cần gọi hỏi.</p></div>
         <div class="mk">
-          <div class="ask"><span class="av">AN</span><p>Việc báo giá cho khách A đang thế nào?</p></div>
-          <div class="ans"><div class="hd"><span class="mind"><svg><use href="#mindmark"/></svg></span>Mind trả lời</div><p><mark>Gửi báo giá cho khách A</mark>: An phụ trách, đang làm, hạn hôm nay. Bản mới nhất là Báo giá khách A.xlsx, sửa lúc 11:20.</p><div class="cites"><span>Gửi báo giá cho khách A</span><span>Báo giá khách A.xlsx</span></div></div>
+          <div class="bh"><span>NHÁNH CỦA TÔI · PHÂN HIỆU A</span><span class="mh">MINH HỌA</span></div>
+          <div class="bw"><b>Tổ Toán – Tin</b><div class="bar"><i class="s1" style="flex:4">4</i><i class="s2" style="flex:6">6</i><i class="s3" style="flex:11">11</i></div><span class="od">1 quá hạn</span></div>
+          <div class="bw"><b>Tổ Ngữ văn</b><div class="bar"><i class="s1" style="flex:3">3</i><i class="s2" style="flex:5">5</i><i class="s3" style="flex:9">9</i></div><span class="od zero">0 quá hạn</span></div>
+          <div class="bw"><b>Tổ Văn phòng</b><div class="bar"><i class="s1" style="flex:2">2</i><i class="s2" style="flex:3">3</i><i class="s3" style="flex:7">7</i></div><span class="od">2 quá hạn</span></div>
+          <div class="lg"><i class="s1"></i>Chưa làm<i class="s2"></i>Đang làm<i class="s3"></i>Hoàn thành</div>
+        </div>
+      </div>
+      <div class="dtc st" data-st="6:in">
+        <div class="tx"><div class="lbl">KHI GIÁO VIÊN CHUYỂN PHÂN HIỆU</div><h4>Đổi đơn vị trong hồ sơ, quyền đi theo</h4><p>Không phải mời lại, không phải gỡ tay khỏi từng nhóm. Việc cũ ở lại để người kế nhiệm tiếp tục.</p></div>
+        <div class="mk">
+          <div class="li" style="--c:var(--gold)"><span class="av">HA</span><div><b>Hà · Giáo viên Toán</b><span>Đổi đơn vị trong hồ sơ</span></div></div>
+          <div class="mv"><span class="fr">Tổ Toán – Tin · Phân hiệu A</span><span class="arr">→</span><span class="to">Tổ Toán – Tin · Trường chính</span></div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Vào workspace của tổ mới: việc, lịch họp, tài liệu</div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Rời workspace của tổ cũ</div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Việc và tài liệu đã làm ở lại tổ cũ cho người kế nhiệm</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 30 · START IN FOUR STEPS -->
-  <section class="slide" id="s-sstart" data-chap="CHƯƠNG 06 · DOANH NGHIỆP NHỎ">
-    <div class="ah"><div class="eyebrow dash b">Bắt đầu</div><h2 class="ttl b">Bắt đầu trong 4 bước</h2><p class="lead b">Không cần dự án triển khai: tạo tổ chức, mở workspace, mời đồng nghiệp, cài ứng dụng.</p></div>
-    <div class="pageno">30</div>
+  <!-- 30 · DEPLOYMENT IN SIX STEPS -->
+  <section data-part="school" class="slide" id="s-deploy" data-chap="CHƯƠNG 06 · TRIỂN KHAI CHO TRƯỜNG HỌC">
+    <div class="ah"><div class="eyebrow dash b">Cách triển khai</div><h2 class="ttl b">Triển khai trong 6 bước</h2><p class="lead b">Dựng một lần theo cơ cấu của trường; sau đó mỗi thay đổi nhân sự chỉ là đổi đơn vị trong hồ sơ.</p></div>
+    <div class="pageno">15</div>
     <span class="status live">ĐANG CHẠY</span>
-    <div class="dps four">
-      <div class="dp" data-st="1:act 2:past"><div class="dh"><span class="no">01</span><b>Tạo tổ chức</b></div><p>Đăng ký, đặt tên công ty. Người tạo là chủ tổ chức.</p><div class="meta"><div><span>Ai làm</span><i>Giám đốc</i></div><div><span data-en="Where">Ở đâu</span><i>Đăng ký</i></div></div></div>
-      <div class="dp" data-st="2:act 3:past"><div class="dh"><span class="no">02</span><b>Mở workspace</b></div><p>Bắt đầu với một workspace chung; thêm workspace khi có nhóm việc riêng.</p><div class="meta"><div><span>Ai làm</span><i>Chủ tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Workspace mới</i></div></div></div>
-      <div class="dp" data-st="3:act 4:past"><div class="dh"><span class="no">03</span><b>Mời đồng nghiệp</b></div><p>Gửi link mời hoặc lời mời qua email; người nhận vào thẳng workspace.</p><div class="meta"><div><span>Ai làm</span><i>Chủ hoặc quản trị</i></div><div><span data-en="Where">Ở đâu</span><i>Thành viên</i></div></div></div>
-      <div class="dp" data-st="4:act"><div class="dh"><span class="no">04</span><b>Cài ứng dụng</b></div><p>UniChat trên máy tính và điện thoại để trò chuyện, gọi, nhận thông báo; kết nối hộp thư nếu cần.</p><div class="meta"><div><span>Ai làm</span><i>Mọi người</i></div><div><span data-en="Where">Ở đâu</span><i>UniChat · Email Hub</i></div></div></div>
+    <div class="dps">
+      <div class="dp" data-st="1:act 2:past"><div class="dh"><span class="no">01</span><b>Tạo tổ chức của trường</b></div><p>Cả trường là một tổ chức. Hiệu trưởng là chủ; cán bộ CNTT hoặc văn thư được giao quyền quản trị.</p><div class="meta"><div><span>Ai làm</span><i>Hiệu trưởng</i></div><div><span data-en="Where">Ở đâu</span><i>Đăng ký · Cài đặt tổ chức</i></div></div></div>
+      <div class="dp" data-st="2:act 3:past"><div class="dh"><span class="no">02</span><b>Dựng cây đơn vị</b></div><p>Trường → trường chính và các phân hiệu → tổ chuyên môn của từng phân hiệu. Mỗi đơn vị có sẵn một workspace.</p><div class="ext">Hoặc nhờ trợ lý AI dựng từ danh sách tổ, qua MCP</div><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cài đặt › Cơ cấu tổ chức</i></div></div></div>
+      <div class="dp" data-st="3:act 4:past"><div class="dh"><span class="no">03</span><b>Gán người phụ trách</b></div><p>Hiệu trưởng ở đơn vị gốc; phó hiệu trưởng ở trường chính và từng phân hiệu; tổ trưởng, tổ phó ở từng tổ.</p><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cơ cấu tổ chức › Cây đơn vị</i></div></div></div>
+      <div class="dp" data-st="4:act 5:past"><div class="dh"><span class="no">04</span><b>Mời giáo viên theo đơn vị</b></div><p>Gửi link mời cho giáo viên; đặt đơn vị trong hồ sơ là họ tự vào workspace của tổ mình.</p><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Thành viên · Hồ sơ</i></div></div></div>
+      <div class="dp" data-st="5:act 6:past"><div class="dh"><span class="no">05</span><b>Bật liên đới</b></div><p>Bật thêm Phụ trách cấp dưới và Tổng hợp công việc (mặc định tắt). Xem trước ai được thêm quyền rồi mới áp dụng.</p><div class="meta"><div><span>Ai làm</span><i>Chủ hoặc quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cơ cấu tổ chức › Liên đới</i></div></div></div>
+      <div class="dp" data-st="6:act"><div class="dh"><span class="no">06</span><b>Vận hành năm học</b></div><p>Ban hành kế hoạch năm học, lên lịch sinh hoạt chuyên môn 2 tuần một lần, hướng dẫn ngắn cho từng vai trò.</p><div class="meta"><div><span>Ai làm</span><i>Ban giám hiệu · tổ trưởng</i></div><div><span data-en="Where">Ở đâu</span><i>Tài liệu · Cuộc họp · Trang chủ</i></div></div></div>
     </div>
-    <div class="prof st" style="top:470px;padding-left:20px" data-st="4:in"><span class="k">KHI LỚN HƠN</span><span class="to">Bật cây đơn vị, gắn các workspace sẵn có vào</span><span class="arr">→</span><span class="res">Xem Chương 5</span></div>
   </section>
 
   <!-- 31 · CLOSING -->
-  <section class="slide" data-chap="UNIWORK · HỒ SƠ GIẢI PHÁP">
+  <section class="slide" id="s-end" data-chap="UNIWORK · HỒ SƠ GIẢI PHÁP">
     <svg class="chapbg" id="endbg" viewBox="0 0 1600 788" aria-hidden="true"></svg>
     <div class="chap"><div class="glass b"><div>
       <svg viewBox="0 0 128 92" style="width:84px" aria-hidden="true"><use href="#uwmark"/></svg>
@@ -1466,12 +1487,34 @@ body.fs:not(.awake){cursor:none}
 </div>
 
 <nav class="pager" aria-label="Chuyển trang">
+  <button class="pg toc-b" id="tocb" type="button" aria-expanded="false" aria-controls="toc" title="Mục lục (M): đi tới chương, chọn khách hàng để trình bày"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="tocLbl">Mục lục</span></button>
   <button class="pg" id="prev" type="button" title="Lùi (←): bước trước, hoặc trang trước">← <span>Trước</span></button>
   <div class="dots" id="dots"></div>
   <span class="count" id="count"></span>
   <button class="pg" id="next" type="button" title="Tiếp (→, Space, nhấp vào trang): bước tiếp, hết bước thì sang trang"><span>Tiếp</span> →</button>
   <button class="pg fs" id="fs" type="button" aria-label="Toàn màn hình" title="Toàn màn hình (F)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
+<div class="toc" id="toc" role="dialog" aria-label="Mục lục" hidden>
+  <div class="toc-h">Trình bày cho</div>
+  <div class="aud" role="group" aria-label="Trình bày cho">
+    <button type="button" data-aud="all">Tất cả</button><button type="button" data-aud="small">Doanh nghiệp nhỏ</button><button type="button" data-aud="company">Doanh nghiệp nhiều cấp</button><button type="button" data-aud="commune">Xã, phường</button><button type="button" data-aud="school">Trường học</button>
+  </div>
+  <p class="toc-note">Chọn một khách hàng thì Tiếp, Lùi chỉ đi qua bìa, Chương 1–2 và chương của khách hàng đó.</p>
+  <div class="toc-h">Đi tới</div>
+  <ol class="toc-l">
+    <li><button type="button" data-go="1"><b>·</b><span>Bìa</span><em></em><kbd>0</kbd></button></li>
+    <li><button type="button" data-go="#s-hub"><b>·</b><span>Chọn mô hình</span><em></em></button></li>
+    <li><button type="button" data-go="#s-chap1"><b>01</b><span>Kiến trúc tổng quan</span><em></em><kbd>1</kbd></button></li>
+    <li><button type="button" data-go="#s-small"><b>03</b><span>Doanh nghiệp nhỏ</span><em></em><kbd>3</kbd></button></li>
+    <li><button type="button" data-go="#s-chap"><b>02</b><span>Work Graph</span><em></em><kbd>2</kbd></button></li>
+    <li><button type="button" data-go="#s-company"><b>04</b><span>Doanh nghiệp nhiều cấp</span><em></em><kbd>4</kbd></button></li>
+    <li></li>
+    <li><button type="button" data-go="#s-commune"><b>05</b><span>Xã, phường</span><em></em><kbd>5</kbd></button></li>
+    <li><button type="button" data-go="#s-end"><b>·</b><span>Kết</span><em></em></button></li>
+    <li><button type="button" data-go="#s-school"><b>06</b><span>Trường học</span><em></em><kbd>6</kbd></button></li>
+  </ol>
+  <p class="toc-note">Phím 0–6: tới chương · M: mở, đóng mục lục. Link trình bày cho một khách hàng: thêm #small, #company, #commune hoặc #school vào cuối đường dẫn.</p>
+</div>
 <div class="rotate" aria-hidden="true">Xoay ngang màn hình để xem rõ hơn</div>
 
 <script>
@@ -1853,7 +1896,6 @@ var EN={
   "↓ Bài đăng đến cả nhánh Phân hiệu A": "↓ Posts reach Campus A's whole branch",
   "↓ Lời mời đến người của các đơn vị bên dưới": "↓ Invites reach people in the units below",
   "↑ Số liệu đi lên người phụ trách": "↑ Numbers come up to the heads",
-  "CHƯƠNG 03 · TRIỂN KHAI CHO TRƯỜNG HỌC": "CHAPTER 03 · DEPLOYING IN A SCHOOL",
   "CHƯƠNG 3": "CHAPTER 3",
   "Triển khai cho": "Deploying in",
   "Một trường công nhiều phân hiệu, mỗi phân hiệu có tổ chuyên môn riêng: dựng thành cây đơn vị, văn bản đi xuống, số liệu đi lên.": "A public school with several campuses, each with its own subject teams: built as a unit tree, with documents flowing down and numbers flowing up.",
@@ -2034,7 +2076,6 @@ var EN={
   "Mời giáo viên và đặt đơn vị: mỗi người tự vào đúng tổ.": "Invite teachers and set their unit: each one lands in the right team.",
   "Bật các công tắc liên đới, xem trước thay đổi quyền rồi áp dụng.": "Turn on the link switches; preview the access changes, then apply.",
   "Vận hành: kế hoạch đi xuống, sinh hoạt tổ đều đặn, số liệu đi lên.": "Run it: plans go down, teams meet regularly, numbers come up.",
-  "CHƯƠNG 04 · TRIỂN KHAI CHO XÃ, PHƯỜNG": "CHAPTER 04 · DEPLOYING IN COMMUNES & WARDS",
   "CHƯƠNG 4": "CHAPTER 4",
   "Chính quyền hai cấp: UBND xã, phường điều hành thẳng các phòng, trường học, trạm y tế và từng thôn, tổ dân phố. Chỉ đạo đi xuống, báo cáo đi lên trên một nền tảng.": "Two-tier local government: the commune or ward committee runs its divisions, schools, health station and every village or residential group directly. Direction goes down, reports come up, on one platform.",
   "Cho xã, phường": "For communes & wards",
@@ -2186,7 +2227,7 @@ var EN={
   "Trường THCS X · Mở điểm sơ tán, chuẩn bị phòng học": "X Middle School · Open as a shelter and ready the classrooms",
   "Từ 01/7/2025, trường mầm non, tiểu học, THCS do UBND xã quản lý: mỗi trường là một đơn vị của xã.": "Since July 2025 the commune runs its preschools, primary and middle schools: each is a unit.",
   "Trạm y tế xã là đơn vị sự nghiệp của UBND xã; các điểm trạm là đơn vị bên dưới.": "The commune health station is one of the committee's public units; its sub-stations are units below it.",
-  "Cây nhiều cấp: trường THCS có tổ chuyên môn bên dưới, như chương 3.": "A tree of any depth: the middle school keeps its subject teams below it, as in chapter 3.",
+  "Cây nhiều cấp: trường THCS có tổ chuyên môn bên dưới.": "A tree of any depth: the middle school keeps its subject teams below it.",
   "Văn bản, kênh thông báo, lời mời họp của xã đến cả giáo viên và nhân viên y tế; số liệu đi lên.": "The commune's documents, channel and invites reach teachers and health workers; numbers come up.",
   "TRƯỜNG HỌC, Y TẾ": "SCHOOLS, HEALTH",
   "Trung tâm PVHCC": "One-stop center",
@@ -2200,7 +2241,6 @@ var EN={
   "Mỗi đơn vị đặt công tắc riêng; đơn vị gần nhất có đặt sẽ được dùng.": "Each unit can set its own switches; the nearest unit that sets one wins.",
   "Mỗi nhánh tự đặt công tắc: trường học có thể tắt riêng Phụ trách cấp dưới, các luồng khác vẫn thông.": "Each branch can differ: schools may turn off Manage units below; everything else still flows.",
   "Bật thêm Phụ trách cấp dưới và Tổng hợp công việc (mặc định tắt); trường cần tự chủ thì tắt riêng ở nhánh trường. Xem trước rồi áp dụng.": "Also turn on Manage units below and Task roll-up (off by default); a school wanting autonomy turns the first off for its branch. Preview, then apply.",
-  "CHƯƠNG 05 · DOANH NGHIỆP NHIỀU CẤP": "CHAPTER 05 · MULTI-LEVEL COMPANIES",
   "CHƯƠNG 5": "CHAPTER 5",
   "Khối, phòng ban thành cây đơn vị: chính sách đi xuống, số liệu đi lên; người đến, người đi, cơ cấu đổi mà quyền và dữ liệu không lệch.": "Divisions and departments become a unit tree: policy goes down, numbers come up, and people and structures change without access or data drifting.",
   "Doanh nghiệp nhiều cấp": "Multi-level companies",
@@ -2338,7 +2378,6 @@ var EN={
   "Gán người phụ trách cho từng đơn vị, từ Tổng giám đốc tới trưởng phòng.": "Assign the heads of every unit, from the CEO down to department leads.",
   "Mời nhân viên; nhân sự đặt đơn vị, mỗi người tự vào đúng phòng.": "Invite staff; HR sets each unit and everyone lands in the right department.",
   "Vận hành: dự án liên phòng trong workspace riêng, chính sách đi xuống, số liệu đi lên.": "Run it: cross-department projects in their own workspace, policy down, numbers up.",
-  "CHƯƠNG 06 · DOANH NGHIỆP NHỎ": "CHAPTER 06 · SMALL BUSINESSES",
   "CHƯƠNG 6": "CHAPTER 6",
   "Vài chục người, chưa cần cây đơn vị: một tổ chức, vài workspace là đủ để trò chuyện, giao việc, họp và làm tài liệu ở một nơi.": "A few dozen people, no unit tree needed yet: one organization and a few workspaces cover chat, tasks, meetings and documents in one place.",
   "Cơ cấu gọn": "Lean set-up",
@@ -2438,16 +2477,16 @@ var EN={
   "Mọi người": "Everyone",
   "KHI LỚN HƠN": "AS YOU GROW",
   "Bật cây đơn vị, gắn các workspace sẵn có vào": "Turn on the unit tree and attach your workspaces",
-  "Xem Chương 5": "See chapter 5",
+  "Xem Chương 4": "See chapter 4",
   "Tạo tổ chức: đăng ký, người tạo là chủ.": "Create the organization: sign up; whoever creates it owns it.",
   "Mở một workspace chung, thêm workspace khi có nhóm việc riêng.": "Open one shared workspace; add more when a team needs its own.",
   "Mời đồng nghiệp bằng link hoặc email.": "Invite colleagues by link or email.",
-  "Cài UniChat trên máy tính, điện thoại; lớn hơn thì xem Chương 5.": "Install UniChat on desktop and phone; when you grow, see chapter 5.",
+  "Cài UniChat trên máy tính, điện thoại; lớn hơn thì xem Chương 4.": "Install UniChat on desktop and phone; when you grow, see chapter 4.",
   "Cây đơn vị": "Unit tree",
   "GIẢI PHÁP THEO MÔ HÌNH TỔ CHỨC": "SOLUTIONS BY ORGANIZATION TYPE",
   "Giải pháp triển khai": "Deployment solutions",
   "Chọn mô hình gần với tổ chức của bạn": "Pick the model closest to your organization",
-  "Ba mô hình đầu dựng trên cây đơn vị, doanh nghiệp nhỏ chỉ cần vài workspace. Mỗi chương đứng riêng: trình bày chương hợp với người nghe.": "The first three build on the unit tree; a small business needs only a few workspaces. Each chapter stands alone: present the one that fits the audience.",
+  "Doanh nghiệp nhỏ chỉ cần vài workspace; ba mô hình sau dựng trên cây đơn vị. Mỗi chương đứng riêng: chọn chương hợp với người nghe trong Mục lục.": "A small business needs only a few workspaces; the next three build on the unit tree. Each chapter stands alone: pick the one for your audience from Contents.",
   "CHƯƠNG 03": "CHAPTER 03",
   "CHƯƠNG 04": "CHAPTER 04",
   "CHƯƠNG 05": "CHAPTER 05",
@@ -2475,7 +2514,21 @@ var EN={
   "CHƯA CẦN CÂY ĐƠN VỊ": "NO UNIT TREE NEEDED YET",
   "Xem chương 6 →": "See chapter 6 →",
   "CÂY ĐƠN VỊ": "UNIT TREE",
-  "Đơn vị lồng nhau nhiều cấp, mỗi đơn vị có người phụ trách và workspace; năm công tắc liên đới nối cấp trên với cấp dưới": "Units nest to any depth, each with its head and workspace; five link switches connect each level with the next"
+  "Đơn vị lồng nhau nhiều cấp, mỗi đơn vị có người phụ trách và workspace; năm công tắc liên đới nối cấp trên với cấp dưới": "Units nest to any depth, each with its head and workspace; five link switches connect each level with the next",
+  "CHƯƠNG 06 · TRIỂN KHAI CHO TRƯỜNG HỌC": "CHAPTER 06 · DEPLOYING IN A SCHOOL",
+  "CHƯƠNG 05 · TRIỂN KHAI CHO XÃ, PHƯỜNG": "CHAPTER 05 · DEPLOYING IN COMMUNES & WARDS",
+  "CHƯƠNG 04 · DOANH NGHIỆP NHIỀU CẤP": "CHAPTER 04 · MULTI-LEVEL COMPANIES",
+  "CHƯƠNG 03 · DOANH NGHIỆP NHỎ": "CHAPTER 03 · SMALL BUSINESSES",
+  "Mục lục": "Contents",
+  "Mục lục (M): đi tới chương, chọn khách hàng để trình bày": "Contents (M): go to a chapter, pick the customer you present to",
+  "Trình bày cho": "Presenting to",
+  "Tất cả": "Everyone",
+  "Chọn một khách hàng thì Tiếp, Lùi chỉ đi qua bìa, Chương 1–2 và chương của khách hàng đó.": "Pick a customer and Next and Back only go through the cover, chapters 1–2 and that customer's chapter.",
+  "Đi tới": "Go to",
+  "Bìa": "Cover",
+  "Chọn mô hình": "Pick a model",
+  "Kết": "Close",
+  "Phím 0–6: tới chương · M: mở, đóng mục lục. Link trình bày cho một khách hàng: thêm #small, #company, #commune hoặc #school vào cuối đường dẫn.": "Keys 0–6: go to a chapter · M: open or close contents. A link for presenting to one customer: add #small, #company, #commune or #school to the end of the address."
 };
 var REV={};Object.keys(EN).forEach(function(k){REV[EN[k]]=k;});
 function L(s){if(LANG!=='en')return s;if(EN[s]!==undefined)return EN[s];var m=s.match(/^Trang (\d+)$/);if(m)return 'Page '+m[1];m=s.match(/^Bước (\d+)$/);if(m)return 'Step '+m[1];return s;}
@@ -2491,7 +2544,7 @@ function applyLang(){
   [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===LANG?'true':'false');});
   if(typeof refitLabels==='function')refitLabels();
 }
-function setLang(l){LANG=l;try{localStorage.setItem('uw-pitch-lang',l);}catch(e){}applyLang();if(typeof go==='function'&&slides){var b=beat;chap.textContent='• '+L(slides[cur].dataset.chap);renderBeat();setAuto(autoplay);}}
+function setLang(l){LANG=l;try{localStorage.setItem('uw-pitch-lang',l);}catch(e){}applyLang();if(typeof go==='function'&&slides){var b=beat;chap.textContent='• '+chapText(cur);updTocLbl();renderBeat();setAuto(autoplay);}}
 [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();setLang(b.dataset.lang);});});
 
 var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2566,7 +2619,7 @@ drawProb();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(dra
   pts.forEach(function(p,i){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r','3');c.style.setProperty('--dl',(-i*.5)+'s');s.appendChild(c);});
 })();
 
-/* chapter 3: a public school with several campuses, each campus with its own subject teams */
+/* school chapter: a public school with several campuses, each campus with its own subject teams */
 /* dividers: a unit tree assembles from the root down */
 function treeBg(id,P,N){
   var s=document.getElementById(id);if(!s)return;
@@ -2663,7 +2716,7 @@ function pill3(sl,x,y,w,k,name,cls,en){
   });
 })();
 
-/* chapter 4: a commune (xã) after the 2025 reform: the committee runs its divisions and every village directly */
+/* commune chapter: a commune (xã) after the 2025 reform: the committee runs its divisions and every village directly */
 var AGENCY4=[['div','Văn phòng HĐND và UBND','Chánh Văn phòng · Phó','Văn phòng HĐND và UBND'],['div','Phòng Kinh tế','Trưởng phòng · Phó','Phòng Kinh tế'],['div','Phòng Văn hóa – Xã hội','Trưởng phòng · Phó','Phòng Văn hóa – Xã hội'],['center','Trung tâm Phục vụ hành chính công','Giám đốc · Phó giám đốc','Trung tâm Phục vụ hành chính công']];
 var VILLAGE4=['Thôn 1','Thôn 2','Thôn 3','Thôn 4 … Thôn 12'];
 /* page 16: the committee, then its direct children in two groups: divisions and villages */
@@ -2710,7 +2763,7 @@ var VILLAGE4=['Thôn 1','Thôn 2','Thôn 3','Thôn 4 … Thôn 12'];
   });
 })();
 
-/* chapter 5: a company with divisions and departments */
+/* company chapter: a company with divisions and departments */
 var BLOCS5=[['Khối Kinh doanh',['Phòng KD Hà Nội','Phòng KD TP.HCM','Chăm sóc khách hàng'],['KD Hà Nội','KD TP.HCM','CSKH']],
             ['Khối Vận hành',['Phòng Kế toán','Phòng Nhân sự','Phòng Hành chính'],['Kế toán','Nhân sự','Hành chính']],
             ['Khối Công nghệ',['Phòng Sản phẩm','Phòng Kỹ thuật','Phòng Dữ liệu'],['Sản phẩm','Kỹ thuật','Dữ liệu']]];
@@ -2769,7 +2822,7 @@ var PAGES=[
     'Mỗi nút được kiểm quyền theo bản ghi gốc. Thứ agent không được xem thì bỏ qua.',
     'Gói ngữ cảnh: 5 nguồn, mỗi nguồn ghi rõ vì sao được chọn.',
     'Agent bắt đầu ngay: đề xuất kế hoạch có trích nguồn, chờ người duyệt.']},
-  {id:'s-chap3',msg:'Mở chương 3: triển khai UniWork cho một trường công nhiều phân hiệu.',real:'Nền phía sau là cây đơn vị dựng dần từ gốc xuống: trường, phân hiệu, tổ.',beats:[]},
+  {id:'s-school',msg:'Mở chương 6: triển khai UniWork cho một trường công nhiều phân hiệu.',real:'Nền phía sau là cây đơn vị dựng dần từ gốc xuống: trường, phân hiệu, tổ.',beats:[]},
   {id:'s-org',msg:'Cơ cấu của trường thành cây đơn vị; mỗi đơn vị có người phụ trách và workspace.',real:'Đang chạy (v1.26.0, ADR 0068): cây đơn vị nhiều cấp, một trưởng và các phó, workspace của đơn vị, thành viên theo đơn vị trong hồ sơ.',beats:[
     'Cả trường là một tổ chức trên UniWork; hiệu trưởng phụ trách đơn vị gốc.',
     'Trường chính và mỗi phân hiệu là một đơn vị con, do một phó hiệu trưởng phụ trách.',
@@ -2796,7 +2849,7 @@ var PAGES=[
     'Mời giáo viên và đặt đơn vị: mỗi người tự vào đúng tổ.',
     'Bật các công tắc liên đới, xem trước thay đổi quyền rồi áp dụng.',
     'Vận hành: kế hoạch đi xuống, sinh hoạt tổ đều đặn, số liệu đi lên.']},
-  {id:'s-chap4',msg:'Mở chương 4: triển khai UniWork cho xã, phường sau sắp xếp chính quyền hai cấp.',real:'Nền phía sau là cây đơn vị: UBND, vài cơ quan chuyên môn, rồi nhiều thôn.',beats:[]},
+  {id:'s-commune',msg:'Mở chương 5: triển khai UniWork cho xã, phường sau sắp xếp chính quyền hai cấp.',real:'Nền phía sau là cây đơn vị: UBND, vài cơ quan chuyên môn, rồi nhiều thôn.',beats:[]},
   {id:'s-xorg',msg:'Bộ máy của xã thành cây đơn vị; mỗi đơn vị có người phụ trách và workspace.',real:'Đang chạy (v1.26.0, ADR 0068). Cơ cấu theo NĐ 150/2025 (sửa bởi NĐ 370/2025: tỉnh quyết định số phòng, tên gọi) và NĐ 118/2025 (Trung tâm Phục vụ hành chính công, giám đốc là một Phó Chủ tịch).',beats:[
     'Cả xã là một tổ chức; UBND xã là đơn vị gốc, Chủ tịch phụ trách, các Phó Chủ tịch là cấp phó.',
     'Các phòng chuyên môn và Trung tâm Phục vụ hành chính công là đơn vị con, mỗi nơi có trưởng và phó.',
@@ -2806,7 +2859,7 @@ var PAGES=[
   {id:'s-xsvc',msg:'Trường học và trạm y tế của xã vào cùng cây đơn vị.',real:'Đang chạy: cây nhiều cấp (ADR 0068). Trường MN, TH, THCS do UBND xã quản lý từ 01/7/2025; trạm y tế xã là đơn vị sự nghiệp thuộc UBND xã (Thông tư 43/2025/TT-BYT).',beats:[
     'Từ 01/7/2025, trường mầm non, tiểu học, THCS do UBND xã quản lý: mỗi trường là một đơn vị của xã.',
     'Trạm y tế xã là đơn vị sự nghiệp của UBND xã; các điểm trạm là đơn vị bên dưới.',
-    'Cây nhiều cấp: trường THCS có tổ chuyên môn bên dưới, như chương 3.',
+    'Cây nhiều cấp: trường THCS có tổ chuyên môn bên dưới.',
     'Văn bản, kênh thông báo, lời mời họp của xã đến cả giáo viên và nhân viên y tế; số liệu đi lên.']},
   {id:'s-xflow',msg:'Năm công tắc liên đới cho xã: chỉ đạo đi xuống, báo cáo đi lên.',real:'Đang chạy (ADR 0061–0065). Công tắc đặt theo từng đơn vị, gần nhất thắng (ADR 0068 §5); Phụ trách cấp dưới xét tại đơn vị giữ workspace (ADR 0061 §1). Kênh thông báo của UBND xã gồm mọi người trong nhánh; bài đăng có thông báo đẩy (ADR 0064 §10). Số liệu là minh họa.',beats:[
     'Phụ trách cấp dưới: Chủ tịch và các Phó Chủ tịch vào thẳng workspace của mọi đơn vị bên dưới.',
@@ -2829,7 +2882,7 @@ var PAGES=[
     'Mời công chức, giáo viên, nhân viên y tế và trưởng thôn; mỗi người tự vào đúng đơn vị.',
     'Bật các công tắc liên đới, xem trước thay đổi quyền rồi áp dụng.',
     'Vận hành: giao ban hằng tuần, chỉ đạo qua kênh thông báo, theo dõi việc trên Trang chủ.']},
-  {id:'s-chap5',msg:'Mở chương 5: doanh nghiệp nhiều cấp dùng cây đơn vị.',real:'Nền phía sau: công ty, ba khối, các phòng ban.',beats:[]},
+  {id:'s-company',msg:'Mở chương 4: doanh nghiệp nhiều cấp dùng cây đơn vị.',real:'Nền phía sau: công ty, ba khối, các phòng ban.',beats:[]},
   {id:'s-corg',msg:'Sơ đồ tổ chức thành cây đơn vị; dự án liên phòng có workspace riêng.',real:'Đang chạy (ADR 0068): cây nhiều cấp, người phụ trách, workspace của đơn vị; workspace không gắn đơn vị là workspace độc lập, thành viên thêm tay.',beats:[
     'Cả công ty là một tổ chức; Tổng giám đốc phụ trách đơn vị gốc, các Phó tổng là cấp phó.',
     'Mỗi khối là một đơn vị con, giám đốc khối phụ trách.',
@@ -2855,7 +2908,7 @@ var PAGES=[
     'Mời nhân viên; nhân sự đặt đơn vị, mỗi người tự vào đúng phòng.',
     'Bật các công tắc liên đới, xem trước thay đổi quyền rồi áp dụng.',
     'Vận hành: dự án liên phòng trong workspace riêng, chính sách đi xuống, số liệu đi lên.']},
-  {id:'s-chap6',msg:'Mở chương 6: doanh nghiệp nhỏ, không cần cây đơn vị.',real:'Nền phía sau: một tổ chức, ba workspace, những người trong đó.',beats:[]},
+  {id:'s-small',msg:'Mở chương 3: doanh nghiệp nhỏ, không cần cây đơn vị.',real:'Nền phía sau: một tổ chức, ba workspace, những người trong đó.',beats:[]},
   {id:'s-sorg',msg:'Một tổ chức, vài workspace; lớn lên thì gắn vào cây đơn vị.',real:'Đang chạy: workspace không gắn đơn vị hành xử như trước; gắn một workspace có sẵn vào đơn vị (ADR 0068 §1–2).',beats:[
     'Tạo tổ chức của công ty; giám đốc là chủ.',
     'Một workspace cho cả công ty: chat, việc, họp, tài liệu ở một chỗ.',
@@ -2872,7 +2925,7 @@ var PAGES=[
     'Tạo tổ chức: đăng ký, người tạo là chủ.',
     'Mở một workspace chung, thêm workspace khi có nhóm việc riêng.',
     'Mời đồng nghiệp bằng link hoặc email.',
-    'Cài UniChat trên máy tính, điện thoại; lớn hơn thì xem Chương 5.']}
+    'Cài UniChat trên máy tính, điện thoại; lớn hơn thì xem Chương 4.']}
 ];
 
 var BEATS={};PAGES.forEach(function(p){BEATS[p.id]=p.beats;});
@@ -2884,23 +2937,48 @@ var K=1;function fit(){K=Math.min((vp.clientWidth-24)/1600,(vp.clientHeight-20)/
 window.addEventListener('resize',fit);fit();
 slides.forEach(function(s){[].slice.call(s.querySelectorAll('.b')).forEach(function(e,i){e.style.setProperty('--d',(0.1+i*0.08).toFixed(2)+'s');});});
 var cur=0,dots=document.getElementById('dots'),count=document.getElementById('count'),chap=document.getElementById('chap'),prev=document.getElementById('prev'),next=document.getElementById('next'),top=document.getElementById('topline');
-slides.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Trang '+(i+1));b.addEventListener('click',function(){go(i);});dots.appendChild(b);});
-var db=[].slice.call(dots.children);
-slides.forEach(function(s,i){var p=s.querySelector('.pageno');if(p)p.textContent=String(i+1).padStart(2,'0');});
+/* the path: every page, or (presenting to one customer) the cover, chapters 1–2, that customer's chapter and the close.
+   A solution chapter's pages carry data-part; on a customer's path its chapter is numbered 03, right after chapter 2. */
+var AUD={all:'Tất cả',small:'Doanh nghiệp nhỏ',company:'Doanh nghiệp nhiều cấp',commune:'Xã, phường',school:'Trường học'};
+var aud='all',order=[],db=[],toc=document.getElementById('toc'),tocb=document.getElementById('tocb'),tocLbl=document.getElementById('tocLbl');
+var tocItems=[].slice.call(toc.querySelectorAll('.toc-l [data-go]'));
+function target(t){return t.charAt(0)==='#'?slides.indexOf(document.querySelector(t)):+t-1;}
+function inPath(i){var p=slides[i].dataset.part;return aud==='all'||!p||p===aud;}
+function after(){for(var k=0;k<order.length;k++)if(order[k]>cur)return order[k];return -1;}
+function before(){for(var k=order.length-1;k>=0;k--)if(order[k]<cur)return order[k];return -1;}
+function chapText(n){var s=slides[n],c=L(s.dataset.chap);return aud!=='all'&&s.dataset.part?c.replace(/(CHƯƠNG|CHAPTER) \d+/,'$1 03'):c;}
+function updTocLbl(){tocLbl.textContent=L(aud==='all'?'Mục lục':AUD[aud]);}
+function setPath(a,stay){
+  aud=AUD[a]?a:'all';tocb.setAttribute('data-aud',aud);
+  order=slides.map(function(s,i){return i;}).filter(inPath);
+  dots.innerHTML='';db=order.map(function(i,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',L('Trang '+(k+1)));b.addEventListener('click',function(){go(i);});dots.appendChild(b);return b;});
+  slides.forEach(function(s,i){var p=s.querySelector('.pageno'),k=order.indexOf(i);if(p)p.textContent=String((k<0?i:k)+1).padStart(2,'0');});
+  [].slice.call(document.querySelectorAll('.slide[data-part] .pill[data-n]')).forEach(function(p){p.textContent=L('CHƯƠNG '+(aud==='all'?p.dataset.n:'3'));});
+  [].slice.call(toc.querySelectorAll('.aud button')).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.aud===aud?'true':'false');});
+  tocItems.forEach(function(b){var t=target(b.dataset.go),k=order.indexOf(t);b.classList.toggle('off',t>=0&&k<0);b.querySelector('em').textContent=k<0?'':String(k+1).padStart(2,'0');});
+  updTocLbl();
+  if(!stay)go(order.indexOf(cur)>=0?cur:order[0]);
+}
 function go(n,atEnd){
   n=Math.max(0,Math.min(slides.length-1,n));cur=n;
   slides.forEach(function(s,i){s.classList.toggle('on',i===n);s.classList.toggle('past',i<n);s.setAttribute('aria-hidden',i===n?'false':'true');});
-  db.forEach(function(b,i){b.className=i===n?'cur':'';if(i===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
-  count.innerHTML=String(n+1).padStart(2,'0')+' <b>/</b> '+String(slides.length).padStart(2,'0');
-  chap.textContent='• '+L(slides[n].dataset.chap);
-  prev.setAttribute('aria-disabled',n===0?'true':'false');next.setAttribute('aria-disabled',n===slides.length-1?'true':'false');
-  top.style.setProperty('--p',((n+1)/slides.length*100)+'%');
-  try{history.replaceState(null,'','#s'+(n+1));}catch(e){}
+  var k=order.indexOf(n),pos=k>=0?k:order.filter(function(i){return i<n;}).length;
+  db.forEach(function(b,j){b.className=j===k?'cur':'';if(j===k)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+  count.innerHTML=(k>=0?String(k+1).padStart(2,'0'):'··')+' <b>/</b> '+String(order.length).padStart(2,'0');
+  chap.textContent='• '+chapText(n);
+  prev.setAttribute('aria-disabled',before()<0?'true':'false');next.setAttribute('aria-disabled',after()<0?'true':'false');
+  top.style.setProperty('--p',(Math.min(pos+1,order.length)/order.length*100)+'%');
+  var here=null,hi=-1;tocItems.forEach(function(b){var t=target(b.dataset.go);if(t<=n&&t>hi){hi=t;here=b;}});tocItems.forEach(function(b){b.classList.toggle('here',b===here);});
+  try{history.replaceState(null,'','#'+(aud!=='all'?aud+'/':'')+'s'+(n+1));}catch(e){}
   startBeats(atEnd);
 }
+function setToc(open){toc.hidden=!open;tocb.setAttribute('aria-expanded',open?'true':'false');if(open){var f=toc.querySelector('.aud [aria-pressed="true"]');if(f)f.focus();}}
+tocb.addEventListener('click',function(e){e.stopPropagation();setToc(toc.hidden);});
+document.addEventListener('click',function(e){if(!toc.hidden&&!toc.contains(e.target)&&!tocb.contains(e.target))setToc(false);});
+[].slice.call(toc.querySelectorAll('.aud button')).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();setPath(b.dataset.aud);});});
 prev.addEventListener('click',function(){stepPrev();});
-/* data-go names a slide by id (#s-chap3) or by number */
-[].slice.call(document.querySelectorAll('[data-go]')).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var t=b.dataset.go,i=t.charAt(0)==='#'?slides.indexOf(document.querySelector(t)):+t-1;if(i>=0)go(i);});});
+/* data-go names a slide by id (#s-school) or by number */
+[].slice.call(document.querySelectorAll('[data-go]')).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var i=target(b.dataset.go);if(i>=0){setToc(false);go(i);}});});
 var fsb=document.getElementById('fs');
 function toggleFS(){try{if(document.fullscreenElement){document.exitFullscreen();}else{var r=document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(function(){});}}catch(e){}}
 if(!document.fullscreenEnabled)fsb.hidden=true;fsb.addEventListener('click',toggleFS);
@@ -2916,11 +2994,14 @@ document.addEventListener('keydown',function(e){
   else if(e.key==='ArrowUp'){e.preventDefault();setAuto(false);setBeat(Math.max(1,beat-1));}
   else if(e.key==='f'||e.key==='F'){toggleFS();}
   else if(e.key==='l'||e.key==='L'){setLang(LANG==='en'?'vi':'en');}
-  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='Home')go(order[0]);else if(e.key==='End')go(order[order.length-1]);
+  else if(e.key==='m'||e.key==='M'){setToc(toc.hidden);}
+  else if(e.key==='Escape'&&!toc.hidden){setToc(false);tocb.focus();}
+  else if(/^[0-6]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){var t=target(['1','#s-chap1','#s-chap','#s-small','#s-company','#s-commune','#s-school'][+e.key]);if(t>=0){setToc(false);go(t);}}
 });
 /* a click on the page is the presenter's clicker: the next step, then the next page; a swipe goes either way */
 var sx=null,sy=null;vp.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;});
-vp.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=sy=null;
+vp.addEventListener('pointerup',function(e){if(sx===null)return;if(!toc.hidden){sx=sy=null;return;}var dx=e.clientX-sx,dy=e.clientY-sy;sx=sy=null;
   if(Math.abs(dx)>60){dx<0?stepNext():stepPrev();return;}
   if(Math.abs(dx)<6&&Math.abs(dy)<6&&e.button===0&&!(e.target.closest&&e.target.closest('button,a,input,[role="button"]'))&&!(window.getSelection&&String(window.getSelection()))) stepNext();});
 /* beats: a page with beats plays them once, then holds; up/down steps them */
@@ -2950,13 +3031,17 @@ function sched(){clearTimeout(btimer);if(!autoplay)return;if(beat>=beatsOf().len
 function setBeat(b){beat=Math.max(0,Math.min(beatsOf().length,b));renderBeat();sched();}
 /* arriving forward shows the first step; arriving backward shows the last, as a presentation does */
 function startBeats(atEnd){var n=beatsOf().length;setAuto(false);setBeat(n?((atEnd||RM)?n:1):0);}
-function stepNext(){var n=beatsOf().length;if(n&&beat<n){setAuto(false);setBeat(beat+1);}else go(cur+1);}
-function stepPrev(){var n=beatsOf().length;if(n&&beat>1){setAuto(false);setBeat(beat-1);}else if(cur>0)go(cur-1,true);}
+function stepNext(){var n=beatsOf().length;if(n&&beat<n){setAuto(false);setBeat(beat+1);}else{var t=after();if(t>=0)go(t);}}
+function stepPrev(){var n=beatsOf().length;if(n&&beat>1){setAuto(false);setBeat(beat-1);}else{var t=before();if(t>=0)go(t,true);}}
 document.getElementById('bNext').addEventListener('click',stepNext);
 document.getElementById('bPrev').addEventListener('click',stepPrev);
 bPlay.addEventListener('click',function(){if(!autoplay&&beat>=beatsOf().length)setBeat(1);setAuto(!autoplay);});
 applyLang();
-var start=parseInt((location.hash.match(/^#s(\d+)$/)||[])[1],10);
-go(isNaN(start)?0:start-1);
+/* #school opens the school path at the cover, #school/s12 at a page, #s12 the whole deck at a page;
+   editing the address in an open tab does the same */
+function fromHash(){var hm=location.hash.match(/^#(?:([a-z]+)(?:\/|$))?(?:s(\d+))?$/)||[],start=parseInt(hm[2],10);
+  setPath(hm[1]||'all',true);go(isNaN(start)?order[0]:start-1);}
+window.addEventListener('hashchange',fromHash);
+fromHash();
 })();
 </script>
