@@ -41,7 +41,7 @@ function check(names) {
     if (x0 < -1 || y0 < -1 || x1 > 1601 || y1 > 789) out.fail.push(`outside the page ${[x0, y0, x1, y1]}: ${e.className.baseVal ?? e.className} ${label(e)}`);
   });
   // 2. text stays inside the panel that holds it
-  const PANELS = '.cd,.lrow,.card,.pan,.why > div,.prin > div,.feed,.ev,.qa,.ans,.hist,.pkg,.pi,.out,.prop,.cmp > div,.silo,.it,.glass,.nums button,.narr,.n';
+  const PANELS = '.un,.tp,.stn,.cd,.lrow,.card,.pan,.why > div,.prin > div,.feed,.ev,.qa,.ans,.hist,.pkg,.pi,.out,.prop,.cmp > div,.silo,.it,.glass,.nums button,.narr,.n';
   leaves.forEach((e) => {
     const p = e.parentElement.closest(PANELS); if (!p) return;
     const t = textRect(e), b = p.getBoundingClientRect();
