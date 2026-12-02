@@ -3,7 +3,7 @@
 Repo `UNIAI-TEAM/uniwork-overview`: nguồn của bộ slide **UniWork Architecture**.
 
 
-Hồ sơ kiến trúc UniWork: bộ slide 21 trang, song ngữ **EN / VI** (mặc định EN), trình bày kiến trúc 5 tầng, nguyên tắc nền tảng, chương Work Graph (giữ tri thức doanh nghiệp, agent vào việc là có ngữ cảnh) chương triển khai cho một trường công nhiều phân hiệu (cây đơn vị, năm công tắc liên đới, chu kỳ tổ chuyên môn, sáu bước triển khai) và chương triển khai cho xã, phường (UBND, các phòng chuyên môn, trường học, trạm y tế và từng thôn; tình huống ứng phó bão; sáu bước triển khai).
+Hồ sơ kiến trúc UniWork: bộ slide 30 trang, song ngữ **EN / VI** (mặc định EN), trình bày kiến trúc 5 tầng, nguyên tắc nền tảng, chương Work Graph (giữ tri thức doanh nghiệp, agent vào việc là có ngữ cảnh), chương triển khai cho một trường công nhiều phân hiệu (cây đơn vị, năm công tắc liên đới, chu kỳ tổ chuyên môn, sáu bước triển khai) và chương triển khai cho xã, phường (UBND, các phòng chuyên môn, trường học, trạm y tế và từng thôn; tình huống ứng phó bão; sáu bước triển khai), chương doanh nghiệp nhiều cấp (khối, phòng ban; liên đới; vòng đời nhân sự; sáu bước) và chương doanh nghiệp nhỏ không cần cây đơn vị (một tổ chức, vài workspace; một ngày làm việc; bốn bước bắt đầu).
 
 Toàn bộ nằm trong một file `index.html` (HTML, CSS, JS), không cần build.
 
@@ -71,7 +71,7 @@ Bộ slide chỉ nói điều sản phẩm đang làm được, và gắn nhãn 
 | Mọi lời gọi mô hình qua AI Gateway; không lưu khóa AI cá nhân | đang chạy | ADR 0051 |
 | Dữ liệu tách theo tổ chức | đang chạy | ADR 0008 |
 | Nhật ký kiểm toán chỉ thêm | đang chạy | ADR 0012 |
-| Work Graph tự dựng từ việc, họp, dự án, người & agent, phòng ban, tài liệu, kênh | đang chạy | ADR 0019, `docs/superpowers/specs/2026-10-07-work-graph-foundation-design.md` |
+| Work Graph tự dựng từ việc, họp, dự án, người & agent, phòng ban, tài liệu, kênh | đang chạy (cờ `graph`, `graph_ui` mặc định tắt; deck trình bày ở trạng thái bật) | ADR 0019, `docs/superpowers/specs/2026-10-07-work-graph-foundation-design.md` |
 | Quan hệ "được bàn trong" do người gắn | chưa làm (lát 3) | cùng spec, §1.2 và §13 |
 | Context Engine: Mind và agent đọc đồ thị lấy ngữ cảnh | **lộ trình** | cùng spec, §2 (ngoài phạm vi) |
 | Email Hub | đang chạy | `apps/web/app/[orgSlug]/[workspaceSlug]/email` |
@@ -80,8 +80,13 @@ Bộ slide chỉ nói điều sản phẩm đang làm được, và gắn nhãn 
 | Cây đơn vị nhiều cấp, một trưởng và các phó, workspace của đơn vị, thành viên theo đơn vị trong hồ sơ | đang chạy (v1.26.0) | ADR 0068 |
 | Năm công tắc liên đới; mặc định Phụ trách cấp dưới và Tổng hợp công việc **tắt**, ba công tắc còn lại bật; chỉ chủ / quản trị tổ chức gạt, có xem trước | đang chạy | ADR 0068 §5–6, ADR 0061–0065 |
 | Trang chủ "Vị trí của tôi": Từ cấp trên, Nhánh của tôi | đang chạy | ADR 0066 |
-| Dựng cây đơn vị qua trợ lý AI bên ngoài (MCP) | cần bật MCP Connector | ADR 0067 |
-| Thư ký Mind (biên bản, việc cần làm) | **cần bật** | cờ `meeting_scribe`, `meeting_minutes` mặc định tắt |
+| Dựng cây đơn vị qua trợ lý AI bên ngoài (MCP) | đang chạy (cờ `mcp_connector` mặc định tắt; deck trình bày ở trạng thái bật) | ADR 0067 |
+| Thư ký Mind (biên bản, việc cần làm) | đang chạy (cờ `meeting_scribe`, `meeting_minutes` mặc định tắt; deck trình bày ở trạng thái bật) | ADR 0045 |
+| Hỏi Mind: một lượt hỏi chỉ đọc, trả lời có trích dẫn tới dữ liệu người hỏi được xem | đang chạy | `POST /workspaces/{id}/ai/ask` |
+| Tạo việc từ tin nhắn có gợi ý bằng AI; Bắt kịp nhanh (AI tóm tắt tin chưa đọc) | đang chạy | `Chat task draft`, `Chat CatchUp` |
+| Khách vào cuộc họp bằng link, không cần tài khoản | đang chạy | UNI-901, ADR 0063 (bối cảnh) |
+| Workspace không gắn đơn vị là workspace độc lập; gắn được một workspace có sẵn vào đơn vị | đang chạy | ADR 0068 §1–2 |
+| Đổi đơn vị cha, đổi người phụ trách có bản xem trước quyền; ngừng hoạt động giữ dữ liệu | đang chạy | ADR 0068 §6, F-03 |
 | Tổ chuyên môn sinh hoạt ít nhất 2 tuần một lần; tổ trưởng, tổ phó | quy định của trường | Thông tư 32/2020/TT-BGDĐT, Điều 14 |
 | Một hiệu trưởng; một phó hiệu trưởng ở trường chính và ở mỗi phân hiệu | quy định của trường công | Nghị quyết 37/2026/NQ-CP |
 | Kênh thông báo đơn vị: người phụ trách và người được chỉ định đăng, mọi người trong nhánh đọc và thả cảm xúc, bài đăng có thông báo đẩy | đang chạy | ADR 0064 (§7, §8, §10) |
@@ -91,6 +96,10 @@ Bộ slide chỉ nói điều sản phẩm đang làm được, và gắn nhãn 
 | Trạm y tế cấp xã là đơn vị sự nghiệp công lập thuộc UBND xã, có các điểm trạm | quy định ngành y tế | Thông tư 43/2025/TT-BYT (hiệu lực 01/01/2026) |
 | Mỗi đơn vị đặt công tắc riêng, gần nhất thắng; Phụ trách cấp dưới xét tại đơn vị giữ workspace, nên một nhánh tắt thì cấp trên không vào workspace của nhánh đó | đang chạy | ADR 0068 §5, ADR 0061 §1 |
 | Một người phụ trách nhiều đơn vị (Phó Chủ tịch kiêm giám đốc trung tâm) | được: mỗi đơn vị một trưởng, không giới hạn theo người | `idx_department_managers_one_head` |
+
+Deck trình bày như khi **mọi cờ tính năng đã bật** (theo yêu cầu, 2026-12-02): không còn nhãn CẦN BẬT; nhãn LỘ TRÌNH chỉ dành cho phần chưa xây (Context Engine). Bảng trên ghi cờ nào mặc định tắt.
+
+Chương 5 lấy ví dụ **Công ty X** (ba khối, chín phòng ban), chương 6 lấy **Công ty Y** (15 người, ba workspace); tên và số liệu là minh hoạ.
 
 Chương 3 là ví dụ minh hoạ cho **trường công**; tạm thời mỗi phân hiệu có tổ chuyên môn riêng. Chương 4 lấy ví dụ một **xã** (có ghi chú cho phường); tình huống ứng phó bão là kịch bản minh hoạ, số liệu có nhãn MINH HỌA. Các giới hạn của bản hiện tại (một đơn vị chính mỗi người, không mời họp sang nhánh anh em, …) không đưa lên slide.
 
