@@ -1,4 +1,4 @@
-<title>UniWork Architecture</title>
+<title>UniWork Overview</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta charset="UTF-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,10 +59,10 @@ p,.cd span,.why span,.prin span,.ev b,.pi span,.card p{text-wrap:pretty}
 .badge{position:absolute;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(6,17,25,.88);border:1px solid rgba(148,163,184,.35);font-size:14.5px;font-weight:700;white-space:nowrap;box-shadow:0 10px 30px -10px rgba(0,0,0,.8)}
 .badge i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#062026}
 .badge i svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.hero .copy{position:absolute;left:80px;top:96px;width:640px}
+.hero .copy{position:absolute;left:80px;top:96px;width:700px}
 .hero .brandline{font-size:20px;font-weight:800;letter-spacing:.06em;color:var(--teal)}
-.hero h1{font-size:84px;margin-top:26px;line-height:1.32}
-html[lang="en"] .hero h1{font-size:74px}
+.hero h1{font-size:64px;margin-top:26px;line-height:1.32}
+html[lang="en"] .hero h1{font-size:56px}
 .hero .lead{margin-top:36px;font-size:19px;font-weight:600;color:#A9BEC6;letter-spacing:.01em}
 .hero .lead b{color:#E6F4F6}
 .nums{display:grid;grid-template-columns:repeat(3,196px);gap:10px 14px;margin-top:34px}
@@ -581,15 +581,15 @@ body.fs:not(.awake){cursor:none}
 <div class="viewport" id="vp">
 <div class="stage" id="stage">
 <div class="frame">
-  <header class="fh"><div class="brand"><svg viewBox="0 0 128 92" aria-hidden="true"><use href="#uwmark"/></svg>UniWork</div><div class="hr2"><div class="lang" role="group" aria-label="Ngôn ngữ"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div><div class="kind">HỒ SƠ KIẾN TRÚC</div></div></header>
+  <header class="fh"><div class="brand"><svg viewBox="0 0 128 92" aria-hidden="true"><use href="#uwmark"/></svg>UniWork</div><div class="hr2"><div class="lang" role="group" aria-label="Ngôn ngữ"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div><div class="kind">HỒ SƠ GIẢI PHÁP</div></div></header>
 
   <!-- 1 · COVER -->
-  <section class="slide on" data-chap="UNIWORK · HỒ SƠ KIẾN TRÚC">
+  <section class="slide on" data-chap="UNIWORK · HỒ SƠ GIẢI PHÁP">
     <div class="hero">
       <div class="grid-bg"></div>
       <div class="copy">
         <div class="brandline b">WORK OS KỶ NGUYÊN AI</div>
-        <h1 class="ttl b"><span class="ink">Kiến trúc<br>tổng quan</span></h1>
+        <h1 class="ttl b"><span class="ink">Một nền tảng<br>cho mọi tổ chức</span></h1>
         <p class="lead b">Nơi <b>con người và agent cùng làm chủ công việc</b>: nhiệm vụ, cuộc họp, tài liệu và trao đổi trên một nền tảng thống nhất.</p>
         <div class="nums b"><button type="button" data-go="3"><b>01</b><span>Kiến trúc 5 tầng</span></button><button type="button" data-go="5"><b>02</b><span>Work Graph</span></button><button type="button" data-go="10"><b>03</b><span>Cho trường học</span></button><button type="button" data-go="15"><b>04</b><span>Cho xã, phường</span></button><button type="button" data-go="21"><b>05</b><span>Doanh nghiệp nhiều cấp</span></button><button type="button" data-go="26"><b>06</b><span>Doanh nghiệp nhỏ</span></button></div>
         <div class="tags b"><span>UniWork Web</span><span>UniChat</span><span>uniOffice</span><span>Work Graph</span><span class="hl"><span class="mind" style="--ms:18px"><svg><use href="#mindmark"/></svg></span>UniWork Mind</span></div>
@@ -1422,7 +1422,7 @@ body.fs:not(.awake){cursor:none}
   </section>
 
   <!-- 30 · CLOSING -->
-  <section class="slide" data-chap="UNIWORK · HỒ SƠ KIẾN TRÚC">
+  <section class="slide" data-chap="UNIWORK · HỒ SƠ GIẢI PHÁP">
     <svg class="chapbg" id="endbg" viewBox="0 0 1600 788" aria-hidden="true"></svg>
     <div class="chap"><div class="glass b"><div>
       <svg viewBox="0 0 128 92" style="width:84px" aria-hidden="true"><use href="#uwmark"/></svg>
@@ -1432,7 +1432,7 @@ body.fs:not(.awake){cursor:none}
   </section>
 
   <div class="narr" id="narr" hidden><button class="nb2" id="bPrev" type="button" aria-label="Bước trước" title="Bước trước (←)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="no" id="narrNo"></span><span class="tx" id="narrTx" aria-live="polite"></span><span class="seg" id="narrSeg" role="group" aria-label="Các bước"></span><button class="nb2" id="bNext" type="button" aria-label="Bước tiếp" title="Bước tiếp (→)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="nb2 play" id="bPlay" type="button" aria-pressed="false" title="Tự chạy các bước còn lại">▶ Tự chạy</button></div>
-  <footer class="ff"><span id="chap">• UNIWORK · HỒ SƠ KIẾN TRÚC</span><span class="r"><b>UW</b>UNIWORK | HỒ SƠ KIẾN TRÚC</span></footer>
+  <footer class="ff"><span id="chap">• UNIWORK · HỒ SƠ GIẢI PHÁP</span><span class="r"><b>UW</b>UNIWORK | HỒ SƠ GIẢI PHÁP</span></footer>
 </div>
 </div>
 </div>
@@ -1542,9 +1542,9 @@ function wire(svg,cx,cy,a,count,gap,delay){
 /* language: Vietnamese is the page's source text; English comes from this table. EN is the default. */
 var LANG='en';try{var _l=localStorage.getItem('uw-pitch-lang');if(_l==='vi'||_l==='en')LANG=_l;}catch(e){}
 var EN={
-  "HỒ SƠ KIẾN TRÚC": "ARCHITECTURE PROFILE",
-  "UNIWORK · HỒ SƠ KIẾN TRÚC": "UNIWORK · ARCHITECTURE PROFILE",
-  "UNIWORK | HỒ SƠ KIẾN TRÚC": "UNIWORK | ARCHITECTURE PROFILE",
+  "HỒ SƠ GIẢI PHÁP": "SOLUTION PROFILE",
+  "UNIWORK · HỒ SƠ GIẢI PHÁP": "UNIWORK · SOLUTION PROFILE",
+  "UNIWORK | HỒ SƠ GIẢI PHÁP": "UNIWORK | SOLUTION PROFILE",
   "CHƯƠNG 01 · KIẾN TRÚC TỔNG QUAN": "CHAPTER 01 · ARCHITECTURE OVERVIEW",
   "CHƯƠNG 02 · WORK GRAPH & TRI THỨC DOANH NGHIỆP": "CHAPTER 02 · WORK GRAPH & COMPANY KNOWLEDGE",
   "Trước": "Back",
@@ -1794,6 +1794,8 @@ var EN={
   "CÓ WORK GRAPH": "WITH THE WORK GRAPH",
   "Bắt đầu với 5 nguồn có trích dẫn.": "It starts with 5 cited sources.",
   "Một nền tảng ·": "One platform ·",
+  "Một nền tảng": "One platform,",
+  "cho mọi tổ chức": "every organization",
   "Một dữ liệu": "One truth",
   "Con người và agent cùng làm chủ công việc.": "People and agents own the work together.",
   "Mỗi công cụ giữ một mảnh thông tin: tin nhắn, cuộc họp, tài liệu, công việc.": "Each tool holds one piece: messages, meetings, documents, tasks.",

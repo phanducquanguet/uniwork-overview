@@ -1,9 +1,9 @@
 # UniWork Overview
 
-Repo `UNIAI-TEAM/uniwork-overview`: nguồn của bộ slide **UniWork Architecture**.
+Repo `phanducquanguet/uniwork-overview`: nguồn của bộ slide **UniWork Overview**.
 
 
-Hồ sơ kiến trúc UniWork: bộ slide 30 trang, song ngữ **EN / VI** (mặc định EN), trình bày kiến trúc 5 tầng, nguyên tắc nền tảng, chương Work Graph (giữ tri thức doanh nghiệp, agent vào việc là có ngữ cảnh), chương triển khai cho một trường công nhiều phân hiệu (cây đơn vị, năm công tắc liên đới, chu kỳ tổ chuyên môn, sáu bước triển khai) và chương triển khai cho xã, phường (UBND, các phòng chuyên môn, trường học, trạm y tế và từng thôn; tình huống ứng phó bão; sáu bước triển khai), chương doanh nghiệp nhiều cấp (khối, phòng ban; liên đới; vòng đời nhân sự; sáu bước) và chương doanh nghiệp nhỏ không cần cây đơn vị (một tổ chức, vài workspace; một ngày làm việc; bốn bước bắt đầu).
+Hồ sơ giải pháp UniWork: bộ slide 30 trang, song ngữ **EN / VI** (mặc định EN), trình bày kiến trúc 5 tầng, nguyên tắc nền tảng, chương Work Graph (giữ tri thức doanh nghiệp, agent vào việc là có ngữ cảnh), chương triển khai cho một trường công nhiều phân hiệu (cây đơn vị, năm công tắc liên đới, chu kỳ tổ chuyên môn, sáu bước triển khai) và chương triển khai cho xã, phường (UBND, các phòng chuyên môn, trường học, trạm y tế và từng thôn; tình huống ứng phó bão; sáu bước triển khai), chương doanh nghiệp nhiều cấp (khối, phòng ban; liên đới; vòng đời nhân sự; sáu bước) và chương doanh nghiệp nhỏ không cần cây đơn vị (một tổ chức, vài workspace; một ngày làm việc; bốn bước bắt đầu).
 
 Toàn bộ nằm trong một file `index.html` (HTML, CSS, JS), không cần build.
 
