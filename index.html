@@ -497,6 +497,20 @@ svg.layer{position:absolute;left:0;top:0;width:1600px;height:788px;overflow:visi
 .roles .k{font-family:var(--f-m);font-size:12.5px;letter-spacing:.12em}
 .roles b{color:#E6F1F5;font-weight:700;margin-right:4px}
 
+/* bridge to the solution chapters */
+.hubs{position:absolute;left:64px;top:170px;width:1472px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.hub{all:unset;cursor:pointer;box-sizing:border-box;height:400px;border-radius:16px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,#0A1D27),#081822);padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.slide.on .hub.b{transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1),border-color .25s;transition-delay:var(--d,0s),var(--d,0s),0s}
+.hub:hover{border-color:var(--c)}
+.hub:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.hub .hn{font-family:var(--f-m);font-size:13px;letter-spacing:.14em;color:var(--c)}
+.hub b{font-size:24px;font-weight:800;line-height:1.25;margin-top:4px}
+.hub .hx{font-size:14px;color:#CFE3E8}
+.hub .hk{margin-top:12px;font-family:var(--f-m);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.hub .hv{font-size:15px;line-height:1.45;color:#E6F1F5}
+.hub .ht{margin-top:auto;align-self:flex-start;font-family:var(--f-m);font-size:12.5px;letter-spacing:.1em;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:999px;padding:3px 10px}
+.hub .hgo{margin-top:10px;font-size:14.5px;font-weight:700;color:var(--teal)}
+
 /* deployment steps */
 .dps{position:absolute;left:64px;top:160px;width:1472px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:240px;gap:16px}
 .dps.four{grid-template-columns:repeat(4,1fr)}
@@ -590,8 +604,8 @@ body.fs:not(.awake){cursor:none}
       <div class="copy">
         <div class="brandline b">WORK OS KỶ NGUYÊN AI</div>
         <h1 class="ttl b"><span class="ink">Một nền tảng<br>cho mọi tổ chức</span></h1>
-        <p class="lead b">Nơi <b>con người và agent cùng làm chủ công việc</b>: nhiệm vụ, cuộc họp, tài liệu và trao đổi trên một nền tảng thống nhất.</p>
-        <div class="nums b"><button type="button" data-go="3"><b>01</b><span>Kiến trúc 5 tầng</span></button><button type="button" data-go="5"><b>02</b><span>Work Graph</span></button><button type="button" data-go="10"><b>03</b><span>Cho trường học</span></button><button type="button" data-go="15"><b>04</b><span>Cho xã, phường</span></button><button type="button" data-go="21"><b>05</b><span>Doanh nghiệp nhiều cấp</span></button><button type="button" data-go="26"><b>06</b><span>Doanh nghiệp nhỏ</span></button></div>
+        <p class="lead b">Nơi <b>con người và agent cùng làm chủ công việc</b>: nhiệm vụ, cuộc họp, tài liệu và trao đổi, cho trường học, xã phường và doanh nghiệp.</p>
+        <div class="nums b"><button type="button" data-go="#s-chap1"><b>01</b><span>Kiến trúc tổng quan</span></button><button type="button" data-go="#s-chap"><b>02</b><span>Work Graph</span></button><button type="button" data-go="#s-chap3"><b>03</b><span>Cho trường học</span></button><button type="button" data-go="#s-chap4"><b>04</b><span>Cho xã, phường</span></button><button type="button" data-go="#s-chap5"><b>05</b><span>Doanh nghiệp nhiều cấp</span></button><button type="button" data-go="#s-chap6"><b>06</b><span>Doanh nghiệp nhỏ</span></button></div>
         <div class="tags b"><span>UniWork Web</span><span>UniChat</span><span>uniOffice</span><span>Work Graph</span><span class="hl"><span class="mind" style="--ms:18px"><svg><use href="#mindmark"/></svg></span>UniWork Mind</span></div>
       </div>
       <svg class="iso b" id="iso" viewBox="0 0 720 660" role="img" aria-label="Minh họa nền tảng: AI Core làm việc qua mô-đun nghiệp vụ bằng đề xuất có người duyệt, gọi mô hình trên hạ tầng cloud qua AI Gateway; chỉ mô-đun nghiệp vụ đọc và ghi khối dữ liệu."></svg>
@@ -603,7 +617,7 @@ body.fs:not(.awake){cursor:none}
   </section>
 
   <!-- 2 · CHAPTER -->
-  <section class="slide" data-chap="CHƯƠNG 01 · KIẾN TRÚC TỔNG QUAN">
+  <section class="slide" id="s-chap1" data-chap="CHƯƠNG 01 · KIẾN TRÚC TỔNG QUAN">
     <svg class="chapbg" id="chapbg" viewBox="0 0 1600 788" aria-hidden="true"></svg>
     <div class="chap"><div class="glass b"><div>
       <span class="pill">CHƯƠNG 1</span>
@@ -659,7 +673,7 @@ body.fs:not(.awake){cursor:none}
           <div class="rc"><h4>Xây một lần, mọi mô-đun dùng lại</h4>
             <div class="cards" style="grid-template-columns:repeat(3,1fr)">
               <div class="cd"><b>Danh tính &amp; quyền</b><span>Đăng nhập · 2 bước</span></div>
-              <div class="cd"><b>Realtime</b><span>Cập nhật tức thì</span></div>
+              <div class="cd"><b>Cây đơn vị</b><span>Phụ trách · liên đới</span></div>
               <div class="cd"><b>Nhật ký kiểm toán</b><span>Chỉ thêm, không sửa</span></div>
               <div class="cd"><b>Work Graph</b><span>Nối việc · người · họp</span></div>
               <div class="cd"><b>Thông báo</b><span>Email · push · gọi</span></div>
@@ -684,6 +698,7 @@ body.fs:not(.awake){cursor:none}
 
   <!-- 4 · PRINCIPLES -->
   <section class="slide" data-chap="CHƯƠNG 01 · KIẾN TRÚC TỔNG QUAN">
+    <div class="pageno">04</div>
     <div class="ph"><div class="eyebrow dot b">Vì sao UniWork · Nguyên tắc kiến trúc</div><h2 class="ttl b">Tư duy thiết kế &amp; nguyên tắc nền tảng</h2><p class="lead b">Agent là thành viên của đội, nên kiến trúc phải giữ an toàn, minh bạch và truy vết được ngay từ dữ liệu.</p></div>
     <div class="pan b" style="left:56px;width:716px">
       <div class="top"><span class="chip">WHY UNIWORK</span><b>Điểm khác biệt</b><span class="cnt">04 LÝ DO</span></div>
@@ -807,7 +822,20 @@ body.fs:not(.awake){cursor:none}
     </div>
   </section>
 
-  <!-- 10 · CHAPTER 3 -->
+  <!-- 10 · SOLUTIONS BY ORGANIZATION TYPE -->
+  <section class="slide" id="s-hub" data-chap="GIẢI PHÁP THEO MÔ HÌNH TỔ CHỨC">
+    <div class="ah"><div class="eyebrow dash b">Giải pháp triển khai</div><h2 class="ttl b">Chọn mô hình gần với tổ chức của bạn</h2><p class="lead b">Ba mô hình đầu dựng trên cây đơn vị, doanh nghiệp nhỏ chỉ cần vài workspace. Mỗi chương đứng riêng: trình bày chương hợp với người nghe.</p></div>
+    <div class="pageno">10</div>
+    <div class="hubs">
+      <button type="button" class="hub b" data-go="#s-chap3" style="--c:var(--blue)"><span class="hn">CHƯƠNG 03</span><b>Trường học</b><span class="hx">Trường THPT X · 3 phân hiệu · 9 tổ</span><span class="hk">Cấu trúc</span><span class="hv">Trường → phân hiệu → tổ chuyên môn</span><span class="hk">Điểm nhấn</span><span class="hv">Văn bản đi xuống, số liệu đi lên; một chu kỳ của tổ chuyên môn</span><span class="ht">DÙNG CÂY ĐƠN VỊ</span><span class="hgo">Xem chương 3 →</span></button>
+      <button type="button" class="hub b" data-go="#s-chap4" style="--c:var(--green)"><span class="hn">CHƯƠNG 04</span><b>Xã, phường</b><span class="hx">Xã X · 4 cơ quan · 3 trường · trạm y tế · 12 thôn</span><span class="hk">Cấu trúc</span><span class="hv">UBND → phòng, trường, trạm y tế → thôn</span><span class="hk">Điểm nhấn</span><span class="hv">Chỉ đạo đi xuống, báo cáo đi lên; tình huống ứng phó bão</span><span class="ht">DÙNG CÂY ĐƠN VỊ</span><span class="hgo">Xem chương 4 →</span></button>
+      <button type="button" class="hub b" data-go="#s-chap5" style="--c:var(--violet)"><span class="hn">CHƯƠNG 05</span><b>Doanh nghiệp nhiều cấp</b><span class="hx">Công ty X · 3 khối · 9 phòng ban</span><span class="hk">Cấu trúc</span><span class="hv">Công ty → khối → phòng ban</span><span class="hk">Điểm nhấn</span><span class="hv">Chính sách đi xuống, số liệu đi lên; vòng đời nhân sự</span><span class="ht">DÙNG CÂY ĐƠN VỊ</span><span class="hgo">Xem chương 5 →</span></button>
+      <button type="button" class="hub b" data-go="#s-chap6" style="--c:var(--gold)"><span class="hn">CHƯƠNG 06</span><b>Doanh nghiệp nhỏ</b><span class="hx">Công ty Y · 15 người · 3 workspace</span><span class="hk">Cấu trúc</span><span class="hv">Tổ chức → vài workspace</span><span class="hk">Điểm nhấn</span><span class="hv">Một ngày trong một ứng dụng; bắt đầu trong 4 bước</span><span class="ht">CHƯA CẦN CÂY ĐƠN VỊ</span><span class="hgo">Xem chương 6 →</span></button>
+    </div>
+    <div class="prof" style="top:612px;padding-left:20px"><span class="k">CÂY ĐƠN VỊ</span><span class="to">Đơn vị lồng nhau nhiều cấp, mỗi đơn vị có người phụ trách và workspace; năm công tắc liên đới nối cấp trên với cấp dưới</span></div>
+  </section>
+
+  <!-- 11 · CHAPTER 3 -->
   <section class="slide" id="s-chap3" data-chap="CHƯƠNG 03 · TRIỂN KHAI CHO TRƯỜNG HỌC">
     <svg class="chapbg tree3" id="tree3" viewBox="0 0 1600 788" aria-hidden="true"></svg>
     <div class="chap"><div class="glass b"><div>
@@ -817,10 +845,10 @@ body.fs:not(.awake){cursor:none}
     </div></div></div>
   </section>
 
-  <!-- 11 · ONE SCHOOL, MANY CAMPUSES -->
+  <!-- 12 · ONE SCHOOL, MANY CAMPUSES -->
   <section class="slide" id="s-org" data-chap="CHƯƠNG 03 · TRIỂN KHAI CHO TRƯỜNG HỌC">
     <div class="ah"><div class="eyebrow dash b">Cơ cấu</div><h2 class="ttl b">Một trường, nhiều phân hiệu, nhiều tổ</h2><p class="lead b">Cơ cấu của trường dựng thành cây đơn vị: mỗi phân hiệu có tổ chuyên môn riêng, mỗi đơn vị có người phụ trách và workspace riêng.</p></div>
-    <div class="pageno">11</div>
+    <div class="pageno">12</div>
     <span class="status live">ĐANG CHẠY</span>
     <div class="canvas" style="left:64px;width:1472px"><h5>CÂY ĐƠN VỊ · TRƯỜNG THPT X</h5></div>
     <svg class="layer" data-edges></svg>
@@ -828,10 +856,10 @@ body.fs:not(.awake){cursor:none}
     <div class="prof st" data-st="5:in"><span class="av">LA</span><b>Lan</b><span class="k">ĐƠN VỊ</span><span class="to">Tổ Toán – Tin · Phân hiệu A</span><span class="arr">→</span><span class="res">Tự vào workspace của tổ</span></div>
   </section>
 
-  <!-- 12 · LINKS: DOCUMENTS DOWN, NUMBERS UP -->
+  <!-- 13 · LINKS: DOCUMENTS DOWN, NUMBERS UP -->
   <section class="slide fp" id="s-flow" data-chap="CHƯƠNG 03 · TRIỂN KHAI CHO TRƯỜNG HỌC">
     <div class="ah"><div class="eyebrow dash b">Liên đới</div><h2 class="ttl b">Văn bản đi xuống, số liệu đi lên</h2><p class="lead b">Năm công tắc liên đới nối các đơn vị trong cây. Với một trường nhiều phân hiệu, nên bật cả năm.</p></div>
-    <div class="pageno">12</div>
+    <div class="pageno">13</div>
     <span class="status live">ĐANG CHẠY</span>
     <div class="canvas" style="left:64px;width:740px"><h5>CÂY ĐƠN VỊ · TRƯỜNG THPT X</h5></div>
     <svg class="layer" data-edges></svg>
@@ -880,10 +908,10 @@ body.fs:not(.awake){cursor:none}
     </div>
   </section>
 
-  <!-- 13 · A SUBJECT TEAM'S CYCLE -->
+  <!-- 14 · A SUBJECT TEAM'S CYCLE -->
   <section class="slide" id="s-cycle" data-chap="CHƯƠNG 03 · TRIỂN KHAI CHO TRƯỜNG HỌC">
     <div class="ah"><div class="eyebrow dash b">Tổ chuyên môn</div><h2 class="ttl b">Một chu kỳ của tổ chuyên môn</h2><p class="lead b">Từ chỉ đạo của trường đến tiến độ của từng giáo viên, ở một nơi, mỗi hai tuần.</p></div>
-    <div class="pageno">13</div>
+    <div class="pageno">14</div>
     <span class="status live">ĐANG CHẠY</span>
     <svg class="layer" aria-hidden="true">
       <path class="cx" data-st="2:hl" d="M328 228H363M357 222L363 228L357 234"/>
@@ -957,10 +985,10 @@ body.fs:not(.awake){cursor:none}
     </div>
   </section>
 
-  <!-- 14 · DEPLOYMENT IN SIX STEPS -->
+  <!-- 15 · DEPLOYMENT IN SIX STEPS -->
   <section class="slide" id="s-deploy" data-chap="CHƯƠNG 03 · TRIỂN KHAI CHO TRƯỜNG HỌC">
     <div class="ah"><div class="eyebrow dash b">Cách triển khai</div><h2 class="ttl b">Triển khai trong 6 bước</h2><p class="lead b">Dựng một lần theo cơ cấu của trường; sau đó mỗi thay đổi nhân sự chỉ là đổi đơn vị trong hồ sơ.</p></div>
-    <div class="pageno">14</div>
+    <div class="pageno">15</div>
     <span class="status live">ĐANG CHẠY</span>
     <div class="dps">
       <div class="dp" data-st="1:act 2:past"><div class="dh"><span class="no">01</span><b>Tạo tổ chức của trường</b></div><p>Cả trường là một tổ chức. Hiệu trưởng là chủ; cán bộ CNTT hoặc văn thư được giao quyền quản trị.</p><div class="meta"><div><span>Ai làm</span><i>Hiệu trưởng</i></div><div><span data-en="Where">Ở đâu</span><i>Đăng ký · Cài đặt tổ chức</i></div></div></div>
@@ -972,7 +1000,7 @@ body.fs:not(.awake){cursor:none}
     </div>
   </section>
 
-  <!-- 15 · CHAPTER 4 -->
+  <!-- 16 · CHAPTER 4 -->
   <section class="slide" id="s-chap4" data-chap="CHƯƠNG 04 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
     <svg class="chapbg tree3" id="tree4" viewBox="0 0 1600 788" aria-hidden="true"></svg>
     <div class="chap"><div class="glass b"><div>
@@ -982,10 +1010,10 @@ body.fs:not(.awake){cursor:none}
     </div></div></div>
   </section>
 
-  <!-- 16 · ONE COMMITTEE, ITS DIVISIONS, EVERY VILLAGE -->
+  <!-- 17 · ONE COMMITTEE, ITS DIVISIONS, EVERY VILLAGE -->
   <section class="slide" id="s-xorg" data-chap="CHƯƠNG 04 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
     <div class="ah"><div class="eyebrow dash b">Bộ máy</div><h2 class="ttl b">Một UBND, các phòng và từng thôn</h2><p class="lead b">Bộ máy của xã thành cây đơn vị: các phòng, trung tâm và từng thôn, mỗi đơn vị có người phụ trách và workspace riêng.</p></div>
-    <div class="pageno">16</div>
+    <div class="pageno">17</div>
     <span class="status live">ĐANG CHẠY</span>
     <div class="canvas" style="left:64px;width:1472px"><h5>CÂY ĐƠN VỊ · XÃ X</h5></div>
     <svg class="layer" data-edges></svg>
@@ -996,20 +1024,20 @@ body.fs:not(.awake){cursor:none}
     <div class="prof st" style="top:642px" data-st="5:in"><span class="av">LO</span><b>Long</b><span class="k">TRƯỞNG THÔN MỚI</span><span class="to">Thôn 3</span><span class="arr">→</span><span class="res">Thành quản trị workspace của thôn</span></div>
   </section>
 
-  <!-- 17 · SCHOOLS AND HEALTH IN THE SAME TREE -->
+  <!-- 18 · SCHOOLS AND HEALTH IN THE SAME TREE -->
   <section class="slide" id="s-xsvc" data-chap="CHƯƠNG 04 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
     <div class="ah"><div class="eyebrow dash b">Đơn vị sự nghiệp</div><h2 class="ttl b">Trường học, trạm y tế trong cây của xã</h2><p class="lead b">Trường mầm non, tiểu học, THCS và trạm y tế xã đều do UBND xã quản lý. Đưa cả vào cây đơn vị, mỗi nơi giữ workspace riêng.</p></div>
-    <div class="pageno">17</div>
+    <div class="pageno">18</div>
     <span class="status live">ĐANG CHẠY</span>
     <div class="canvas" style="left:64px;width:1472px"><h5>CÂY ĐƠN VỊ · XÃ X</h5></div>
     <svg class="layer" data-edges></svg>
     <div class="prof st" style="padding-left:20px" data-st="4:in"><span class="k">CHUNG MỘT ĐƯỜNG</span><span class="to">Văn bản, kênh thông báo, lời mời họp của xã đến cả giáo viên và nhân viên y tế</span><span class="arr">↑</span><span class="res">Số liệu công việc đi lên</span></div>
   </section>
 
-  <!-- 18 · LINKS: DIRECTION DOWN, REPORTS UP -->
+  <!-- 19 · LINKS: DIRECTION DOWN, REPORTS UP -->
   <section class="slide fp" id="s-xflow" data-chap="CHƯƠNG 04 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
     <div class="ah"><div class="eyebrow dash b">Liên đới</div><h2 class="ttl b">Chỉ đạo đi xuống, báo cáo đi lên</h2><p class="lead b">Năm công tắc liên đới nối UBND với các phòng, trường học, trạm y tế và từng thôn. Với xã, phường, nên bật cả năm.</p></div>
-    <div class="pageno">18</div>
+    <div class="pageno">19</div>
     <span class="status live">ĐANG CHẠY</span>
     <div class="canvas" style="left:64px;width:740px"><h5>CÂY ĐƠN VỊ · XÃ X</h5></div>
     <svg class="layer" data-edges></svg>
@@ -1068,10 +1096,10 @@ body.fs:not(.awake){cursor:none}
     </div>
   </section>
 
-  <!-- 19 · STORM RESPONSE -->
+  <!-- 20 · STORM RESPONSE -->
   <section class="slide" id="s-storm" data-chap="CHƯƠNG 04 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
     <div class="ah"><div class="eyebrow dash b">Tình huống</div><h2 class="ttl b">Ứng phó bão: từ chỉ đạo đến từng thôn</h2><p class="lead b">Khi có bão, chỉ đạo, phương án, thông báo và việc cần làm đi trên một đường; ai làm gì đều thấy được.</p></div>
-    <div class="pageno">19</div>
+    <div class="pageno">20</div>
     <span class="status live">ĐANG CHẠY</span>
     <svg class="layer" aria-hidden="true">
       <path class="cx" data-st="2:hl" d="M328 228H363M357 222L363 228L357 234"/>
@@ -1145,10 +1173,10 @@ body.fs:not(.awake){cursor:none}
     </div>
   </section>
 
-  <!-- 20 · DEPLOYMENT IN SIX STEPS -->
+  <!-- 21 · DEPLOYMENT IN SIX STEPS -->
   <section class="slide" id="s-xdeploy" data-chap="CHƯƠNG 04 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
     <div class="ah"><div class="eyebrow dash b">Cách triển khai</div><h2 class="ttl b">Triển khai trong 6 bước</h2><p class="lead b">Dựng một lần theo bộ máy của xã; khi nhân sự đổi, chỉ cần đổi đơn vị trong hồ sơ hoặc người phụ trách.</p></div>
-    <div class="pageno">20</div>
+    <div class="pageno">21</div>
     <span class="status live">ĐANG CHẠY</span>
     <div class="dps">
       <div class="dp" data-st="1:act 2:past"><div class="dh"><span class="no">01</span><b>Tạo tổ chức của xã</b></div><p>Cả xã là một tổ chức. Chủ tịch UBND là chủ; công chức Văn phòng HĐND và UBND được giao quyền quản trị.</p><div class="meta"><div><span>Ai làm</span><i>Chủ tịch UBND xã</i></div><div><span data-en="Where">Ở đâu</span><i>Đăng ký · Cài đặt tổ chức</i></div></div></div>
@@ -1160,7 +1188,7 @@ body.fs:not(.awake){cursor:none}
     </div>
   </section>
 
-  <!-- 21 · CHAPTER 5 -->
+  <!-- 22 · CHAPTER 5 -->
   <section class="slide" id="s-chap5" data-chap="CHƯƠNG 05 · DOANH NGHIỆP NHIỀU CẤP">
     <svg class="chapbg tree3" id="tree5" viewBox="0 0 1600 788" aria-hidden="true"></svg>
     <div class="chap"><div class="glass b"><div>
@@ -1170,10 +1198,10 @@ body.fs:not(.awake){cursor:none}
     </div></div></div>
   </section>
 
-  <!-- 22 · COMPANY, DIVISIONS, DEPARTMENTS -->
+  <!-- 23 · COMPANY, DIVISIONS, DEPARTMENTS -->
   <section class="slide" id="s-corg" data-chap="CHƯƠNG 05 · DOANH NGHIỆP NHIỀU CẤP">
     <div class="ah"><div class="eyebrow dash b">Cơ cấu</div><h2 class="ttl b">Công ty, khối, phòng ban</h2><p class="lead b">Sơ đồ tổ chức thành cây đơn vị: mỗi khối, mỗi phòng có người phụ trách và workspace riêng; dự án liên phòng có workspace của dự án.</p></div>
-    <div class="pageno">22</div>
+    <div class="pageno">23</div>
     <span class="status live">ĐANG CHẠY</span>
     <div class="canvas" style="left:64px;width:1472px"><h5>CÂY ĐƠN VỊ · CÔNG TY X</h5></div>
     <svg class="layer" data-edges></svg>
@@ -1181,10 +1209,10 @@ body.fs:not(.awake){cursor:none}
     <div class="prof st" style="padding-left:20px" data-st="5:in"><span class="k">WORKSPACE DỰ ÁN</span><span class="to">Ra mắt sản phẩm Y</span><span class="arr">←</span><span class="res">Người của Phòng KD Hà Nội, Phòng Sản phẩm, Phòng Kỹ thuật</span></div>
   </section>
 
-  <!-- 23 · LINKS: POLICY DOWN, NUMBERS UP -->
+  <!-- 24 · LINKS: POLICY DOWN, NUMBERS UP -->
   <section class="slide fp" id="s-cflow" data-chap="CHƯƠNG 05 · DOANH NGHIỆP NHIỀU CẤP">
     <div class="ah"><div class="eyebrow dash b">Liên đới</div><h2 class="ttl b">Chính sách đi xuống, số liệu đi lên</h2><p class="lead b">Năm công tắc liên đới nối ban giám đốc, các khối và phòng ban. Với doanh nghiệp nhiều cấp, nên bật cả năm.</p></div>
-    <div class="pageno">23</div>
+    <div class="pageno">24</div>
     <span class="status live">ĐANG CHẠY</span>
     <div class="canvas" style="left:64px;width:740px"><h5>CÂY ĐƠN VỊ · CÔNG TY X</h5></div>
     <svg class="layer" data-edges></svg>
@@ -1233,10 +1261,10 @@ body.fs:not(.awake){cursor:none}
     </div>
   </section>
 
-  <!-- 24 · PEOPLE COME AND GO, THE STRUCTURE CHANGES -->
+  <!-- 25 · PEOPLE COME AND GO, THE STRUCTURE CHANGES -->
   <section class="slide" id="s-life" data-chap="CHƯƠNG 05 · DOANH NGHIỆP NHIỀU CẤP">
     <div class="ah"><div class="eyebrow dash b">Vòng đời nhân sự</div><h2 class="ttl b">Người đến, người đi, cơ cấu đổi</h2><p class="lead b">Mỗi thay đổi nhân sự là một thao tác trên cây đơn vị; quyền tự đi theo và dữ liệu không mất.</p></div>
-    <div class="pageno">24</div>
+    <div class="pageno">25</div>
     <span class="status live">ĐANG CHẠY</span>
     <svg class="layer" aria-hidden="true">
       <path class="cx" data-st="2:hl" d="M328 228H363M357 222L363 228L357 234"/>
@@ -1301,10 +1329,10 @@ body.fs:not(.awake){cursor:none}
     </div>
   </section>
 
-  <!-- 25 · DEPLOYMENT IN SIX STEPS -->
+  <!-- 26 · DEPLOYMENT IN SIX STEPS -->
   <section class="slide" id="s-cdeploy" data-chap="CHƯƠNG 05 · DOANH NGHIỆP NHIỀU CẤP">
     <div class="ah"><div class="eyebrow dash b">Cách triển khai</div><h2 class="ttl b">Triển khai trong 6 bước</h2><p class="lead b">Dựng một lần theo sơ đồ tổ chức; sau đó nhân sự cập nhật đơn vị trong hồ sơ là quyền tự theo.</p></div>
-    <div class="pageno">25</div>
+    <div class="pageno">26</div>
     <span class="status live">ĐANG CHẠY</span>
     <div class="dps">
       <div class="dp" data-st="1:act 2:past"><div class="dh"><span class="no">01</span><b>Tạo tổ chức của công ty</b></div><p>Cả công ty là một tổ chức. Tổng giám đốc là chủ; bộ phận IT hoặc nhân sự được giao quyền quản trị.</p><div class="meta"><div><span>Ai làm</span><i>Tổng giám đốc</i></div><div><span data-en="Where">Ở đâu</span><i>Đăng ký · Cài đặt tổ chức</i></div></div></div>
@@ -1316,7 +1344,7 @@ body.fs:not(.awake){cursor:none}
     </div>
   </section>
 
-  <!-- 26 · CHAPTER 6 -->
+  <!-- 27 · CHAPTER 6 -->
   <section class="slide" id="s-chap6" data-chap="CHƯƠNG 06 · DOANH NGHIỆP NHỎ">
     <svg class="chapbg tree3" id="tree6" viewBox="0 0 1600 788" aria-hidden="true"></svg>
     <div class="chap"><div class="glass b"><div>
@@ -1326,10 +1354,10 @@ body.fs:not(.awake){cursor:none}
     </div></div></div>
   </section>
 
-  <!-- 27 · ONE ORGANIZATION, A FEW WORKSPACES -->
+  <!-- 28 · ONE ORGANIZATION, A FEW WORKSPACES -->
   <section class="slide" id="s-sorg" data-chap="CHƯƠNG 06 · DOANH NGHIỆP NHỎ">
     <div class="ah"><div class="eyebrow dash b">Cơ cấu gọn</div><h2 class="ttl b">Một tổ chức, vài workspace</h2><p class="lead b">Không cần dựng cây: mời người vào workspace là làm việc được ngay. Khi công ty lớn hơn, bật cây đơn vị và gắn các workspace sẵn có vào.</p></div>
-    <div class="pageno">27</div>
+    <div class="pageno">28</div>
     <span class="status live">ĐANG CHẠY</span>
     <div class="canvas" style="left:64px;width:1472px"><h5>TỔ CHỨC · CÔNG TY Y · 15 NGƯỜI</h5></div>
     <svg class="layer" data-edges>
@@ -1344,10 +1372,10 @@ body.fs:not(.awake){cursor:none}
     <div class="roles st" data-st="4:in"><span class="k">PHÂN QUYỀN</span><span><b data-en="Owner">Chủ</b> toàn quyền tổ chức</span><span><b data-en="Admin">Quản trị</b> quản lý thành viên, workspace</span><span><b data-en="Member">Thành viên</b> làm việc trong workspace được mời</span></div>
   </section>
 
-  <!-- 28 · A DAY IN A SMALL TEAM -->
+  <!-- 29 · A DAY IN A SMALL TEAM -->
   <section class="slide" id="s-sday" data-chap="CHƯƠNG 06 · DOANH NGHIỆP NHỎ">
     <div class="ah"><div class="eyebrow dash b">Một ngày làm việc</div><h2 class="ttl b">Một ngày của nhóm nhỏ</h2><p class="lead b">Chat, việc, họp với khách, báo giá và câu hỏi cho AI đều trong một ứng dụng, không phải nhảy qua lại giữa năm công cụ.</p></div>
-    <div class="pageno">28</div>
+    <div class="pageno">29</div>
     <span class="status live">ĐANG CHẠY</span>
     <svg class="layer" aria-hidden="true">
       <path class="cx" data-st="2:hl" d="M328 228H363M357 222L363 228L357 234"/>
@@ -1407,10 +1435,10 @@ body.fs:not(.awake){cursor:none}
     </div>
   </section>
 
-  <!-- 29 · START IN FOUR STEPS -->
+  <!-- 30 · START IN FOUR STEPS -->
   <section class="slide" id="s-sstart" data-chap="CHƯƠNG 06 · DOANH NGHIỆP NHỎ">
     <div class="ah"><div class="eyebrow dash b">Bắt đầu</div><h2 class="ttl b">Bắt đầu trong 4 bước</h2><p class="lead b">Không cần dự án triển khai: tạo tổ chức, mở workspace, mời đồng nghiệp, cài ứng dụng.</p></div>
-    <div class="pageno">29</div>
+    <div class="pageno">30</div>
     <span class="status live">ĐANG CHẠY</span>
     <div class="dps four">
       <div class="dp" data-st="1:act 2:past"><div class="dh"><span class="no">01</span><b>Tạo tổ chức</b></div><p>Đăng ký, đặt tên công ty. Người tạo là chủ tổ chức.</p><div class="meta"><div><span>Ai làm</span><i>Giám đốc</i></div><div><span data-en="Where">Ở đâu</span><i>Đăng ký</i></div></div></div>
@@ -1421,7 +1449,7 @@ body.fs:not(.awake){cursor:none}
     <div class="prof st" style="top:470px;padding-left:20px" data-st="4:in"><span class="k">KHI LỚN HƠN</span><span class="to">Bật cây đơn vị, gắn các workspace sẵn có vào</span><span class="arr">→</span><span class="res">Xem Chương 5</span></div>
   </section>
 
-  <!-- 30 · CLOSING -->
+  <!-- 31 · CLOSING -->
   <section class="slide" data-chap="UNIWORK · HỒ SƠ GIẢI PHÁP">
     <svg class="chapbg" id="endbg" viewBox="0 0 1600 788" aria-hidden="true"></svg>
     <div class="chap"><div class="glass b"><div>
@@ -1570,8 +1598,8 @@ var EN={
   "tổng quan": "overview",
   "Nơi": "Where",
   "con người và agent cùng làm chủ công việc": "people and agents own the work together",
-  ": nhiệm vụ, cuộc họp, tài liệu và trao đổi trên một nền tảng thống nhất.": ": tasks, meetings, documents and conversations on one unified platform.",
-  "Kiến trúc 5 tầng": "Five layers",
+  ": nhiệm vụ, cuộc họp, tài liệu và trao đổi, cho trường học, xã phường và doanh nghiệp.": ": tasks, meetings, documents and conversations, for schools, communes and companies.",
+  "Kiến trúc tổng quan": "Architecture overview",
   "MÔ-ĐUN NGHIỆP VỤ": "BUSINESS MODULES",
   "HẠ TẦNG CLOUD": "CLOUD INFRASTRUCTURE",
   "DỮ LIỆU": "DATA",
@@ -1628,7 +1656,7 @@ var EN={
   "Xây một lần, mọi mô-đun dùng lại": "Built once, reused by every module",
   "Danh tính & quyền": "Identity & access",
   "Đăng nhập · 2 bước": "Sign-in · two-step",
-  "Cập nhật tức thì": "Instant updates",
+  "Phụ trách · liên đới": "Heads · links",
   "Chỉ thêm, không sửa": "Append-only",
   "Nối việc · người · họp": "Links tasks · people · meetings",
   "Thông báo": "Notifications",
@@ -2414,7 +2442,40 @@ var EN={
   "Tạo tổ chức: đăng ký, người tạo là chủ.": "Create the organization: sign up; whoever creates it owns it.",
   "Mở một workspace chung, thêm workspace khi có nhóm việc riêng.": "Open one shared workspace; add more when a team needs its own.",
   "Mời đồng nghiệp bằng link hoặc email.": "Invite colleagues by link or email.",
-  "Cài UniChat trên máy tính, điện thoại; lớn hơn thì xem Chương 5.": "Install UniChat on desktop and phone; when you grow, see chapter 5."
+  "Cài UniChat trên máy tính, điện thoại; lớn hơn thì xem Chương 5.": "Install UniChat on desktop and phone; when you grow, see chapter 5.",
+  "Cây đơn vị": "Unit tree",
+  "GIẢI PHÁP THEO MÔ HÌNH TỔ CHỨC": "SOLUTIONS BY ORGANIZATION TYPE",
+  "Giải pháp triển khai": "Deployment solutions",
+  "Chọn mô hình gần với tổ chức của bạn": "Pick the model closest to your organization",
+  "Ba mô hình đầu dựng trên cây đơn vị, doanh nghiệp nhỏ chỉ cần vài workspace. Mỗi chương đứng riêng: trình bày chương hợp với người nghe.": "The first three build on the unit tree; a small business needs only a few workspaces. Each chapter stands alone: present the one that fits the audience.",
+  "CHƯƠNG 03": "CHAPTER 03",
+  "CHƯƠNG 04": "CHAPTER 04",
+  "CHƯƠNG 05": "CHAPTER 05",
+  "CHƯƠNG 06": "CHAPTER 06",
+  "Trường học": "Schools",
+  "Xã, phường": "Communes & wards",
+  "Trường THPT X · 3 phân hiệu · 9 tổ": "X High School · 3 campuses · 9 teams",
+  "Cấu trúc": "Structure",
+  "Trường → phân hiệu → tổ chuyên môn": "School → campuses → subject teams",
+  "Điểm nhấn": "Highlights",
+  "Văn bản đi xuống, số liệu đi lên; một chu kỳ của tổ chuyên môn": "Documents down, numbers up; a subject team's cycle",
+  "DÙNG CÂY ĐƠN VỊ": "USES THE UNIT TREE",
+  "Xem chương 3 →": "See chapter 3 →",
+  "Xã X · 4 cơ quan · 3 trường · trạm y tế · 12 thôn": "X Commune · 4 divisions · 3 schools · health station · 12 villages",
+  "UBND → phòng, trường, trạm y tế → thôn": "Committee → divisions, schools, health station → villages",
+  "Chỉ đạo đi xuống, báo cáo đi lên; tình huống ứng phó bão": "Direction down, reports up; a storm response",
+  "Xem chương 4 →": "See chapter 4 →",
+  "Công ty X · 3 khối · 9 phòng ban": "Company X · 3 divisions · 9 departments",
+  "Công ty → khối → phòng ban": "Company → divisions → departments",
+  "Chính sách đi xuống, số liệu đi lên; vòng đời nhân sự": "Policy down, numbers up; the employee lifecycle",
+  "Xem chương 5 →": "See chapter 5 →",
+  "Công ty Y · 15 người · 3 workspace": "Company Y · 15 people · 3 workspaces",
+  "Tổ chức → vài workspace": "Organization → a few workspaces",
+  "Một ngày trong một ứng dụng; bắt đầu trong 4 bước": "A day in one app; start in 4 steps",
+  "CHƯA CẦN CÂY ĐƠN VỊ": "NO UNIT TREE NEEDED YET",
+  "Xem chương 6 →": "See chapter 6 →",
+  "CÂY ĐƠN VỊ": "UNIT TREE",
+  "Đơn vị lồng nhau nhiều cấp, mỗi đơn vị có người phụ trách và workspace; năm công tắc liên đới nối cấp trên với cấp dưới": "Units nest to any depth, each with its head and workspace; five link switches connect each level with the next"
 };
 var REV={};Object.keys(EN).forEach(function(k){REV[EN[k]]=k;});
 function L(s){if(LANG!=='en')return s;if(EN[s]!==undefined)return EN[s];var m=s.match(/^Trang (\d+)$/);if(m)return 'Page '+m[1];m=s.match(/^Bước (\d+)$/);if(m)return 'Step '+m[1];return s;}
@@ -2825,6 +2886,7 @@ slides.forEach(function(s){[].slice.call(s.querySelectorAll('.b')).forEach(funct
 var cur=0,dots=document.getElementById('dots'),count=document.getElementById('count'),chap=document.getElementById('chap'),prev=document.getElementById('prev'),next=document.getElementById('next'),top=document.getElementById('topline');
 slides.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Trang '+(i+1));b.addEventListener('click',function(){go(i);});dots.appendChild(b);});
 var db=[].slice.call(dots.children);
+slides.forEach(function(s,i){var p=s.querySelector('.pageno');if(p)p.textContent=String(i+1).padStart(2,'0');});
 function go(n,atEnd){
   n=Math.max(0,Math.min(slides.length-1,n));cur=n;
   slides.forEach(function(s,i){s.classList.toggle('on',i===n);s.classList.toggle('past',i<n);s.setAttribute('aria-hidden',i===n?'false':'true');});
@@ -2837,7 +2899,8 @@ function go(n,atEnd){
   startBeats(atEnd);
 }
 prev.addEventListener('click',function(){stepPrev();});
-[].slice.call(document.querySelectorAll('[data-go]')).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();go(+b.dataset.go-1);});});
+/* data-go names a slide by id (#s-chap3) or by number */
+[].slice.call(document.querySelectorAll('[data-go]')).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var t=b.dataset.go,i=t.charAt(0)==='#'?slides.indexOf(document.querySelector(t)):+t-1;if(i>=0)go(i);});});
 var fsb=document.getElementById('fs');
 function toggleFS(){try{if(document.fullscreenElement){document.exitFullscreen();}else{var r=document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(function(){});}}catch(e){}}
 if(!document.fullscreenEnabled)fsb.hidden=true;fsb.addEventListener('click',toggleFS);

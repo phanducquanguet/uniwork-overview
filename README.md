@@ -3,7 +3,7 @@
 Repo `phanducquanguet/uniwork-overview`: nguồn của bộ slide **UniWork Overview**.
 
 
-Hồ sơ giải pháp UniWork: bộ slide 30 trang, song ngữ **EN / VI** (mặc định EN), trình bày kiến trúc 5 tầng, nguyên tắc nền tảng, chương Work Graph (giữ tri thức doanh nghiệp, agent vào việc là có ngữ cảnh), chương triển khai cho một trường công nhiều phân hiệu (cây đơn vị, năm công tắc liên đới, chu kỳ tổ chuyên môn, sáu bước triển khai) và chương triển khai cho xã, phường (UBND, các phòng chuyên môn, trường học, trạm y tế và từng thôn; tình huống ứng phó bão; sáu bước triển khai), chương doanh nghiệp nhiều cấp (khối, phòng ban; liên đới; vòng đời nhân sự; sáu bước) và chương doanh nghiệp nhỏ không cần cây đơn vị (một tổ chức, vài workspace; một ngày làm việc; bốn bước bắt đầu).
+Hồ sơ giải pháp UniWork: bộ slide 31 trang, song ngữ **EN / VI** (mặc định EN), trình bày kiến trúc 5 tầng, nguyên tắc nền tảng, chương Work Graph (giữ tri thức doanh nghiệp, agent vào việc là có ngữ cảnh), một trang chọn mô hình tổ chức dẫn vào bốn chương giải pháp: chương triển khai cho một trường công nhiều phân hiệu (cây đơn vị, năm công tắc liên đới, chu kỳ tổ chuyên môn, sáu bước triển khai) và chương triển khai cho xã, phường (UBND, các phòng chuyên môn, trường học, trạm y tế và từng thôn; tình huống ứng phó bão; sáu bước triển khai), chương doanh nghiệp nhiều cấp (khối, phòng ban; liên đới; vòng đời nhân sự; sáu bước) và chương doanh nghiệp nhỏ không cần cây đơn vị (một tổ chức, vài workspace; một ngày làm việc; bốn bước bắt đầu).
 
 Toàn bộ nằm trong một file `index.html` (HTML, CSS, JS), không cần build.
 
@@ -39,7 +39,8 @@ tools/audit.cjs               kiểm tra tự động
 - Khi cùng một chữ tiếng Việt cần hai cách dịch (ví dụ "CUỘC HỌP" là tên mô-đun ở chỗ này nhưng là loại nút ở chỗ khác), đặt `data-en="..."` lên phần tử đó.
 - **Đồ thị trang 7–9**: dữ liệu ở `GRAPHS` (mỗi nút: id, loại, nhãn, x, y, trạng thái theo bước; mỗi cạnh: từ, tới, nhãn, trạng thái). Câu dẫn giải từng bước ở `PAGES[].beats`.
 - **Bước**: `data-st="2:in 4:hl"` nghĩa là từ bước 2 phần tử có class `in`, từ bước 4 có thêm `hl`. Trang đang hiện bước nào thì mang `data-beat="n"`, cho kiểu chỉ thuộc về đúng một bước (trang 12 tô màu và đổi chiều dòng chảy theo công tắc đang nói tới).
-- **Cây đơn vị trang 11–12 và 16–18**: dựng từ `CAMPUS3`, `TEAMS3`, `AGENCY4`, `VILLAGE4` bằng `unit3` (thẻ đơn vị) và `pill3` (đơn vị trên trang liên đới); trang liên đới mang class `fp`; tên trường, phân hiệu, tổ là tên chung ("Trường THPT X", "Phân hiệu A"), số liệu công việc là minh họa và có nhãn MINH HỌA.
+- **Cây đơn vị trang 12–13, 17–19 và 23–24**: dựng từ `CAMPUS3`, `TEAMS3`, `AGENCY4`, `VILLAGE4` bằng `unit3` (thẻ đơn vị) và `pill3` (đơn vị trên trang liên đới); trang liên đới mang class `fp`; tên trường, phân hiệu, tổ là tên chung ("Trường THPT X", "Phân hiệu A"), số liệu công việc là minh họa và có nhãn MINH HỌA.
+- **Số trang và liên kết**: số trang (`.pageno`) do script đặt theo vị trí của trang, nên chèn hay bỏ một trang không phải đánh số lại. Ô trên trang bìa và thẻ trên trang chọn mô hình trỏ tới trang bằng id (`data-go="#s-chap3"`), không bằng số.
 - Trang được vẽ trên khung cố định 1600×900 rồi co giãn theo màn hình; mọi toạ độ trong file là toạ độ của khung này.
 
 ## Kiểm tra trước khi commit
