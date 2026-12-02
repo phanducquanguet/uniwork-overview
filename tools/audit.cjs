@@ -4,6 +4,7 @@
  *
  * Fails on: an element outside its page, text spilling out of its panel,
  * text drawn over other text, graph nodes / labels / badges colliding,
+ * narration that wraps onto a second line,
  * text below the 12.5px floor of the 1600px design, and Vietnamese left on
  * an English page. Low contrast is reported as a warning only: several
  * pages fade things on purpose (a person who left, a node not reached yet).
@@ -60,6 +61,9 @@ function check(names) {
     const ox = Math.min(A.r.right, B.r.right) - Math.max(A.r.left, B.r.left), oy = Math.min(A.r.bottom, B.r.bottom) - Math.max(A.r.top, B.r.top);
     if (ox > 3 && oy > 3) out.fail.push(`collision: ${A.e.className} ${label(A.e)} × ${B.e.className} ${label(B.e)}`);
   }
+  // 4b. the narration of a step fits on one line of its bar
+  const nt = document.getElementById('narrTx');
+  if (nt && !document.getElementById('narr').hidden && nt.getBoundingClientRect().height / K > 30) out.fail.push(`narration wraps: ${label(nt)}`);
   // 5. type floor, 6. English pages carry no Vietnamese, 7. contrast (warning)
   const vi = /[ăâđêôơưạảãáàặẳẵắằậẩẫấầẹẻẽéèệểễếềịỉĩíìọỏõóòộổỗốồợởỡớờụủũúùựửữứừỵỷỹýỳ]/i;
   const rgba = (s) => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const v = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; };

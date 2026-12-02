@@ -478,6 +478,7 @@ svg.layer{position:absolute;left:0;top:0;width:1600px;height:788px;overflow:visi
 /* commune: groups of direct children, a note on wards */
 .glab{position:absolute;transform:translateY(-50%);font-family:var(--f-m);font-size:12.5px;letter-spacing:.14em;color:var(--mu);white-space:nowrap;z-index:3}
 .un.more{border-style:dashed}
+.e3.fl{stroke:var(--teal);stroke-dasharray:6 8;animation:fdown 1.1s linear infinite}
 .cnote{position:absolute;font-size:13px;color:var(--fa);white-space:nowrap;z-index:3}
 
 /* deployment steps */
@@ -520,7 +521,7 @@ body.fs:not(.awake){cursor:none}
 @media (orientation:portrait) and (max-width:700px){.rotate{display:block;position:fixed;left:50%;bottom:76px;transform:translateX(-50%);font-size:12.5px;color:var(--mu);background:#0A1820;border:1px solid var(--line2);padding:6px 12px;border-radius:999px;z-index:31;white-space:nowrap}}
 @media (prefers-reduced-motion: reduce){
   .slide,.slide.on,.b,.slide.on .b,.topline{transition:none!important}
-  .flt,.flow,.orbit,.pulse,.twk,.slide.on .lrow::after,.slide.on .prin div::after,.wfm,.net circle,.net line,.tree3 path,.tree3 .dot,.e4,.loop,.live,.runner.run,.pipe .dot.go{animation:none!important}
+  .flt,.flow,.orbit,.pulse,.twk,.slide.on .lrow::after,.slide.on .prin div::after,.wfm,.net circle,.net line,.tree3 path,.tree3 .dot,.e4,.e3.fl,.loop,.live,.runner.run,.pipe .dot.go{animation:none!important}
   .e,.el,.gn,.st,.ev,.pi,.ring,.q,.narr .tx,.un,.tp,.sr,.stn,.dp,.e3,.cx{transition:none!important}
   .tree3 path{stroke-dashoffset:0}.tree3 .dot{opacity:.9}
 }
@@ -554,6 +555,7 @@ body.fs:not(.awake){cursor:none}
     <symbol id="g-bars" viewBox="0 0 24 24"><path d="M3 20h18M6 17v-6M11 17V6M16 17v-4M21 17V9"/></symbol>
     <symbol id="u-gov" viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M12 3l8 4H4l8-4zM6 10v8M10 10v8M14 10v8M18 10v8M3 18h18"/></symbol>
     <symbol id="u-desk" viewBox="0 0 24 24"><path d="M3 13h18v7H3zM7 13V9a5 5 0 0 1 10 0v4M12 4V2M9 17h6"/></symbol>
+    <symbol id="u-health" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
     <symbol id="u-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/></symbol>
   </defs>
 </svg>
@@ -959,7 +961,7 @@ body.fs:not(.awake){cursor:none}
     <div class="chap"><div class="glass b"><div>
       <span class="pill">CHƯƠNG 4</span>
       <h2 class="ttl" style="font-size:52px;max-width:880px">Triển khai cho <span class="ink" data-en="communes &amp; wards">xã, phường</span></h2>
-      <p class="lead" style="max-width:820px">Chính quyền hai cấp: UBND xã, phường điều hành thẳng các phòng chuyên môn và từng thôn, tổ dân phố. Chỉ đạo đi xuống, báo cáo đi lên trên một nền tảng.</p>
+      <p class="lead" style="max-width:820px">Chính quyền hai cấp: UBND xã, phường điều hành thẳng các phòng, trường học, trạm y tế và từng thôn, tổ dân phố. Chỉ đạo đi xuống, báo cáo đi lên trên một nền tảng.</p>
     </div></div></div>
   </section>
 
@@ -977,10 +979,21 @@ body.fs:not(.awake){cursor:none}
     <div class="prof st" style="top:642px" data-st="5:in"><span class="av">LO</span><b>Long</b><span class="k">TRƯỞNG THÔN MỚI</span><span class="to">Thôn 3</span><span class="arr">→</span><span class="res">Thành quản trị workspace của thôn</span></div>
   </section>
 
-  <!-- 17 · LINKS: DIRECTION DOWN, REPORTS UP -->
+  <!-- 17 · SCHOOLS AND HEALTH IN THE SAME TREE -->
+  <section class="slide" id="s-xsvc" data-chap="CHƯƠNG 04 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
+    <div class="ah"><div class="eyebrow dash b">Đơn vị sự nghiệp</div><h2 class="ttl b">Trường học, trạm y tế trong cây của xã</h2><p class="lead b">Trường mầm non, tiểu học, THCS và trạm y tế xã đều do UBND xã quản lý. Đưa cả vào cây đơn vị, mỗi nơi giữ workspace riêng.</p></div>
+    <div class="pageno">17</div>
+    <span class="status live">ĐANG CHẠY</span>
+    <div class="canvas" style="left:64px;width:1472px"><h5>CÂY ĐƠN VỊ · XÃ X</h5></div>
+    <svg class="layer" data-edges></svg>
+    <div class="prof st" style="padding-left:20px" data-st="4:in 5:off"><span class="k">CHUNG MỘT ĐƯỜNG</span><span class="to">Văn bản, kênh thông báo, lời mời họp của xã đến cả giáo viên và nhân viên y tế</span><span class="arr">↑</span><span class="res">Số liệu công việc đi lên</span></div>
+    <div class="prof st" style="padding-left:20px" data-st="5:in"><span class="k">TÙY CHỌN</span><span class="to">Nhánh trường học tắt Phụ trách cấp dưới</span><span class="arr">→</span><span class="res">Lãnh đạo xã không vào thẳng workspace của trường</span></div>
+  </section>
+
+  <!-- 18 · LINKS: DIRECTION DOWN, REPORTS UP -->
   <section class="slide fp" id="s-xflow" data-chap="CHƯƠNG 04 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
     <div class="ah"><div class="eyebrow dash b">Liên đới</div><h2 class="ttl b">Chỉ đạo đi xuống, báo cáo đi lên</h2><p class="lead b">Năm công tắc liên đới nối UBND với các phòng và từng thôn. Với xã, phường, nên bật cả năm.</p></div>
-    <div class="pageno">17</div>
+    <div class="pageno">18</div>
     <span class="status live">ĐANG CHẠY</span>
     <div class="canvas" style="left:64px;width:740px"><h5>CÂY ĐƠN VỊ · XÃ X</h5></div>
     <svg class="layer" data-edges></svg>
@@ -1031,10 +1044,10 @@ body.fs:not(.awake){cursor:none}
     </div>
   </section>
 
-  <!-- 18 · STORM RESPONSE -->
+  <!-- 19 · STORM RESPONSE -->
   <section class="slide" id="s-storm" data-chap="CHƯƠNG 04 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
     <div class="ah"><div class="eyebrow dash b">Tình huống</div><h2 class="ttl b">Ứng phó bão: từ chỉ đạo đến từng thôn</h2><p class="lead b">Khi có bão, chỉ đạo, phương án, thông báo và việc cần làm đi trên một đường; ai làm gì đều thấy được.</p></div>
-    <div class="pageno">18</div>
+    <div class="pageno">19</div>
     <span class="status live">ĐANG CHẠY</span>
     <svg class="layer" aria-hidden="true">
       <path class="cx" data-st="2:hl" d="M328 228H363M357 222L363 228L357 234"/>
@@ -1052,18 +1065,18 @@ body.fs:not(.awake){cursor:none}
     <span class="el in" style="left:800px;top:284px">Mùa bão sau: mở lại là biết đã làm gì</span>
     <div class="dt">
       <div class="dtc st" data-st="1:in 2:off">
-        <div class="tx"><div class="lbl">CUỘC HỌP · MỜI CẢ ĐƠN VỊ</div><h4>Họp khẩn với các phòng và trưởng thôn</h4><p>Chủ tịch mở cuộc họp video, mời cả đơn vị các phòng và mời thẳng từng trưởng thôn, không cần gửi link.</p></div>
+        <div class="tx"><div class="lbl">CUỘC HỌP · MỜI CẢ ĐƠN VỊ</div><h4>Họp khẩn với các phòng và trưởng thôn</h4><p>Chủ tịch mở cuộc họp video, mời cả đơn vị các phòng, trường học, trạm y tế và mời thẳng từng trưởng thôn, không cần gửi link.</p></div>
         <div class="mk">
           <div class="li" style="--c:var(--violet)"><span class="ti"><svg class="ic"><use href="#g-meet"/></svg></span><div><b>Họp khẩn ứng phó bão</b><span>Chủ trì: Chủ tịch UBND xã · họp video · 07:00</span></div><em>LỜI MỜI</em></div>
-          <div class="inv" style="--c:var(--violet)"><span>Mời cả đơn vị</span><i>Văn phòng</i><i>Phòng Kinh tế</i><i>Phòng Văn hóa – Xã hội</i><i>Trung tâm</i><span>và 12 trưởng thôn</span></div>
+          <div class="inv" style="--c:var(--violet)"><span>Mời cả đơn vị</span><i>Văn phòng</i><i>Phòng Kinh tế</i><i>Phòng Văn hóa – Xã hội</i><i>Trung tâm</i><i>3 trường</i><i>Trạm Y tế</i><span>và 12 trưởng thôn</span></div>
           <div class="mb"><span class="mind" style="--ms:34px"><svg><use href="#mindmark"/></svg></span><div><b>Thư ký Mind</b><span>Ghi biên bản và việc cần làm sau buổi họp</span></div><span class="flag">CẦN BẬT</span></div>
         </div>
       </div>
       <div class="dtc st" data-st="2:in 3:off">
-        <div class="tx"><div class="lbl">TÀI LIỆU · TỪ CẤP TRÊN</div><h4>Phương án đến mọi phòng và mọi thôn</h4><p>Phương án ứng phó được ban hành từ UBND xã, hiện ngay ở mục Từ cấp trên trên Trang chủ của từng đơn vị.</p></div>
+        <div class="tx"><div class="lbl">TÀI LIỆU · TỪ CẤP TRÊN</div><h4>Phương án đến mọi đơn vị, mọi thôn</h4><p>Phương án ứng phó được ban hành từ UBND xã, hiện ngay ở mục Từ cấp trên trên Trang chủ của từng đơn vị.</p></div>
         <div class="mk">
           <div class="li" style="--c:var(--teal)"><span class="ti"><svg class="ic"><use href="#g-doc"/></svg></span><div><b>Phương án ứng phó bão, di dời dân.docx</b><span>UBND xã X ban hành · mức Xem</span></div><em>VĂN BẢN</em></div>
-          <div class="inv" style="--c:var(--teal)"><span>Đến</span><i>Văn phòng</i><i>Phòng Kinh tế</i><i>Phòng Văn hóa – Xã hội</i><i>Trung tâm</i><i>Thôn 1 → Thôn 12</i></div>
+          <div class="inv" style="--c:var(--teal)"><span>Đến</span><i>Văn phòng</i><i>Phòng Kinh tế</i><i>Phòng Văn hóa – Xã hội</i><i>Trung tâm</i><i>3 trường</i><i>Trạm Y tế</i><i>Thôn 1 → Thôn 12</i></div>
           <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Sửa phương án thì mọi nơi thấy bản mới, có lịch sử phiên bản</div>
         </div>
       </div>
@@ -1076,20 +1089,23 @@ body.fs:not(.awake){cursor:none}
         </div>
       </div>
       <div class="dtc st" data-st="4:in 5:off">
-        <div class="tx"><div class="lbl">CÔNG VIỆC CỦA TỪNG PHÒNG</div><h4>Giao việc đúng phòng, có người và hạn</h4><p>Lãnh đạo UBND vào thẳng workspace của từng phòng để giao việc; mỗi phòng thấy việc của mình, lãnh đạo thấy cả ba.</p></div>
+        <div class="tx"><div class="lbl">CÔNG VIỆC CỦA TỪNG ĐƠN VỊ</div><h4>Giao việc đúng đơn vị, có người và hạn</h4><p>Lãnh đạo UBND vào thẳng workspace của từng đơn vị để giao việc; mỗi nơi thấy việc của mình, lãnh đạo thấy tất cả.</p></div>
         <div class="mk">
           <div class="tk"><i class="ck"></i><b>Phòng Kinh tế · Kiểm tra đê, kè và kênh mương xung yếu</b><span class="av" style="--c:var(--blue)">TU</span><time>04/12</time></div>
           <div class="tk"><i class="ck"></i><b>Phòng Văn hóa – Xã hội · Lập danh sách hộ cần di dời</b><span class="av" style="--c:var(--pink)">LI</span><time>04/12</time></div>
           <div class="tk"><i class="ck"></i><b>Văn phòng · Trực ban, tổng hợp báo cáo gửi lãnh đạo</b><span class="av" style="--c:var(--gold)">PH</span><time>06/12</time></div>
+          <div class="tk"><i class="ck"></i><b>Trạm Y tế · Chuẩn bị thuốc, cơ số cấp cứu tại điểm sơ tán</b><span class="av" style="--c:var(--green)">NG</span><time>04/12</time></div>
+          <div class="tk"><i class="ck"></i><b>Trường THCS X · Mở điểm sơ tán, chuẩn bị phòng học</b><span class="av" style="--c:var(--violet)">HO</span><time>04/12</time></div>
         </div>
       </div>
       <div class="dtc st" data-st="5:in 6:off">
-        <div class="tx"><div class="lbl">TRANG CHỦ · NHÁNH CỦA TÔI</div><h4>Chủ tịch thấy ngay chỗ nào chậm</h4><p>Số liệu của từng phòng hiện ở Trang chủ của lãnh đạo; việc quá hạn nổi lên mà không cần gọi từng nơi.</p></div>
+        <div class="tx"><div class="lbl">TRANG CHỦ · NHÁNH CỦA TÔI</div><h4>Chủ tịch thấy ngay chỗ nào chậm</h4><p>Số liệu của từng đơn vị hiện ở Trang chủ của lãnh đạo; việc quá hạn nổi lên mà không cần gọi từng nơi.</p></div>
         <div class="mk">
           <div class="bh"><span>NHÁNH CỦA TÔI · UBND XÃ X</span><span class="mh">MINH HỌA</span></div>
           <div class="bw"><b>Phòng Kinh tế</b><div class="bar"><i class="s1" style="flex:2">2</i><i class="s2" style="flex:5">5</i><i class="s3" style="flex:3">3</i></div><span class="od">1 quá hạn</span></div>
           <div class="bw"><b>Phòng Văn hóa – Xã hội</b><div class="bar"><i class="s1" style="flex:1">1</i><i class="s2" style="flex:3">3</i><i class="s3" style="flex:4">4</i></div><span class="od zero">0 quá hạn</span></div>
-          <div class="bw"><b>Văn phòng HĐND và UBND</b><div class="bar"><i class="s1" style="flex:1">1</i><i class="s2" style="flex:2">2</i><i class="s3" style="flex:6">6</i></div><span class="od zero">0 quá hạn</span></div>
+          <div class="bw"><b>Trạm Y tế xã X</b><div class="bar"><i class="s1" style="flex:1">1</i><i class="s2" style="flex:2">2</i><i class="s3" style="flex:5">5</i></div><span class="od zero">0 quá hạn</span></div>
+          <div class="bw"><b>Trường THCS X</b><div class="bar"><i class="s1" style="flex:2">2</i><i class="s2" style="flex:2">2</i><i class="s3" style="flex:3">3</i></div><span class="od">1 quá hạn</span></div>
           <div class="lg"><i class="s1"></i>Chưa làm<i class="s2"></i>Đang làm<i class="s3"></i>Hoàn thành</div>
         </div>
       </div>
@@ -1098,29 +1114,29 @@ body.fs:not(.awake){cursor:none}
         <div class="mk">
           <div class="li" style="--c:var(--violet)"><span class="ti"><svg class="ic"><use href="#g-meet"/></svg></span><div><b>Họp khẩn ứng phó bão · 04/12</b><span>Người dự, và bản ghi hình nếu có ghi</span></div></div>
           <div class="li" style="--c:var(--teal)"><span class="ti"><svg class="ic"><use href="#g-doc"/></svg></span><div><b>Phương án ứng phó bão, di dời dân</b><span>Có lịch sử phiên bản</span></div></div>
-          <div class="li" style="--c:var(--green)"><span class="ti"><svg class="ic"><use href="#g-task"/></svg></span><div><b>9 việc đã giao cho 3 phòng</b><span>Ai làm, xong lúc nào</span></div></div>
+          <div class="li" style="--c:var(--green)"><span class="ti"><svg class="ic"><use href="#g-task"/></svg></span><div><b>12 việc đã giao cho 5 đơn vị</b><span>Ai làm, xong lúc nào</span></div></div>
           <div class="li" style="--c:var(--blue)"><span class="ti"><svg class="ic"><use href="#g-mega"/></svg></span><div><b>3 bài đăng trong kênh thông báo</b><span>Kèm lượt báo nhận của từng thôn</span></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 19 · DEPLOYMENT IN SIX STEPS -->
+  <!-- 20 · DEPLOYMENT IN SIX STEPS -->
   <section class="slide" id="s-xdeploy" data-chap="CHƯƠNG 04 · TRIỂN KHAI CHO XÃ, PHƯỜNG">
     <div class="ah"><div class="eyebrow dash b">Cách triển khai</div><h2 class="ttl b">Triển khai trong 6 bước</h2><p class="lead b">Dựng một lần theo bộ máy của xã; khi nhân sự đổi, chỉ cần đổi đơn vị trong hồ sơ hoặc người phụ trách.</p></div>
-    <div class="pageno">19</div>
+    <div class="pageno">20</div>
     <span class="status live">ĐANG CHẠY</span>
     <div class="dps">
       <div class="dp" data-st="1:act 2:past"><div class="dh"><span class="no">01</span><b>Tạo tổ chức của xã</b></div><p>Cả xã là một tổ chức. Chủ tịch UBND là chủ; công chức Văn phòng HĐND và UBND được giao quyền quản trị.</p><div class="meta"><div><span>Ai làm</span><i>Chủ tịch UBND xã</i></div><div><span data-en="Where">Ở đâu</span><i>Đăng ký · Cài đặt tổ chức</i></div></div></div>
-      <div class="dp" data-st="2:act 3:past"><div class="dh"><span class="no">02</span><b>Dựng cây đơn vị</b></div><p>UBND xã → các phòng chuyên môn, Trung tâm Phục vụ hành chính công và từng thôn. Mỗi đơn vị có sẵn một workspace.</p><div class="ext">Hoặc nhờ trợ lý AI dựng từ danh sách đơn vị, qua MCP<span class="flag">CẦN BẬT</span></div><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cài đặt › Cơ cấu tổ chức</i></div></div></div>
-      <div class="dp" data-st="3:act 4:past"><div class="dh"><span class="no">03</span><b>Gán người phụ trách</b></div><p>Chủ tịch ở đơn vị gốc, các Phó Chủ tịch là cấp phó; trưởng, phó mỗi phòng; trưởng thôn ở từng thôn.</p><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cơ cấu tổ chức › Cây đơn vị</i></div></div></div>
-      <div class="dp" data-st="4:act 5:past"><div class="dh"><span class="no">04</span><b>Mời công chức và trưởng thôn</b></div><p>Gửi link mời, đặt đơn vị trong hồ sơ. Trưởng thôn cài UniChat trên điện thoại để nhận thông báo.</p><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Thành viên · Hồ sơ</i></div></div></div>
+      <div class="dp" data-st="2:act 3:past"><div class="dh"><span class="no">02</span><b>Dựng cây đơn vị</b></div><p>UBND xã → các phòng, Trung tâm Phục vụ hành chính công, trường học, trạm y tế và từng thôn. Mỗi đơn vị có sẵn một workspace.</p><div class="ext">Hoặc nhờ trợ lý AI dựng từ danh sách đơn vị, qua MCP<span class="flag">CẦN BẬT</span></div><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cài đặt › Cơ cấu tổ chức</i></div></div></div>
+      <div class="dp" data-st="3:act 4:past"><div class="dh"><span class="no">03</span><b>Gán người phụ trách</b></div><p>Chủ tịch ở đơn vị gốc, các Phó Chủ tịch là cấp phó; trưởng phòng, hiệu trưởng, giám đốc trạm y tế, trưởng thôn ở đơn vị của mình.</p><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cơ cấu tổ chức › Cây đơn vị</i></div></div></div>
+      <div class="dp" data-st="4:act 5:past"><div class="dh"><span class="no">04</span><b>Mời mọi người theo đơn vị</b></div><p>Công chức, giáo viên, nhân viên y tế nhận link mời và được đặt đơn vị trong hồ sơ; trưởng thôn cài UniChat trên điện thoại.</p><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Thành viên · Hồ sơ</i></div></div></div>
       <div class="dp" data-st="5:act 6:past"><div class="dh"><span class="no">05</span><b>Bật liên đới</b></div><p>Bật thêm Phụ trách cấp dưới và Tổng hợp công việc (mặc định tắt). Xem trước ai được thêm quyền rồi mới áp dụng.</p><div class="meta"><div><span>Ai làm</span><i>Chủ hoặc quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cơ cấu tổ chức › Liên đới</i></div></div></div>
       <div class="dp" data-st="6:act"><div class="dh"><span class="no">06</span><b>Đưa vào điều hành</b></div><p>Giao ban thứ Hai hằng tuần, chỉ đạo qua kênh thông báo, theo dõi việc của từng phòng ngay trên Trang chủ.</p><div class="meta"><div><span>Ai làm</span><i>Lãnh đạo UBND · trưởng phòng</i></div><div><span data-en="Where">Ở đâu</span><i>Cuộc họp · Kênh thông báo · Trang chủ</i></div></div></div>
     </div>
   </section>
 
-  <!-- 20 · CLOSING -->
+  <!-- 21 · CLOSING -->
   <section class="slide" data-chap="UNIWORK · HỒ SƠ KIẾN TRÚC">
     <svg class="chapbg" id="endbg" viewBox="0 0 1600 788" aria-hidden="true"></svg>
     <div class="chap"><div class="glass b"><div>
@@ -1706,7 +1722,7 @@ var EN={
   "Vận hành: kế hoạch đi xuống, sinh hoạt tổ đều đặn, số liệu đi lên.": "Run it: plans go down, teams meet regularly, numbers come up.",
   "CHƯƠNG 04 · TRIỂN KHAI CHO XÃ, PHƯỜNG": "CHAPTER 04 · DEPLOYING IN COMMUNES & WARDS",
   "CHƯƠNG 4": "CHAPTER 4",
-  "Chính quyền hai cấp: UBND xã, phường điều hành thẳng các phòng chuyên môn và từng thôn, tổ dân phố. Chỉ đạo đi xuống, báo cáo đi lên trên một nền tảng.": "Two-tier local government: the commune or ward committee runs its divisions and every village or residential group directly. Direction goes down and reports come up, on one platform.",
+  "Chính quyền hai cấp: UBND xã, phường điều hành thẳng các phòng, trường học, trạm y tế và từng thôn, tổ dân phố. Chỉ đạo đi xuống, báo cáo đi lên trên một nền tảng.": "Two-tier local government: the commune or ward committee runs its divisions, schools, health station and every village or residential group directly. Direction goes down, reports come up, on one platform.",
   "Cho xã, phường": "For communes & wards",
   "Bộ máy": "Set-up",
   "Một UBND, các phòng và từng thôn": "One committee, its divisions, every village",
@@ -1730,7 +1746,7 @@ var EN={
   "Thôn 2": "Village 2",
   "Thôn 4 … Thôn 12": "Villages 4 to 12",
   "Trưởng thôn": "Village head",
-  "Cả xã là một tổ chức; UBND xã là đơn vị gốc, Chủ tịch phụ trách, các Phó Chủ tịch là cấp phó.": "The whole commune is one organization; the committee is the root unit, headed by the chair with the vice chairs as deputies.",
+  "Cả xã là một tổ chức; UBND xã là đơn vị gốc, Chủ tịch phụ trách, các Phó Chủ tịch là cấp phó.": "One organization for the commune; the committee is the root, led by the chair and vice chairs.",
   "Các phòng chuyên môn và Trung tâm Phục vụ hành chính công là đơn vị con, mỗi nơi có trưởng và phó.": "The divisions and the Public Service Center are child units, each with a head and a deputy.",
   "Mỗi thôn là một đơn vị, trưởng thôn phụ trách.": "Every village is a unit, headed by its village head.",
   "Bầu trưởng thôn mới: đổi người phụ trách của Thôn 3, xem trước rồi lưu, quyền đi theo ngay.": "A new village head is elected: change Village 3's head, preview, save, and access follows at once.",
@@ -1758,7 +1774,7 @@ var EN={
   "Phụ trách cấp dưới: Chủ tịch và các Phó Chủ tịch vào thẳng workspace của mọi phòng và thôn.": "Manage units below: the chair and vice chairs go straight into every division's and village's workspace.",
   "Ban hành tài liệu: kế hoạch của UBND đến mọi phòng, trung tâm và thôn.": "Issue documents: the committee's plan reaches every division, the service center and every village.",
   "Kênh thông báo: một kênh cho cả xã; Văn phòng đăng thay khi được chỉ định.": "Announcement channel: one channel for the whole commune; the Office posts when designated.",
-  "Mời họp trong nhánh: Chủ tịch mời các phòng họp giao ban, mời thẳng trưởng thôn khi cần.": "Branch meeting invites: the chair invites the divisions to the weekly briefing, and village heads directly when needed.",
+  "Mời họp trong nhánh: Chủ tịch mời các phòng họp giao ban, mời thẳng trưởng thôn khi cần.": "Branch invites: divisions join the weekly briefing; village heads are invited when needed.",
   "Tổng hợp công việc: số liệu từng phòng đi lên, lãnh đạo thấy việc quá hạn mà không cần hỏi.": "Task roll-up: each division's numbers come up, so leaders see overdue work without asking.",
   "Tình huống": "Scenario",
   "Ứng phó bão: từ chỉ đạo đến từng thôn": "Storm response, village by village",
@@ -1773,12 +1789,12 @@ var EN={
   "Mùa bão sau: mở lại là biết đã làm gì": "Next storm season: reopen it and see what was done",
   "CUỘC HỌP · MỜI CẢ ĐƠN VỊ": "MEETINGS · INVITE WHOLE UNITS",
   "Họp khẩn với các phòng và trưởng thôn": "An emergency meeting with divisions and village heads",
-  "Chủ tịch mở cuộc họp video, mời cả đơn vị các phòng và mời thẳng từng trưởng thôn, không cần gửi link.": "The chair opens a video meeting, invites the divisions as whole units and each village head directly, with no link to send.",
+  "Chủ tịch mở cuộc họp video, mời cả đơn vị các phòng, trường học, trạm y tế và mời thẳng từng trưởng thôn, không cần gửi link.": "The chair opens a video meeting, invites the divisions, schools and health station as whole units and each village head directly, with no link to send.",
   "Họp khẩn ứng phó bão": "Storm response emergency meeting",
   "Chủ trì: Chủ tịch UBND xã · họp video · 07:00": "Chaired by the commune chair · video meeting · 07:00",
   "và 12 trưởng thôn": "and 12 village heads",
   "TÀI LIỆU · TỪ CẤP TRÊN": "DOCUMENTS · FROM ABOVE",
-  "Phương án đến mọi phòng và mọi thôn": "The plan reaches every division and village",
+  "Phương án đến mọi đơn vị, mọi thôn": "The plan reaches every unit and village",
   "Phương án ứng phó được ban hành từ UBND xã, hiện ngay ở mục Từ cấp trên trên Trang chủ của từng đơn vị.": "The response plan is issued by the commune committee and shows up under From above on every unit's Home.",
   "Phương án ứng phó bão, di dời dân.docx": "Storm response and evacuation plan.docx",
   "Thôn 1 → Thôn 12": "Villages 1 to 12",
@@ -1790,14 +1806,14 @@ var EN={
   "Từ 14:00 hôm nay, các thôn ven sông di dời hộ dân theo phương án đã ban hành. Trưởng thôn báo lại khi xong.": "From 14:00 today, riverside villages move households out under the issued plan. Village heads, report back when done.",
   "12/12 trưởng thôn đã thả cảm xúc báo nhận": "12 of 12 village heads reacted to confirm",
   "Đọc trên web, UniChat máy tính và UniChat điện thoại": "Read on the web, UniChat desktop and UniChat mobile",
-  "CÔNG VIỆC CỦA TỪNG PHÒNG": "EACH DIVISION'S TASKS",
-  "Giao việc đúng phòng, có người và hạn": "Tasks go to the right division, with owners and dates",
-  "Lãnh đạo UBND vào thẳng workspace của từng phòng để giao việc; mỗi phòng thấy việc của mình, lãnh đạo thấy cả ba.": "Committee leaders go straight into each division's workspace to assign tasks; each division sees its own, the leaders see all three.",
+  "CÔNG VIỆC CỦA TỪNG ĐƠN VỊ": "EACH UNIT'S TASKS",
+  "Giao việc đúng đơn vị, có người và hạn": "Tasks go to the right unit, with owners and dates",
+  "Lãnh đạo UBND vào thẳng workspace của từng đơn vị để giao việc; mỗi nơi thấy việc của mình, lãnh đạo thấy tất cả.": "Committee leaders go straight into each unit's workspace to assign tasks; each unit sees its own, the leaders see them all.",
   "Phòng Kinh tế · Kiểm tra đê, kè và kênh mương xung yếu": "Economic Division · Inspect weak dykes, embankments and canals",
   "Phòng Văn hóa – Xã hội · Lập danh sách hộ cần di dời": "Culture & Social Division · List the households to move",
   "Văn phòng · Trực ban, tổng hợp báo cáo gửi lãnh đạo": "Office · Stay on duty and compile reports for the leaders",
   "Chủ tịch thấy ngay chỗ nào chậm": "The chair sees at once where things lag",
-  "Số liệu của từng phòng hiện ở Trang chủ của lãnh đạo; việc quá hạn nổi lên mà không cần gọi từng nơi.": "Each division's numbers show on the leaders' Home; overdue work stands out without calling around.",
+  "Số liệu của từng đơn vị hiện ở Trang chủ của lãnh đạo; việc quá hạn nổi lên mà không cần gọi từng nơi.": "Each unit's numbers show on the leaders' Home; overdue work stands out without calling around.",
   "NHÁNH CỦA TÔI · UBND XÃ X": "MY BRANCH · X COMMUNE COMMITTEE",
   "SAU BÃO": "AFTER THE STORM",
   "Mùa bão sau, kinh nghiệm vẫn còn": "Next season, the experience is still there",
@@ -1806,33 +1822,62 @@ var EN={
   "Người dự, và bản ghi hình nếu có ghi": "Attendees, and the recording if one was made",
   "Phương án ứng phó bão, di dời dân": "Storm response and evacuation plan",
   "Có lịch sử phiên bản": "With version history",
-  "9 việc đã giao cho 3 phòng": "9 tasks assigned to 3 divisions",
+  "12 việc đã giao cho 5 đơn vị": "12 tasks assigned to 5 units",
   "Ai làm, xong lúc nào": "Who did them, and when they were done",
   "3 bài đăng trong kênh thông báo": "3 posts in the announcement channel",
   "Kèm lượt báo nhận của từng thôn": "With each village's confirmation",
-  "Bão sắp vào: Chủ tịch họp khẩn trực tuyến với các phòng và trưởng thôn.": "A storm is coming: the chair holds an online emergency meeting with the divisions and village heads.",
-  "Phương án ứng phó được ban hành, đến ngay mọi phòng và mọi thôn.": "The response plan is issued and reaches every division and village at once.",
+  "Bão sắp vào: Chủ tịch họp khẩn trực tuyến với các phòng, trường học, trạm y tế và trưởng thôn.": "Storm warning: the chair calls an online emergency meeting with every unit and village head.",
+  "Phương án ứng phó được ban hành, đến ngay mọi phòng, trường, trạm y tế và thôn.": "The response plan is issued and reaches every division, school, health station and village.",
   "Thông báo khẩn trong kênh của xã đến từng điện thoại; trưởng thôn báo nhận.": "An urgent notice in the commune's channel reaches every phone; village heads confirm.",
-  "Lãnh đạo giao việc thẳng trong workspace của từng phòng, có người và hạn.": "Leaders assign tasks right in each division's workspace, with owners and dates.",
-  "Chủ tịch theo dõi số liệu từng phòng ở Trang chủ, thấy ngay việc quá hạn.": "The chair follows each division's numbers on Home and spots overdue work at once.",
+  "Lãnh đạo giao việc thẳng trong workspace của từng đơn vị, có người và hạn.": "Leaders assign tasks right in each unit's workspace, with owners and dates.",
+  "Chủ tịch theo dõi số liệu từng đơn vị ở Trang chủ, thấy ngay việc quá hạn.": "The chair follows each unit's numbers on Home and spots overdue work at once.",
   "Sau bão, cuộc họp, phương án, việc và thông báo còn nguyên cho mùa bão sau.": "After the storm, the meeting, plan, tasks and notices remain for the next season.",
   "Dựng một lần theo bộ máy của xã; khi nhân sự đổi, chỉ cần đổi đơn vị trong hồ sơ hoặc người phụ trách.": "Build it once to match the commune's set-up; when people change, change the unit in a profile or a unit's head.",
   "Tạo tổ chức của xã": "Create the commune's organization",
   "Cả xã là một tổ chức. Chủ tịch UBND là chủ; công chức Văn phòng HĐND và UBND được giao quyền quản trị.": "The whole commune is one organization. The committee chair owns it; Council & Committee Office staff are made admins.",
-  "UBND xã → các phòng chuyên môn, Trung tâm Phục vụ hành chính công và từng thôn. Mỗi đơn vị có sẵn một workspace.": "Commune committee → its divisions, the Public Service Center and every village. Every unit comes with a workspace.",
+  "UBND xã → các phòng, Trung tâm Phục vụ hành chính công, trường học, trạm y tế và từng thôn. Mỗi đơn vị có sẵn một workspace.": "Commune committee → its divisions, the Public Service Center, schools, the health station and every village. Every unit comes with a workspace.",
   "Hoặc nhờ trợ lý AI dựng từ danh sách đơn vị, qua MCP": "Or have an AI assistant build it from the list of units, over MCP",
-  "Chủ tịch ở đơn vị gốc, các Phó Chủ tịch là cấp phó; trưởng, phó mỗi phòng; trưởng thôn ở từng thôn.": "The chair at the root with the vice chairs as deputies; a head and deputy for each division; a village head for each village.",
-  "Mời công chức và trưởng thôn": "Invite staff and village heads",
-  "Gửi link mời, đặt đơn vị trong hồ sơ. Trưởng thôn cài UniChat trên điện thoại để nhận thông báo.": "Send invite links and set each person's unit. Village heads install UniChat on their phones to get notices.",
+  "Chủ tịch ở đơn vị gốc, các Phó Chủ tịch là cấp phó; trưởng phòng, hiệu trưởng, giám đốc trạm y tế, trưởng thôn ở đơn vị của mình.": "The chair at the root with the vice chairs as deputies; division heads, principals, the health station director and village heads at their own units.",
+  "Mời mọi người theo đơn vị": "Invite everyone by unit",
+  "Công chức, giáo viên, nhân viên y tế nhận link mời và được đặt đơn vị trong hồ sơ; trưởng thôn cài UniChat trên điện thoại.": "Staff, teachers and health workers get an invite link and their unit in their profile; village heads install UniChat on their phones.",
   "Đưa vào điều hành": "Put it to work",
   "Giao ban thứ Hai hằng tuần, chỉ đạo qua kênh thông báo, theo dõi việc của từng phòng ngay trên Trang chủ.": "A weekly Monday briefing, direction through the announcement channel, and each division's tasks followed on Home.",
   "Lãnh đạo UBND · trưởng phòng": "Committee leaders · division heads",
   "Cuộc họp · Kênh thông báo · Trang chủ": "Meetings · Announcement channel · Home",
   "Tạo tổ chức của xã: Chủ tịch UBND là chủ, Văn phòng giữ quyền quản trị.": "Create the commune's organization: the chair owns it, the Office holds admin rights.",
-  "Dựng cây đơn vị theo bộ máy: UBND, các phòng, trung tâm, từng thôn.": "Build the unit tree to match the set-up: committee, divisions, service center, villages.",
+  "Dựng cây đơn vị theo bộ máy: UBND, các phòng, trung tâm, trường học, trạm y tế, từng thôn.": "Build the unit tree: committee, divisions, service center, schools, health station, villages.",
   "Gán người phụ trách cho từng đơn vị, từ Chủ tịch tới trưởng thôn.": "Assign the heads of every unit, from the chair down to the village heads.",
-  "Mời công chức và trưởng thôn; trưởng thôn nhận thông báo trên điện thoại.": "Invite staff and village heads; village heads get notices on their phones.",
-  "Vận hành: giao ban hằng tuần, chỉ đạo qua kênh thông báo, theo dõi việc trên Trang chủ.": "Run it: a weekly briefing, direction through the channel, tasks followed on Home."
+  "Mời công chức, giáo viên, nhân viên y tế và trưởng thôn; mỗi người tự vào đúng đơn vị.": "Invite staff, teachers, health workers and village heads; each one lands in the right unit.",
+  "Vận hành: giao ban hằng tuần, chỉ đạo qua kênh thông báo, theo dõi việc trên Trang chủ.": "Run it: a weekly briefing, direction through the channel, tasks followed on Home.",
+  "Đơn vị sự nghiệp": "Public service units",
+  "Trường học, trạm y tế trong cây của xã": "Schools and health, in the same tree",
+  "Trường mầm non, tiểu học, THCS và trạm y tế xã đều do UBND xã quản lý. Đưa cả vào cây đơn vị, mỗi nơi giữ workspace riêng.": "The commune runs its preschool, primary and middle schools and its health station; each joins the tree with its own workspace.",
+  "CHUNG MỘT ĐƯỜNG": "ONE PATH",
+  "Văn bản, kênh thông báo, lời mời họp của xã đến cả giáo viên và nhân viên y tế": "The commune's documents, channel and meeting invites reach teachers and health workers too",
+  "↑": "↑",
+  "Số liệu công việc đi lên": "Task numbers come up",
+  "TÙY CHỌN": "OPTION",
+  "Nhánh trường học tắt Phụ trách cấp dưới": "The school branch turns off Manage units below",
+  "Lãnh đạo xã không vào thẳng workspace của trường": "Commune leaders don't enter the school's workspaces",
+  "Cơ quan chuyên môn": "Divisions",
+  "4 đơn vị": "4 units",
+  "Trường Mầm non X": "X Preschool",
+  "Trường Tiểu học X": "X Primary School",
+  "Trường THCS X": "X Middle School",
+  "Hiệu trưởng · Phó": "Principal · Deputy",
+  "Trạm Y tế xã X": "X Health Station",
+  "12 trưởng thôn": "12 village heads",
+  "Điểm trạm 1": "Sub-station 1",
+  "Điểm trạm 2": "Sub-station 2",
+  "3 trường": "3 schools",
+  "Trạm Y tế": "Health station",
+  "Trạm Y tế · Chuẩn bị thuốc, cơ số cấp cứu tại điểm sơ tán": "Health station · Ready medicines and first-aid kits at the shelter",
+  "Trường THCS X · Mở điểm sơ tán, chuẩn bị phòng học": "X Middle School · Open as a shelter and ready the classrooms",
+  "Từ 01/7/2025, trường mầm non, tiểu học, THCS do UBND xã quản lý: mỗi trường là một đơn vị của xã.": "Since July 2025 the commune runs its preschools, primary and middle schools: each is a unit.",
+  "Trạm y tế xã là đơn vị sự nghiệp của UBND xã; các điểm trạm là đơn vị bên dưới.": "The commune health station is one of the committee's public units; its sub-stations are units below it.",
+  "Cây nhiều cấp: trường THCS có tổ chuyên môn bên dưới, như chương 3.": "A tree of any depth: the middle school keeps its subject teams below it, as in chapter 3.",
+  "Văn bản, kênh thông báo, lời mời họp của xã đến cả giáo viên và nhân viên y tế; số liệu đi lên.": "The commune's documents, channel and invites reach teachers and health workers; numbers come up.",
+  "Mỗi nhánh tự đặt công tắc: trường có thể tắt Phụ trách cấp dưới mà văn bản, thông báo, số liệu vẫn thông.": "A school can turn off Manage units below; documents, notices and numbers still flow."
 };
 var REV={};Object.keys(EN).forEach(function(k){REV[EN[k]]=k;});
 function L(s){if(LANG!=='en')return s;if(EN[s]!==undefined)return EN[s];var m=s.match(/^Trang (\d+)$/);if(m)return 'Page '+m[1];m=s.match(/^Bước (\d+)$/);if(m)return 'Step '+m[1];return s;}
@@ -1950,7 +1995,8 @@ function treeBg(id,P,N){
 
 /* unit cards: glyph by kind; a second glyph is the unit's workspace */
 var KIND3={org:['var(--teal)','u-school'],campus:['var(--violet)','u-campus'],team:['var(--green)','u-team'],office:['var(--gold)','u-office'],
-  gov:['var(--teal)','u-gov'],div:['var(--violet)','u-office'],center:['var(--gold)','u-desk'],village:['var(--green)','u-home']};
+  gov:['var(--teal)','u-gov'],div:['var(--violet)','u-office'],center:['var(--gold)','u-desk'],village:['var(--green)','u-home'],
+  school:['var(--blue)','u-school'],health:['var(--pink)','u-health']};
 var CAMPUS3=['Trường chính','Phân hiệu A','Phân hiệu B'];
 var TEAMS3=[['team','Tổ Toán – Tin','Toán – Tin'],['team','Tổ Ngữ văn','Ngữ văn'],['office','Tổ Văn phòng','Văn phòng']];
 function unit3(sl,o){
@@ -2028,6 +2074,23 @@ var VILLAGE4=['Thôn 1','Thôn 2','Thôn 3','Thôn 4 … Thôn 12'];
   });
 })();
 
+/* page 17: schools and the health station are the commune's own public units; a school keeps its teams below */
+(function(){
+  var sl=document.getElementById('s-xsvc'),svg=sl.querySelector('svg[data-edges]');
+  var L2=[['div','Cơ quan chuyên môn','4 đơn vị','1:in',' more'],['school','Trường Mầm non X','Hiệu trưởng · Phó','1:in 5:hl',''],['school','Trường Tiểu học X','Hiệu trưởng · Phó','1:in 5:hl',''],
+          ['school','Trường THCS X','Hiệu trưởng · Phó','1:in 5:hl',''],['health','Trạm Y tế xã X','Giám đốc · Phó giám đốc','2:in',''],['village','Thôn 1 → Thôn 12','12 trưởng thôn','1:in',' more']];
+  unit3(sl,{x:800,y:228,w:360,k:'gov',name:'UBND xã X',role:'Chủ tịch · các Phó Chủ tịch',st:'1:in',cls:'st'});
+  L2.forEach(function(u,i){var cx=Math.round(800+(i-2.5)*242);
+    edge3(svg,'M800 256V290H'+cx+'V324','e3',u[3].split(' ')[0]+' 4:fl');
+    unit3(sl,{x:cx,y:352,w:232,k:u[0],name:u[1],role:u[2],st:u[3],cls:'st'+u[4]});
+    var kids=i===3?[['team','Tổ Toán – Tin','3:in'],['team','Tổ Ngữ văn','3:in'],['office','Tổ Văn phòng','3:in']]:i===4?[['health','Điểm trạm 1','2:in'],['health','Điểm trạm 2','2:in']]:[];
+    kids.forEach(function(k,j){var y=440+j*52;
+      edge3(svg,'M'+(cx-96)+' 380V'+y+'H'+(cx-76),'e3',k[2]+' 4:fl');
+      unit3(sl,{x:cx-76,y:y,w:200,row:1,k:k[0],name:k[1],role:'',st:k[2]+(i===3?' 5:hl':''),cls:'st'});
+    });
+  });
+})();
+
 var PAGES=[
   {id:'s-chap',beats:[],msg:'Mở chương 2: Work Graph là bộ nhớ của doanh nghiệp.',real:'Nền phía sau là một đồ thị đang dần nối lại, ý: ngữ cảnh được dựng lên từ công việc.'},
   {id:'s-prob',msg:'Vấn đề: ngữ cảnh nằm trong đầu từng người, người đi thì ngữ cảnh mất theo.',real:'Trang minh họa tình huống, không phải tính năng.',beats:[
@@ -2089,6 +2152,12 @@ var PAGES=[
     'Mỗi thôn là một đơn vị, trưởng thôn phụ trách.',
     'Mỗi đơn vị có sẵn một workspace: việc, cuộc họp, tài liệu, chat của riêng đơn vị.',
     'Bầu trưởng thôn mới: đổi người phụ trách của Thôn 3, xem trước rồi lưu, quyền đi theo ngay.']},
+  {id:'s-xsvc',msg:'Trường học và trạm y tế của xã vào cùng cây đơn vị.',real:'Đang chạy: cây nhiều cấp; công tắc đặt theo từng đơn vị, gần nhất thắng (ADR 0068 §5); Phụ trách cấp dưới xét tại đơn vị giữ workspace (ADR 0061 §1). Trường MN, TH, THCS do UBND xã quản lý từ 01/7/2025; trạm y tế xã là đơn vị sự nghiệp thuộc UBND xã (Thông tư 43/2025/TT-BYT).',beats:[
+    'Từ 01/7/2025, trường mầm non, tiểu học, THCS do UBND xã quản lý: mỗi trường là một đơn vị của xã.',
+    'Trạm y tế xã là đơn vị sự nghiệp của UBND xã; các điểm trạm là đơn vị bên dưới.',
+    'Cây nhiều cấp: trường THCS có tổ chuyên môn bên dưới, như chương 3.',
+    'Văn bản, kênh thông báo, lời mời họp của xã đến cả giáo viên và nhân viên y tế; số liệu đi lên.',
+    'Mỗi nhánh tự đặt công tắc: trường có thể tắt Phụ trách cấp dưới mà văn bản, thông báo, số liệu vẫn thông.']},
   {id:'s-xflow',msg:'Năm công tắc liên đới cho xã: chỉ đạo đi xuống, báo cáo đi lên.',real:'Đang chạy (ADR 0061–0065). Kênh thông báo của UBND xã gồm mọi người trong nhánh; bài đăng có thông báo đẩy (ADR 0064 §10). Số liệu là minh họa.',beats:[
     'Phụ trách cấp dưới: Chủ tịch và các Phó Chủ tịch vào thẳng workspace của mọi phòng và thôn.',
     'Ban hành tài liệu: kế hoạch của UBND đến mọi phòng, trung tâm và thôn.',
@@ -2096,17 +2165,17 @@ var PAGES=[
     'Mời họp trong nhánh: Chủ tịch mời các phòng họp giao ban, mời thẳng trưởng thôn khi cần.',
     'Tổng hợp công việc: số liệu từng phòng đi lên, lãnh đạo thấy việc quá hạn mà không cần hỏi.']},
   {id:'s-storm',msg:'Tình huống ứng phó bão: chỉ đạo, phương án, thông báo, việc và theo dõi trên một đường.',real:'Đang chạy: họp video, mời trong nhánh, ban hành tài liệu, kênh thông báo có push, công việc, Nhánh của tôi. Thư ký Mind cần bật. Số liệu là minh họa.',beats:[
-    'Bão sắp vào: Chủ tịch họp khẩn trực tuyến với các phòng và trưởng thôn.',
-    'Phương án ứng phó được ban hành, đến ngay mọi phòng và mọi thôn.',
+    'Bão sắp vào: Chủ tịch họp khẩn trực tuyến với các phòng, trường học, trạm y tế và trưởng thôn.',
+    'Phương án ứng phó được ban hành, đến ngay mọi phòng, trường, trạm y tế và thôn.',
     'Thông báo khẩn trong kênh của xã đến từng điện thoại; trưởng thôn báo nhận.',
-    'Lãnh đạo giao việc thẳng trong workspace của từng phòng, có người và hạn.',
-    'Chủ tịch theo dõi số liệu từng phòng ở Trang chủ, thấy ngay việc quá hạn.',
+    'Lãnh đạo giao việc thẳng trong workspace của từng đơn vị, có người và hạn.',
+    'Chủ tịch theo dõi số liệu từng đơn vị ở Trang chủ, thấy ngay việc quá hạn.',
     'Sau bão, cuộc họp, phương án, việc và thông báo còn nguyên cho mùa bão sau.']},
   {id:'s-xdeploy',msg:'Sáu bước triển khai cho xã, phường.',real:'Đang chạy: mọi bước. Dựng cây qua trợ lý AI bên ngoài (MCP) cần bật MCP Connector.',beats:[
     'Tạo tổ chức của xã: Chủ tịch UBND là chủ, Văn phòng giữ quyền quản trị.',
-    'Dựng cây đơn vị theo bộ máy: UBND, các phòng, trung tâm, từng thôn.',
+    'Dựng cây đơn vị theo bộ máy: UBND, các phòng, trung tâm, trường học, trạm y tế, từng thôn.',
     'Gán người phụ trách cho từng đơn vị, từ Chủ tịch tới trưởng thôn.',
-    'Mời công chức và trưởng thôn; trưởng thôn nhận thông báo trên điện thoại.',
+    'Mời công chức, giáo viên, nhân viên y tế và trưởng thôn; mỗi người tự vào đúng đơn vị.',
     'Bật các công tắc liên đới, xem trước thay đổi quyền rồi áp dụng.',
     'Vận hành: giao ban hằng tuần, chỉ đạo qua kênh thông báo, theo dõi việc trên Trang chủ.']}
 ];
