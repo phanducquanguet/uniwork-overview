@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
 
 const FILE = path.resolve(__dirname, '..', 'index.html');
 const LANGS = process.argv.slice(2).filter((a) => a === 'en' || a === 'vi');
-const NAMES_KEPT_IN_ENGLISH = ['Hà', 'HÀ']; // sample people keep their names
+const NAMES_KEPT_IN_ENGLISH = ['Hà', 'HÀ', 'TT-BGDĐT']; // sample people keep their names, a legal document keeps its code
 
 function check(names) {
   const slide = document.querySelector('.slide.on');

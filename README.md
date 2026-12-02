@@ -3,7 +3,7 @@
 Repo `UNIAI-TEAM/uniwork-overview`: nguồn của bộ slide **UniWork Architecture**.
 
 
-Hồ sơ kiến trúc UniWork: bộ slide 10 trang, song ngữ **EN / VI** (mặc định EN), trình bày kiến trúc 5 tầng, nguyên tắc nền tảng và chương Work Graph (giữ tri thức doanh nghiệp, agent vào việc là có ngữ cảnh).
+Hồ sơ kiến trúc UniWork: bộ slide 15 trang, song ngữ **EN / VI** (mặc định EN), trình bày kiến trúc 5 tầng, nguyên tắc nền tảng, chương Work Graph (giữ tri thức doanh nghiệp, agent vào việc là có ngữ cảnh) và chương triển khai cho một trường công nhiều phân hiệu (cây đơn vị, năm công tắc liên đới, chu kỳ tổ chuyên môn, sáu bước triển khai).
 
 Toàn bộ nằm trong một file `index.html` (HTML, CSS, JS), không cần build.
 
@@ -38,7 +38,8 @@ tools/audit.cjs               kiểm tra tự động
 - **Tiếng Anh** nằm trong bảng `var EN = { ... }` trong `index.html`, mỗi dòng một cặp `"câu tiếng Việt": "English"`. Sửa hay thêm một câu tiếng Việt thì sửa hay thêm đúng dòng đó; câu thiếu bản dịch sẽ hiện tiếng Việt trên trang EN và bị `npm run audit` báo lỗi.
 - Khi cùng một chữ tiếng Việt cần hai cách dịch (ví dụ "CUỘC HỌP" là tên mô-đun ở chỗ này nhưng là loại nút ở chỗ khác), đặt `data-en="..."` lên phần tử đó.
 - **Đồ thị trang 7–9**: dữ liệu ở `GRAPHS` (mỗi nút: id, loại, nhãn, x, y, trạng thái theo bước; mỗi cạnh: từ, tới, nhãn, trạng thái). Câu dẫn giải từng bước ở `PAGES[].beats`.
-- **Bước**: `data-st="2:in 4:hl"` nghĩa là từ bước 2 phần tử có class `in`, từ bước 4 có thêm `hl`.
+- **Bước**: `data-st="2:in 4:hl"` nghĩa là từ bước 2 phần tử có class `in`, từ bước 4 có thêm `hl`. Trang đang hiện bước nào thì mang `data-beat="n"`, cho kiểu chỉ thuộc về đúng một bước (trang 12 tô màu và đổi chiều dòng chảy theo công tắc đang nói tới).
+- **Cây đơn vị trang 11–12**: dựng từ `CAMPUS3`, `TEAMS3` và hàm `unit3`; tên trường, phân hiệu, tổ là tên chung ("Trường THPT X", "Phân hiệu A"), số liệu công việc là minh họa và có nhãn MINH HỌA.
 - Trang được vẽ trên khung cố định 1600×900 rồi co giãn theo màn hình; mọi toạ độ trong file là toạ độ của khung này.
 
 ## Kiểm tra trước khi commit
@@ -54,7 +55,7 @@ npm run audit
 - một phần tử nằm ngoài trang, hoặc chữ tràn khỏi khung chứa nó;
 - chữ đè lên chữ; nút đồ thị, nhãn cạnh, huy hiệu va vào nhau;
 - chữ nhỏ hơn 12.5px trong thiết kế 1600px (trang bị thu nhỏ trên laptop, chữ nhỏ hơn sẽ khó đọc);
-- trang tiếng Anh còn chữ tiếng Việt (trừ tên người trong ví dụ).
+- trang tiếng Anh còn chữ tiếng Việt (trừ tên người trong ví dụ và mã văn bản pháp luật như `TT-BGDĐT`).
 
 Độ tương phản thấp chỉ là cảnh báo (`VERBOSE=1 npm run audit` để xem), vì vài trang cố ý làm mờ: người đã rời đi, nút đồ thị chưa tới lượt.
 
@@ -62,7 +63,7 @@ npm run audit
 
 Bộ slide chỉ nói điều sản phẩm đang làm được, và gắn nhãn **LỘ TRÌNH / ROADMAP** cho phần chưa có. Khi sản phẩm thay đổi, đối chiếu lại các điểm sau với repo `UNIAI-TEAM/uniwork` trước khi trình bày:
 
-| Nội dung trên slide | Trạng thái (2026-11-26) | Nguồn trong `UNIAI-TEAM/uniwork` |
+| Nội dung trên slide | Trạng thái (2026-12-02) | Nguồn trong `UNIAI-TEAM/uniwork` |
 |---|---|---|
 | Tên trợ lý: Mind / UniWork Mind / Thư ký Mind (EN: Mind Scribe) | đang dùng | `docs/conventions.md` (bảng từ vựng) |
 | AI không ghi thẳng bảng nghiệp vụ: đề xuất → người duyệt | đang chạy | ADR 0010, ADR 0044 |
@@ -75,6 +76,15 @@ Bộ slide chỉ nói điều sản phẩm đang làm được, và gắn nhãn 
 | Email Hub | đang chạy | `apps/web/app/[orgSlug]/[workspaceSlug]/email` |
 | Quy trình (Workflows) | **sắp có** | chưa có route |
 | uniOffice Desktop | bản beta | ghi chú phát hành trong `packages/core/i18n/locales/vi.json` |
+| Cây đơn vị nhiều cấp, một trưởng và các phó, workspace của đơn vị, thành viên theo đơn vị trong hồ sơ | đang chạy (v1.26.0) | ADR 0068 |
+| Năm công tắc liên đới; mặc định Phụ trách cấp dưới và Tổng hợp công việc **tắt**, ba công tắc còn lại bật; chỉ chủ / quản trị tổ chức gạt, có xem trước | đang chạy | ADR 0068 §5–6, ADR 0061–0065 |
+| Trang chủ "Vị trí của tôi": Từ cấp trên, Nhánh của tôi | đang chạy | ADR 0066 |
+| Dựng cây đơn vị qua trợ lý AI bên ngoài (MCP) | cần bật MCP Connector | ADR 0067 |
+| Thư ký Mind (biên bản, việc cần làm) | **cần bật** | cờ `meeting_scribe`, `meeting_minutes` mặc định tắt |
+| Tổ chuyên môn sinh hoạt ít nhất 2 tuần một lần; tổ trưởng, tổ phó | quy định của trường | Thông tư 32/2020/TT-BGDĐT, Điều 14 |
+| Một hiệu trưởng; một phó hiệu trưởng ở trường chính và ở mỗi phân hiệu | quy định của trường công | Nghị quyết 37/2026/NQ-CP |
+
+Chương 3 là ví dụ minh hoạ cho **trường công**; tạm thời mỗi phân hiệu có tổ chuyên môn riêng. Các giới hạn của bản hiện tại (một đơn vị chính mỗi người, không mời họp sang nhánh anh em, …) không đưa lên slide.
 
 Sơ đồ trang bìa là hình minh hoạ chung, nhưng mỗi đường nối phải đúng: AI Core chỉ nối tới mô-đun nghiệp vụ (đề xuất → người duyệt) và tới cloud qua AI Gateway; chỉ mô-đun nghiệp vụ đọc và ghi dữ liệu.
 

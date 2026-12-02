@@ -323,6 +323,174 @@ svg.layer{position:absolute;left:0;top:0;width:1600px;height:788px;overflow:visi
 .mind svg,.ans .hd .mind svg{width:calc(var(--ms,22px)*.72);height:calc(var(--ms,22px)*.72);overflow:visible}
 .tags > span.hl{display:inline-flex;align-items:center;gap:8px}
 
+/* ---------- chapter 3: a school ---------- */
+/* divider: the school's tree assembles from the root down */
+.tree3 path{fill:none;stroke:rgba(94,234,212,.42);stroke-width:1.4;stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
+.tree3 .dot{fill:#67E8F9;opacity:0}
+.slide.on .tree3 path{animation:grow 1s cubic-bezier(.4,0,.2,1) forwards;animation-delay:var(--dl)}
+.slide.on .tree3 .dot{animation:pop .5s ease-out forwards;animation-delay:var(--dl)}
+@keyframes grow{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:.9}}
+/* unit cards: a unit's glyph turns into its workspace */
+.un{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;height:56px;box-sizing:border-box;padding:0 18px 0 10px;border-radius:12px;background:#0A1D27;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 10px 30px -12px rgba(0,0,0,.8);white-space:nowrap;z-index:3;transition:opacity .5s,border-color .4s,box-shadow .4s}
+.un .ti{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);transition:background .4s,color .4s,box-shadow .4s}
+.un .ti svg{grid-area:1/1;width:18px;height:18px;transition:opacity .35s}
+.un .ti .u2{opacity:0}
+.un.ws .ti{background:var(--c);color:#04161D;box-shadow:0 0 18px -2px color-mix(in srgb,var(--c) 75%,transparent)}
+.un.ws .ti .u1{opacity:0}.un.ws .ti .u2{opacity:1}
+.un b{display:block;font-size:15.5px;font-weight:700}
+.un .ro{display:block;font-size:13px;color:var(--mu);margin-top:2px}
+.un.row{transform:translateY(-50%);height:42px;padding:0 14px 0 8px;gap:10px}
+.un.row .ti{width:28px;height:28px;border-radius:8px}
+.un.row .ti svg{width:15px;height:15px}
+.un.row b{font-size:14.5px}
+.un.row .ro{margin:0 0 0 auto}
+.un.hl{border-color:var(--teal);box-shadow:0 0 0 4px rgba(94,234,212,.2),0 0 30px -4px rgba(94,234,212,.8)}
+.e3{fill:none;stroke:#4E6E7C;stroke-width:1.6;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset .9s cubic-bezier(.4,0,.2,1)}
+.e3.in{stroke-dashoffset:0}
+.legend{position:absolute;display:flex;align-items:center;gap:8px;z-index:4}
+.legend i{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--teal);color:#04161D}
+.legend i svg{width:15px;height:15px}
+.legend em{font-style:normal;font-size:14px;font-weight:600;color:#DCEBEF;margin-right:2px}
+.legend span{font-size:13px;font-weight:600;color:var(--teal);border:1px solid rgba(94,234,212,.45);background:rgba(94,234,212,.08);border-radius:999px;padding:3px 10px}
+.prof{position:absolute;left:800px;top:622px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;padding:7px 20px 7px 7px;border-radius:999px;background:#0A1D27;border:1px solid rgba(94,234,212,.55);box-shadow:0 10px 30px -12px rgba(0,0,0,.8);white-space:nowrap;z-index:4;font-size:14.5px}
+.prof .av{width:34px;height:34px;border-radius:50%;background:var(--pink);color:#200716;display:grid;place-items:center;font-weight:800;font-size:13px}
+.prof .k{font-family:var(--f-m);font-size:12.5px;letter-spacing:.1em;color:var(--mu)}
+.prof .to{color:#E6F1F5;font-weight:600}
+.prof .arr{color:var(--teal);font-weight:700}
+.prof .res{color:var(--teal);font-weight:700}
+
+/* links page: one colour and one direction per switch */
+#s-flow{--fc:var(--teal)}
+#s-flow[data-beat="1"]{--fc:var(--gold)}
+#s-flow[data-beat="3"]{--fc:var(--blue)}
+#s-flow[data-beat="4"]{--fc:var(--violet)}
+#s-flow[data-beat="5"]{--fc:var(--green)}
+.e4{fill:none;stroke:var(--fc);stroke-width:1.8;stroke-dasharray:6 8;animation:fdown 1.1s linear infinite;transition:stroke .4s,opacity .4s}
+#s-flow[data-beat="5"] .e4{animation-name:fup}
+#s-flow[data-beat="3"] .e4:not(.ch){stroke:#4E6E7C;stroke-dasharray:none;animation:none;opacity:.5}
+@keyframes fdown{to{stroke-dashoffset:-28}}
+@keyframes fup{to{stroke-dashoffset:28}}
+#s-flow[data-beat="1"] .un .ti,#s-flow[data-beat="5"] .un .ti,#s-flow[data-beat="2"] .un.root .ti,#s-flow[data-beat="4"] .un.root .ti,#s-flow[data-beat="3"] .un.ch .ti{background:var(--fc);color:#04161D}
+#s-flow[data-beat="3"] .un:not(.ch),#s-flow[data-beat="3"] .tp:not(.ch){opacity:.45}
+.dirc{position:absolute;left:434px;top:640px;transform:translate(-50%,-50%);white-space:nowrap;font-size:14px;font-weight:700;color:var(--fc);border:1px solid color-mix(in srgb,var(--fc) 55%,transparent);background:#0A1D27;border-radius:999px;padding:6px 16px;z-index:4}
+.tp{position:absolute;transform:translateY(-50%);height:38px;box-sizing:border-box;display:flex;align-items:center;gap:9px;padding:0 12px 0 6px;border-radius:10px;background:#0A1D27;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);white-space:nowrap;z-index:3;transition:opacity .4s}
+.tp b{font-size:14px;font-weight:600}
+.tp .gl{width:26px;height:26px;flex:none;border-radius:7px;display:grid;place-items:center;background:color-mix(in srgb,var(--fc) 16%,transparent);color:var(--fc);transition:background .4s,color .4s}
+.tp .gl svg{grid-area:1/1;width:15px;height:15px;opacity:0;transition:opacity .3s}
+#s-flow[data-beat="1"] .tp .g1,#s-flow[data-beat="2"] .tp .g2,#s-flow[data-beat="3"] .tp.ch .g3,#s-flow[data-beat="4"] .tp .g4,#s-flow[data-beat="5"] .tp .g5{opacity:1}
+.sw{position:absolute;left:836px;top:160px;width:700px;height:514px;border-radius:16px;border:1px solid var(--line2);background:rgba(10,29,39,.7);padding:16px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:7px;z-index:2}
+.sw h5{margin:0 0 4px;font-family:var(--f-m);font-size:13px;letter-spacing:.16em;color:var(--mu)}
+.sr{display:grid;grid-template-columns:34px 196px 1fr;align-items:center;gap:12px;height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.025);transition:border-color .35s,background .35s,box-shadow .35s}
+.sr .tg{position:relative;width:34px;height:20px;border-radius:999px;background:rgba(94,234,212,.85)}
+.sr .tg::after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#04161D}
+.sr b{font-size:14.5px;font-weight:700}
+.sr span{font-size:13.5px;color:var(--mu)}
+#s-flow[data-beat="1"] .sr[data-k="1"],#s-flow[data-beat="2"] .sr[data-k="2"],#s-flow[data-beat="3"] .sr[data-k="3"],#s-flow[data-beat="4"] .sr[data-k="4"],#s-flow[data-beat="5"] .sr[data-k="5"]{border-color:color-mix(in srgb,var(--fc) 70%,transparent);background:color-mix(in srgb,var(--fc) 9%,transparent);box-shadow:inset 3px 0 0 var(--fc)}
+.exs{position:relative;flex:1;margin-top:6px}
+.exc{position:absolute;inset:0;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 6%,#0A1D27);padding:14px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px}
+.exc .lbl{font-family:var(--f-m);font-size:12.5px;letter-spacing:.14em;color:var(--c);display:flex;justify-content:space-between;gap:12px}
+.exc .t{font-size:16px;font-weight:700}
+.exc .nt{margin:auto 0 0;font-size:13.5px;color:var(--mu)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:7px 16px;font-size:14px;align-items:baseline}
+.kv span{color:var(--mu)}
+.kv b{font-weight:600;color:#E6F1F5}
+.msg{display:flex;gap:12px;align-items:flex-start}
+.msg .av{width:34px;height:34px;flex:none;border-radius:50%;background:var(--blue);color:#061026;display:grid;place-items:center;font-weight:800;font-size:13px}
+.msg b{font-size:14px;font-weight:700}
+.msg p{margin:4px 0 0;padding:9px 13px;border-radius:4px 14px 14px 14px;background:#0F2A35;font-size:14.5px;line-height:1.45}
+.inv{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.inv span{font-size:13.5px;color:var(--mu);margin-right:2px}
+.inv i{font-style:normal;font-size:13.5px;font-weight:600;color:#E6F1F5;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:999px;padding:3px 11px}
+.mh{color:var(--gold)}
+.rt{width:100%;border-collapse:collapse;font-size:14px}
+.rt th{font-family:var(--f-m);font-size:12.5px;letter-spacing:.04em;color:var(--mu);font-weight:500;text-align:right;padding:0 0 6px}
+.rt th:first-child,.rt td:first-child{text-align:left}
+.rt td{padding:5px 0;border-top:1px solid var(--line2);text-align:right;font-variant-numeric:tabular-nums}
+.rt td.od{color:var(--red);font-weight:700}
+.li{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:10px 14px 10px 10px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.li .ti{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
+.li .ti svg{width:18px;height:18px}
+.li b{display:block;font-size:15px;font-weight:700}
+.li span:not(.ti):not(.av){display:block;font-size:13px;color:var(--mu);margin-top:2px}
+.li em{font-style:normal;font-family:var(--f-m);font-size:12.5px;letter-spacing:.1em;color:var(--c)}
+.exc .li{padding:8px 12px 8px 8px}
+
+/* team cycle */
+.stn{position:absolute;top:228px;transform:translate(-50%,-50%);width:260px;height:56px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 14px 0 10px;border-radius:12px;background:#0A1D27;border:1px solid var(--line2);white-space:nowrap;z-index:3;opacity:.6;transition:opacity .4s,border-color .4s,box-shadow .4s}
+.stn .n{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--f-m);font-weight:600;font-size:14px;color:var(--teal);border:1px solid rgba(94,234,212,.5);transition:background .4s,color .4s}
+.stn b{display:block;font-size:15px;font-weight:700}
+.stn span:not(.n){display:block;font-size:13px;color:var(--mu);margin-top:2px}
+.stn.act{opacity:1}
+.stn.act:not(.past){border-color:var(--teal);box-shadow:0 0 0 4px rgba(94,234,212,.18),0 0 30px -6px rgba(94,234,212,.8)}
+.stn.act:not(.past) .n{background:var(--teal);color:#04161D}
+.stn.past .n{background:rgba(94,234,212,.14)}
+.cx{fill:none;stroke:#4E6E7C;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s}
+.cx.hl{stroke:var(--teal)}
+.loop{fill:none;stroke:rgba(94,234,212,.55);stroke-width:1.6;stroke-dasharray:5 7;animation:fdown 1.4s linear infinite}
+.loophd{fill:none;stroke:rgba(94,234,212,.7);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dt{position:absolute;left:64px;top:306px;width:1472px;height:356px;border-radius:16px;border:1px solid var(--line2);background:rgba(10,29,39,.7);z-index:2}
+.dtc{position:absolute;inset:20px 24px;display:grid;grid-template-columns:420px 1fr;gap:36px}
+.dtc .tx{display:flex;flex-direction:column;gap:12px}
+.dtc .lbl{font-family:var(--f-m);font-size:13px;letter-spacing:.16em;color:var(--teal)}
+.dtc h4{margin:0;font-size:25px;font-weight:800;line-height:1.3}
+.dtc .tx p{margin:0;font-size:15.5px;line-height:1.55;color:#B9CBD3}
+.dtc .src{margin-top:auto;font-size:13px;color:var(--fa);border-top:1px solid var(--line2);padding-top:10px}
+.mk{display:flex;flex-direction:column;gap:10px;justify-content:center;min-width:0}
+.vr{display:grid;grid-template-columns:130px 1fr auto;gap:12px;align-items:center;padding:9px 16px;margin-left:24px;border-radius:10px;border:1px solid var(--line2);font-size:14px}
+.vr span{font-family:var(--f-m);font-size:13px;color:#CFE3E8}
+.vr b{font-weight:600;color:var(--mu)}
+.vr time{font-family:var(--f-m);font-size:13px;color:var(--mu)}
+.vr.cur{border-color:rgba(94,234,212,.5);background:rgba(94,234,212,.06)}
+.vr.cur span,.vr.cur b{color:var(--teal)}
+.avs{display:flex;align-items:center;gap:6px;padding-left:4px}
+.avs .av,.tk .av,.li .av{width:32px;height:32px;flex:none;border-radius:50%;background:var(--c,var(--pink));color:#0A1820;display:grid;place-items:center;font-weight:800;font-size:12.5px}
+.avs .av.more{background:#1E3A46;color:#DCEBEF}
+.avs em{font-style:normal;font-size:13.5px;color:var(--mu);margin-left:8px}
+.mb{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;border:1px dashed rgba(232,184,107,.5);background:rgba(232,184,107,.05)}
+.mb b{display:block;font-size:15px;font-weight:700}
+.mb span:not(.mind):not(.flag){display:block;font-size:13px;color:var(--mu);margin-top:2px}
+.mb .flag{margin-left:auto}
+.flag{font-family:var(--f-m);font-size:12.5px;letter-spacing:.1em;color:var(--gold);border:1px solid rgba(232,184,107,.5);background:rgba(232,184,107,.08);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.tk{display:grid;grid-template-columns:22px 1fr 32px 64px;gap:14px;align-items:center;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.tk .ck{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--green)}
+.tk b{font-size:15px;font-weight:600}
+.tk time{font-family:var(--f-m);font-size:13px;color:#CFE3E8;text-align:right}
+.from{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--violet);padding-left:4px}
+.from svg{width:17px;height:17px}
+.bh{display:flex;justify-content:space-between;font-family:var(--f-m);font-size:12.5px;letter-spacing:.12em;color:var(--mu)}
+.bw{display:grid;grid-template-columns:170px 1fr 104px;gap:14px;align-items:center}
+.bw b{font-size:14.5px;font-weight:700}
+.bar{display:flex;height:28px;border-radius:7px;overflow:hidden;gap:2px}
+.bar i{display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
+.s1{background:#3A5562;color:#E8F3F6}.s2{background:var(--blue);color:#061026}.s3{background:var(--green);color:#052012}
+.bw .od{font-size:13.5px;font-weight:700;color:var(--red);text-align:right}
+.bw .od.zero{color:var(--mu);font-weight:500}
+.lg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mu)}
+.lg i{width:12px;height:12px;border-radius:3px;margin-left:8px}
+.mv{display:flex;align-items:center;gap:12px;font-size:14.5px;padding-left:4px}
+.mv .fr{color:var(--mu);text-decoration:line-through;text-decoration-color:rgba(148,163,184,.6)}
+.mv .arr{color:var(--teal);font-weight:700}
+.mv .to{color:var(--teal);font-weight:700}
+.ok{display:flex;align-items:center;gap:10px;font-size:14.5px;padding:9px 14px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.ok svg{width:18px;height:18px;flex:none;color:var(--green)}
+
+/* deployment steps */
+.dps{position:absolute;left:64px;top:160px;width:1472px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:240px;gap:16px}
+.dp{position:relative;border-radius:16px;border:1px solid var(--line2);background:rgba(10,29,39,.6);padding:18px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;opacity:.35;transition:opacity .45s,border-color .4s,box-shadow .4s,background .4s}
+.dp.act{opacity:1}
+.dp.act:not(.past){border-color:rgba(94,234,212,.6);background:rgba(94,234,212,.06);box-shadow:0 0 0 4px rgba(94,234,212,.12)}
+.dp .dh{display:flex;align-items:center;gap:12px}
+.dp .no{width:40px;height:40px;flex:none;border-radius:10px;border:1px solid rgba(94,234,212,.5);display:grid;place-items:center;font-family:var(--f-m);font-weight:600;color:var(--teal);transition:background .4s,color .4s}
+.dp.act:not(.past) .no{background:var(--teal);color:#04161D}
+.dp .dh b{font-size:19px;font-weight:800}
+.dp p{margin:0;font-size:15px;line-height:1.5;color:#C9D9DF}
+.dp .ext{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mu)}
+.dp .meta{margin-top:auto;display:grid;gap:6px}
+.dp .meta div{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:baseline}
+.dp .meta span{font-family:var(--f-m);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.dp .meta i{font-style:normal;font-size:14px;font-weight:600;color:#E6F1F5}
+
 /* ---------- presenting ---------- */
 body.fs .viewport{bottom:0}
 body.fs .pager,body.fs .topline{opacity:0;transition:opacity .4s}
@@ -347,8 +515,9 @@ body.fs:not(.awake){cursor:none}
 @media (orientation:portrait) and (max-width:700px){.rotate{display:block;position:fixed;left:50%;bottom:76px;transform:translateX(-50%);font-size:12.5px;color:var(--mu);background:#0A1820;border:1px solid var(--line2);padding:6px 12px;border-radius:999px;z-index:31;white-space:nowrap}}
 @media (prefers-reduced-motion: reduce){
   .slide,.slide.on,.b,.slide.on .b,.topline{transition:none!important}
-  .flt,.flow,.orbit,.pulse,.twk,.slide.on .lrow::after,.slide.on .prin div::after,.wfm,.net circle,.net line,.live,.runner.run,.pipe .dot.go{animation:none!important}
-  .e,.el,.gn,.st,.ev,.pi,.ring,.q,.narr .tx{transition:none!important}
+  .flt,.flow,.orbit,.pulse,.twk,.slide.on .lrow::after,.slide.on .prin div::after,.wfm,.net circle,.net line,.tree3 path,.tree3 .dot,.e4,.loop,.live,.runner.run,.pipe .dot.go{animation:none!important}
+  .e,.el,.gn,.st,.ev,.pi,.ring,.q,.narr .tx,.un,.tp,.sr,.stn,.dp,.e3,.cx{transition:none!important}
+  .tree3 path{stroke-dashoffset:0}.tree3 .dot{opacity:.9}
 }
 </style>
 
@@ -369,6 +538,15 @@ body.fs:not(.awake){cursor:none}
     <symbol id="g-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3.5"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></symbol>
     <symbol id="g-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
     <symbol id="g-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></symbol>
+    <symbol id="u-school" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5M12 5V2l4 1.5L12 5"/></symbol>
+    <symbol id="u-campus" viewBox="0 0 24 24"><path d="M4 21V8l8-4 8 4v13M3 21h18M9 11h.01M15 11h.01M9 15h.01M15 15h.01"/></symbol>
+    <symbol id="u-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 13.8c2.1.8 3.5 2.9 3.5 5.2"/></symbol>
+    <symbol id="u-office" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="u-ws" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M13 9h5M13 13h5"/></symbol>
+    <symbol id="g-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L20 3M16 7l3 3M14 9l2 2"/></symbol>
+    <symbol id="g-mega" viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3zM11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+    <symbol id="g-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="g-bars" viewBox="0 0 24 24"><path d="M3 20h18M6 17v-6M11 17V6M16 17v-4M21 17V9"/></symbol>
   </defs>
 </svg>
 
@@ -386,7 +564,7 @@ body.fs:not(.awake){cursor:none}
         <div class="brandline b">WORK OS KỶ NGUYÊN AI</div>
         <h1 class="ttl b"><span class="ink">Kiến trúc<br>tổng quan</span></h1>
         <p class="lead b">Nơi <b>con người và agent cùng làm chủ công việc</b>: nhiệm vụ, cuộc họp, tài liệu và trao đổi trên một nền tảng thống nhất.</p>
-        <div class="nums b"><button type="button" data-go="3"><b>01</b><span>Kiến trúc 5 tầng</span></button><button type="button" data-go="5"><b>02</b><span>Work Graph</span></button><button type="button" data-go="9"><b>03</b><span>Agent có ngữ cảnh</span></button></div>
+        <div class="nums b"><button type="button" data-go="3"><b>01</b><span>Kiến trúc 5 tầng</span></button><button type="button" data-go="5"><b>02</b><span>Work Graph</span></button><button type="button" data-go="10"><b>03</b><span>Cho trường học</span></button></div>
         <div class="tags b"><span>UniWork Web</span><span>UniChat</span><span>uniOffice</span><span>Work Graph</span><span class="hl"><span class="mind" style="--ms:18px"><svg><use href="#mindmark"/></svg></span>UniWork Mind</span></div>
       </div>
       <svg class="iso b" id="iso" viewBox="0 0 720 660" role="img" aria-label="Minh họa nền tảng: AI Core làm việc qua mô-đun nghiệp vụ bằng đề xuất có người duyệt, gọi mô hình trên hạ tầng cloud qua AI Gateway; chỉ mô-đun nghiệp vụ đọc và ghi khối dữ liệu."></svg>
@@ -602,7 +780,172 @@ body.fs:not(.awake){cursor:none}
     </div>
   </section>
 
-  <!-- 10 · CLOSING -->
+  <!-- 10 · CHAPTER 3 -->
+  <section class="slide" id="s-chap3" data-chap="CHƯƠNG 03 · TRIỂN KHAI CHO TRƯỜNG HỌC">
+    <svg class="chapbg tree3" id="tree3" viewBox="0 0 1600 788" aria-hidden="true"></svg>
+    <div class="chap"><div class="glass b"><div>
+      <span class="pill">CHƯƠNG 3</span>
+      <h2 class="ttl" style="font-size:52px;max-width:880px">Triển khai cho <span class="ink" data-en="a school">trường học</span></h2>
+      <p class="lead" style="max-width:820px">Một trường công nhiều phân hiệu, mỗi phân hiệu có tổ chuyên môn riêng: dựng thành cây đơn vị, văn bản đi xuống, số liệu đi lên.</p>
+    </div></div></div>
+  </section>
+
+  <!-- 11 · ONE SCHOOL, MANY CAMPUSES -->
+  <section class="slide" id="s-org" data-chap="CHƯƠNG 03 · TRIỂN KHAI CHO TRƯỜNG HỌC">
+    <div class="ah"><div class="eyebrow dash b">Cơ cấu</div><h2 class="ttl b">Một trường, nhiều phân hiệu, nhiều tổ</h2><p class="lead b">Cơ cấu của trường dựng thành cây đơn vị: mỗi phân hiệu có tổ chuyên môn riêng, mỗi đơn vị có người phụ trách và workspace riêng.</p></div>
+    <div class="pageno">11</div>
+    <span class="status live">ĐANG CHẠY</span>
+    <div class="canvas" style="left:64px;width:1472px"><h5>CÂY ĐƠN VỊ · TRƯỜNG THPT X</h5></div>
+    <svg class="layer" data-edges></svg>
+    <div class="legend st" style="right:80px;top:176px" data-st="4:in"><i><svg class="ic"><use href="#u-ws"/></svg></i><em>Workspace của đơn vị:</em><span data-en="Tasks">Việc</span><span>Cuộc họp</span><span>Tài liệu</span><span>Chat</span></div>
+    <div class="prof st" data-st="5:in"><span class="av">LA</span><b>Lan</b><span class="k">ĐƠN VỊ</span><span class="to">Tổ Toán – Tin · Phân hiệu A</span><span class="arr">→</span><span class="res">Tự vào workspace của tổ</span></div>
+  </section>
+
+  <!-- 12 · LINKS: DOCUMENTS DOWN, NUMBERS UP -->
+  <section class="slide" id="s-flow" data-chap="CHƯƠNG 03 · TRIỂN KHAI CHO TRƯỜNG HỌC">
+    <div class="ah"><div class="eyebrow dash b">Liên đới</div><h2 class="ttl b">Văn bản đi xuống, số liệu đi lên</h2><p class="lead b">Năm công tắc liên đới nối các đơn vị trong cây. Với một trường nhiều phân hiệu, nên bật cả năm.</p></div>
+    <div class="pageno">12</div>
+    <span class="status live">ĐANG CHẠY</span>
+    <div class="canvas" style="left:64px;width:740px"><h5>CÂY ĐƠN VỊ · TRƯỜNG THPT X</h5></div>
+    <svg class="layer" data-edges></svg>
+    <span class="dirc st" data-st="1:in 2:off">↓ Quyền quản trị đi xuống cả nhánh</span>
+    <span class="dirc st" data-st="2:in 3:off">↓ Văn bản đến mọi đơn vị bên dưới</span>
+    <span class="dirc st" data-st="3:in 4:off">↓ Bài đăng đến cả nhánh Phân hiệu A</span>
+    <span class="dirc st" data-st="4:in 5:off">↓ Lời mời đến người của các đơn vị bên dưới</span>
+    <span class="dirc st" data-st="5:in">↑ Số liệu đi lên người phụ trách</span>
+    <div class="sw">
+      <h5>5 CÔNG TẮC LIÊN ĐỚI · CẤU HÌNH ĐỀ XUẤT</h5>
+      <div class="sr" data-k="1"><i class="tg" aria-hidden="true"></i><b>Phụ trách cấp dưới</b><span>Cấp trên vào được workspace của cấp dưới</span></div>
+      <div class="sr" data-k="2"><i class="tg" aria-hidden="true"></i><b>Ban hành tài liệu</b><span>Văn bản của cấp trên đến mọi đơn vị bên dưới</span></div>
+      <div class="sr" data-k="3"><i class="tg" aria-hidden="true"></i><b>Kênh thông báo</b><span>Một kênh cho cả nhánh, chỉ người phụ trách đăng</span></div>
+      <div class="sr" data-k="4"><i class="tg" aria-hidden="true"></i><b>Mời họp trong nhánh</b><span>Mời thẳng người cấp trên, cấp dưới vào họp</span></div>
+      <div class="sr" data-k="5"><i class="tg" aria-hidden="true"></i><b>Tổng hợp công việc</b><span>Cấp trên thấy số liệu công việc của cấp dưới</span></div>
+      <div class="exs">
+        <div class="exc st" data-st="1:in 2:off" style="--c:var(--gold)">
+          <div class="lbl"><span>VÍ DỤ · PHỤ TRÁCH CẤP DƯỚI</span></div>
+          <b class="t">Ai vào được workspace nào</b>
+          <div class="kv"><span>Hiệu trưởng</span><b>Mọi phân hiệu và mọi tổ</b><span>Phó hiệu trưởng Phân hiệu A</span><b>3 tổ của Phân hiệu A</b></div>
+          <p class="nt">Vào với quyền quản trị, không cần là thành viên của tổ.</p>
+        </div>
+        <div class="exc st" data-st="2:in 3:off" style="--c:var(--teal)">
+          <div class="lbl"><span>VÍ DỤ · BAN HÀNH TÀI LIỆU</span></div>
+          <div class="li"><span class="ti"><svg class="ic"><use href="#g-doc"/></svg></span><div><b>Kế hoạch năm học 2026–2027</b><span>Trường THPT X ban hành · mức Xem</span></div></div>
+          <div class="kv"><span>Đến</span><b>3 đơn vị và 9 tổ bên dưới</b><span>Hiện ở</span><b>Tài liệu › Từ cấp trên · Trang chủ</b></div>
+        </div>
+        <div class="exc st" data-st="3:in 4:off" style="--c:var(--blue)">
+          <div class="lbl"><span>VÍ DỤ · KÊNH THÔNG BÁO</span><span>PHÂN HIỆU A</span></div>
+          <div class="msg"><span class="av">PH</span><div><b>Phó hiệu trưởng</b><p>Lịch kiểm tra giữa kỳ I đã cập nhật. Các tổ phân công coi thi trước thứ Sáu.</p></div></div>
+          <p class="nt">Chỉ người phụ trách đăng; cả nhánh đọc trên web, máy tính và điện thoại.</p>
+        </div>
+        <div class="exc st" data-st="4:in 5:off" style="--c:var(--violet)">
+          <div class="lbl"><span>VÍ DỤ · MỜI HỌP TRONG NHÁNH</span></div>
+          <div class="li"><span class="ti"><svg class="ic"><use href="#g-cal"/></svg></span><div><b>Họp Hội đồng sư phạm tháng 12</b><span>Chủ trì: Hiệu trưởng · 07:30 thứ Hai</span></div></div>
+          <div class="inv"><span>Mời cả đơn vị</span><i>Trường chính</i><i>Phân hiệu A</i><i>Phân hiệu B</i></div>
+          <p class="nt">Mời thẳng người của cấp trên và cấp dưới, không cần gửi link mời.</p>
+        </div>
+        <div class="exc st" data-st="5:in" style="--c:var(--green)">
+          <div class="lbl"><span>VÍ DỤ · TỔNG HỢP CÔNG VIỆC</span><span class="mh">MINH HỌA</span></div>
+          <b class="t">Phó hiệu trưởng Phân hiệu A thấy số liệu từng tổ</b>
+          <table class="rt"><thead><tr><th>Đơn vị</th><th>Chưa làm</th><th>Đang làm</th><th>Hoàn thành</th><th>Quá hạn</th></tr></thead>
+            <tbody><tr><td>Tổ Toán – Tin</td><td>4</td><td>6</td><td>11</td><td class="od">1</td></tr><tr><td>Tổ Ngữ văn</td><td>3</td><td>5</td><td>9</td><td>0</td></tr><tr><td>Tổ Văn phòng</td><td>2</td><td>3</td><td>7</td><td class="od">2</td></tr></tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · A SUBJECT TEAM'S CYCLE -->
+  <section class="slide" id="s-cycle" data-chap="CHƯƠNG 03 · TRIỂN KHAI CHO TRƯỜNG HỌC">
+    <div class="ah"><div class="eyebrow dash b">Tổ chuyên môn</div><h2 class="ttl b">Một chu kỳ của tổ chuyên môn</h2><p class="lead b">Từ chỉ đạo của trường đến tiến độ của từng giáo viên, ở một nơi, mỗi hai tuần.</p></div>
+    <div class="pageno">13</div>
+    <span class="status live">ĐANG CHẠY</span>
+    <svg class="layer" aria-hidden="true">
+      <path class="cx" data-st="2:hl" d="M328 228H363M357 222L363 228L357 234"/>
+      <path class="cx" data-st="3:hl" d="M631 228H666M660 222L666 228L660 234"/>
+      <path class="cx" data-st="4:hl" d="M934 228H969M963 222L969 228L963 234"/>
+      <path class="cx" data-st="5:hl" d="M1237 228H1272M1266 222L1272 228L1266 234"/>
+      <path class="loop" d="M1406 258V284H194V262"/>
+      <path class="loophd" d="M188 268L194 262L200 268"/>
+    </svg>
+    <div class="stn" style="left:194px" data-st="1:act 2:past"><span class="n">1</span><div><b>Nhận chỉ đạo</b><span>Trang chủ · Từ cấp trên</span></div></div>
+    <div class="stn" style="left:497px" data-st="2:act 3:past"><span class="n">2</span><div><b>Lập kế hoạch tổ</b><span>Tài liệu · uniOffice</span></div></div>
+    <div class="stn" style="left:800px" data-st="3:act 4:past"><span class="n">3</span><div><b>Sinh hoạt chuyên môn</b><span>Cuộc họp · Lịch</span></div></div>
+    <div class="stn" style="left:1103px" data-st="4:act 5:past"><span class="n">4</span><div><b>Giao việc</b><span>Công việc</span></div></div>
+    <div class="stn" style="left:1406px" data-st="5:act 6:past"><span class="n">5</span><div><b>Theo dõi tiến độ</b><span>Trang chủ · Nhánh của tôi</span></div></div>
+    <span class="el in" style="left:800px;top:284px">2 tuần sau, chu kỳ mới</span>
+    <div class="dt">
+      <div class="dtc st" data-st="1:in 2:off">
+        <div class="tx"><div class="lbl">TRANG CHỦ · TỪ CẤP TRÊN</div><h4>Nhận chỉ đạo ngay trên Trang chủ</h4><p>Văn bản trường ban hành, thông báo của phân hiệu và lời mời họp của cấp trên về một chỗ, không trôi trong nhóm chat.</p></div>
+        <div class="mk">
+          <div class="li" style="--c:var(--teal)"><span class="ti"><svg class="ic"><use href="#g-doc"/></svg></span><div><b>Kế hoạch năm học 2026–2027</b><span>Trường THPT X · ban hành</span></div><em>VĂN BẢN</em></div>
+          <div class="li" style="--c:var(--blue)"><span class="ti"><svg class="ic"><use href="#g-mega"/></svg></span><div><b>Lịch kiểm tra giữa kỳ I</b><span>Kênh thông báo · Phân hiệu A</span></div><em>THÔNG BÁO</em></div>
+          <div class="li" style="--c:var(--violet)"><span class="ti"><svg class="ic"><use href="#g-cal"/></svg></span><div><b>Họp Hội đồng sư phạm tháng 12</b><span>Lời mời từ Trường THPT X</span></div><em>LỜI MỜI</em></div>
+        </div>
+      </div>
+      <div class="dtc st" data-st="2:in 3:off">
+        <div class="tx"><div class="lbl">TÀI LIỆU CỦA TỔ · UNIOFFICE</div><h4>Lập kế hoạch tổ, có lịch sử phiên bản</h4><p>Tổ trưởng soạn kế hoạch tháng, học kỳ ngay trong tài liệu của tổ; mở bằng uniOffice trên web hoặc máy tính, cả tổ góp ý bằng bình luận.</p></div>
+        <div class="mk">
+          <div class="li" style="--c:var(--gold)"><span class="ti"><svg class="ic"><use href="#g-doc"/></svg></span><div><b>Kế hoạch tổ Toán – Tin · Học kỳ I.docx</b><span>Tài liệu › Tổ Toán – Tin</span></div><em>UNIOFFICE</em></div>
+          <div class="vr cur"><span>Phiên bản 3</span><b>Tổ trưởng</b><time>18/11</time></div>
+          <div class="vr"><span>Phiên bản 2</span><b>Tổ phó</b><time>15/11</time></div>
+          <div class="vr"><span>Phiên bản 1</span><b>Tổ trưởng</b><time>10/11</time></div>
+        </div>
+      </div>
+      <div class="dtc st" data-st="3:in 4:off">
+        <div class="tx"><div class="lbl">CUỘC HỌP · LỊCH CỦA TỔ</div><h4>Sinh hoạt chuyên môn, ít nhất 2 tuần một lần</h4><p>Họp trực tiếp hoặc họp video ngay trong workspace của tổ. Biên bản và việc cần làm có thể do Thư ký Mind ghi.</p><div class="src">Điều lệ trường trung học · Thông tư 32/2020/TT-BGDĐT, Điều 14</div></div>
+        <div class="mk">
+          <div class="li" style="--c:var(--violet)"><span class="ti"><svg class="ic"><use href="#g-meet"/></svg></span><div><b>Sinh hoạt chuyên môn tổ Toán – Tin</b><span>Thứ Năm 14:00 · trực tiếp hoặc họp video</span></div><em>9 GIÁO VIÊN</em></div>
+          <div class="avs"><span class="av" style="--c:var(--pink)">LA</span><span class="av" style="--c:var(--green)">MI</span><span class="av" style="--c:var(--gold)">HA</span><span class="av more">+6</span></div>
+          <div class="mb"><span class="mind" style="--ms:34px"><svg><use href="#mindmark"/></svg></span><div><b>Thư ký Mind</b><span>Ghi biên bản và việc cần làm sau buổi họp</span></div><span class="flag">CẦN BẬT</span></div>
+        </div>
+      </div>
+      <div class="dtc st" data-st="4:in 5:off">
+        <div class="tx"><div class="lbl">CÔNG VIỆC CỦA TỔ</div><h4>Kết luận thành việc, có người và hạn</h4><p>Sau buổi họp, tổ trưởng giao việc cho từng giáo viên. Mỗi việc nối về buổi họp đã sinh ra nó.</p></div>
+        <div class="mk">
+          <div class="tk"><i class="ck"></i><b>Soạn đề kiểm tra giữa kỳ khối 10</b><span class="av" style="--c:var(--pink)">LA</span><time>05/12</time></div>
+          <div class="tk"><i class="ck"></i><b>Dự giờ, góp ý tiết thao giảng</b><span class="av" style="--c:var(--green)">MI</span><time>08/12</time></div>
+          <div class="tk"><i class="ck"></i><b>Chuyên đề hình học không gian</b><span class="av" style="--c:var(--gold)">HA</span><time>12/12</time></div>
+          <div class="from"><svg class="ic"><use href="#g-meet"/></svg>Xuất phát từ: Sinh hoạt chuyên môn 28/11</div>
+        </div>
+      </div>
+      <div class="dtc st" data-st="5:in 6:off">
+        <div class="tx"><div class="lbl">TRANG CHỦ · NHÁNH CỦA TÔI</div><h4>Tổ trưởng và phó hiệu trưởng cùng thấy tiến độ</h4><p>Tổ trưởng theo dõi việc của tổ; phó hiệu trưởng thấy số liệu từng tổ ở Trang chủ mà không cần gọi hỏi.</p></div>
+        <div class="mk">
+          <div class="bh"><span>NHÁNH CỦA TÔI · PHÂN HIỆU A</span><span class="mh">MINH HỌA</span></div>
+          <div class="bw"><b>Tổ Toán – Tin</b><div class="bar"><i class="s1" style="flex:4">4</i><i class="s2" style="flex:6">6</i><i class="s3" style="flex:11">11</i></div><span class="od">1 quá hạn</span></div>
+          <div class="bw"><b>Tổ Ngữ văn</b><div class="bar"><i class="s1" style="flex:3">3</i><i class="s2" style="flex:5">5</i><i class="s3" style="flex:9">9</i></div><span class="od zero">0 quá hạn</span></div>
+          <div class="bw"><b>Tổ Văn phòng</b><div class="bar"><i class="s1" style="flex:2">2</i><i class="s2" style="flex:3">3</i><i class="s3" style="flex:7">7</i></div><span class="od">2 quá hạn</span></div>
+          <div class="lg"><i class="s1"></i>Chưa làm<i class="s2"></i>Đang làm<i class="s3"></i>Hoàn thành</div>
+        </div>
+      </div>
+      <div class="dtc st" data-st="6:in">
+        <div class="tx"><div class="lbl">KHI GIÁO VIÊN CHUYỂN PHÂN HIỆU</div><h4>Đổi đơn vị trong hồ sơ, quyền đi theo</h4><p>Không phải mời lại, không phải gỡ tay khỏi từng nhóm. Việc cũ ở lại để người kế nhiệm tiếp tục.</p></div>
+        <div class="mk">
+          <div class="li" style="--c:var(--gold)"><span class="av">HA</span><div><b>Hà · Giáo viên Toán</b><span>Đổi đơn vị trong hồ sơ</span></div></div>
+          <div class="mv"><span class="fr">Tổ Toán – Tin · Phân hiệu A</span><span class="arr">→</span><span class="to">Tổ Toán – Tin · Trường chính</span></div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Vào workspace của tổ mới: việc, lịch họp, tài liệu</div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Rời workspace của tổ cũ</div>
+          <div class="ok"><svg class="ic"><use href="#i-ok"/></svg>Việc và tài liệu đã làm ở lại tổ cũ cho người kế nhiệm</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 · DEPLOYMENT IN SIX STEPS -->
+  <section class="slide" id="s-deploy" data-chap="CHƯƠNG 03 · TRIỂN KHAI CHO TRƯỜNG HỌC">
+    <div class="ah"><div class="eyebrow dash b">Cách triển khai</div><h2 class="ttl b">Triển khai trong 6 bước</h2><p class="lead b">Dựng một lần theo cơ cấu của trường; sau đó mỗi thay đổi nhân sự chỉ là đổi đơn vị trong hồ sơ.</p></div>
+    <div class="pageno">14</div>
+    <span class="status live">ĐANG CHẠY</span>
+    <div class="dps">
+      <div class="dp" data-st="1:act 2:past"><div class="dh"><span class="no">01</span><b>Tạo tổ chức của trường</b></div><p>Cả trường là một tổ chức. Hiệu trưởng là chủ; cán bộ CNTT hoặc văn thư được giao quyền quản trị.</p><div class="meta"><div><span>Ai làm</span><i>Hiệu trưởng</i></div><div><span data-en="Where">Ở đâu</span><i>Đăng ký · Cài đặt tổ chức</i></div></div></div>
+      <div class="dp" data-st="2:act 3:past"><div class="dh"><span class="no">02</span><b>Dựng cây đơn vị</b></div><p>Trường → trường chính và các phân hiệu → tổ chuyên môn của từng phân hiệu. Mỗi đơn vị có sẵn một workspace.</p><div class="ext">Hoặc nhờ trợ lý AI dựng từ danh sách tổ, qua MCP<span class="flag">CẦN BẬT</span></div><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cài đặt › Cơ cấu tổ chức</i></div></div></div>
+      <div class="dp" data-st="3:act 4:past"><div class="dh"><span class="no">03</span><b>Gán người phụ trách</b></div><p>Hiệu trưởng ở đơn vị gốc; phó hiệu trưởng ở trường chính và từng phân hiệu; tổ trưởng, tổ phó ở từng tổ.</p><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cơ cấu tổ chức › Cây đơn vị</i></div></div></div>
+      <div class="dp" data-st="4:act 5:past"><div class="dh"><span class="no">04</span><b>Mời giáo viên theo đơn vị</b></div><p>Gửi link mời cho giáo viên; đặt đơn vị trong hồ sơ là họ tự vào workspace của tổ mình.</p><div class="meta"><div><span>Ai làm</span><i>Quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Thành viên · Hồ sơ</i></div></div></div>
+      <div class="dp" data-st="5:act 6:past"><div class="dh"><span class="no">05</span><b>Bật liên đới</b></div><p>Bật thêm Phụ trách cấp dưới và Tổng hợp công việc (mặc định tắt). Xem trước ai được thêm quyền rồi mới áp dụng.</p><div class="meta"><div><span>Ai làm</span><i>Chủ hoặc quản trị tổ chức</i></div><div><span data-en="Where">Ở đâu</span><i>Cơ cấu tổ chức › Liên đới</i></div></div></div>
+      <div class="dp" data-st="6:act"><div class="dh"><span class="no">06</span><b>Vận hành năm học</b></div><p>Ban hành kế hoạch năm học, lên lịch sinh hoạt chuyên môn 2 tuần một lần, hướng dẫn ngắn cho từng vai trò.</p><div class="meta"><div><span>Ai làm</span><i>Ban giám hiệu · tổ trưởng</i></div><div><span data-en="Where">Ở đâu</span><i>Tài liệu · Cuộc họp · Trang chủ</i></div></div></div>
+    </div>
+  </section>
+
+  <!-- 15 · CLOSING -->
   <section class="slide" data-chap="UNIWORK · HỒ SƠ KIẾN TRÚC">
     <svg class="chapbg" id="endbg" viewBox="0 0 1600 788" aria-hidden="true"></svg>
     <div class="chap"><div class="glass b"><div>
@@ -753,7 +1096,6 @@ var EN={
   "con người và agent cùng làm chủ công việc": "people and agents own the work together",
   ": nhiệm vụ, cuộc họp, tài liệu và trao đổi trên một nền tảng thống nhất.": ": tasks, meetings, documents and conversations on one unified platform.",
   "Kiến trúc 5 tầng": "Five layers",
-  "Agent có ngữ cảnh": "Context for agents",
   "MÔ-ĐUN NGHIỆP VỤ": "BUSINESS MODULES",
   "HẠ TẦNG CLOUD": "CLOUD INFRASTRUCTURE",
   "DỮ LIỆU": "DATA",
@@ -999,7 +1341,194 @@ var EN={
   "Mỗi nút được kiểm quyền theo bản ghi gốc. Thứ agent không được xem thì bỏ qua.": "Each node is checked against its source record's permissions. Whatever the agent may not see is skipped.",
   "Gói ngữ cảnh: 5 nguồn, mỗi nguồn ghi rõ vì sao được chọn.": "The context package: 5 sources, each with the reason it was chosen.",
   "Agent bắt đầu ngay: đề xuất kế hoạch có trích nguồn, chờ người duyệt.": "The agent starts right away: a cited plan, proposed and awaiting approval.",
-  "Dự án": "Project"
+  "Dự án": "Project",
+  "↓ Quyền quản trị đi xuống cả nhánh": "↓ Admin access reaches down the branch",
+  "↓ Văn bản đến mọi đơn vị bên dưới": "↓ The document reaches every unit below",
+  "↓ Bài đăng đến cả nhánh Phân hiệu A": "↓ Posts reach Campus A's whole branch",
+  "↓ Lời mời đến người của các đơn vị bên dưới": "↓ Invites reach people in the units below",
+  "↑ Số liệu đi lên người phụ trách": "↑ Numbers come up to the heads",
+  "CHƯƠNG 03 · TRIỂN KHAI CHO TRƯỜNG HỌC": "CHAPTER 03 · DEPLOYING IN A SCHOOL",
+  "CHƯƠNG 3": "CHAPTER 3",
+  "Triển khai cho": "Deploying in",
+  "Một trường công nhiều phân hiệu, mỗi phân hiệu có tổ chuyên môn riêng: dựng thành cây đơn vị, văn bản đi xuống, số liệu đi lên.": "A public school with several campuses, each with its own subject teams: built as a unit tree, with documents flowing down and numbers flowing up.",
+  "Cho trường học": "For schools",
+  "CẦN BẬT": "NEEDS ENABLING",
+  "MINH HỌA": "ILLUSTRATIVE",
+  "Cơ cấu": "Structure",
+  "Một trường, nhiều phân hiệu, nhiều tổ": "One school, many campuses, many teams",
+  "Cơ cấu của trường dựng thành cây đơn vị: mỗi phân hiệu có tổ chuyên môn riêng, mỗi đơn vị có người phụ trách và workspace riêng.": "The school becomes a unit tree: each campus has its own subject teams, and every unit has its own head and workspace.",
+  "CÂY ĐƠN VỊ · TRƯỜNG THPT X": "UNIT TREE · X HIGH SCHOOL",
+  "Workspace của đơn vị:": "Each unit's workspace:",
+  "Trường THPT X": "X High School",
+  "Hiệu trưởng": "Principal",
+  "Trường chính": "Main campus",
+  "Phân hiệu A": "Campus A",
+  "Phân hiệu B": "Campus B",
+  "Phó hiệu trưởng": "Vice principal",
+  "Tổ Toán – Tin": "Math & IT team",
+  "Tổ Ngữ văn": "Literature team",
+  "Tổ Văn phòng": "Office staff",
+  "Tổ trưởng · Tổ phó": "Head · Deputy",
+  "ĐƠN VỊ": "UNIT",
+  "Tổ Toán – Tin · Phân hiệu A": "Math & IT team · Campus A",
+  "Tự vào workspace của tổ": "Joins the team's workspace",
+  "Cả trường là một tổ chức trên UniWork; hiệu trưởng phụ trách đơn vị gốc.": "The whole school is one organization on UniWork; the principal heads the root unit.",
+  "Trường chính và mỗi phân hiệu là một đơn vị con, do một phó hiệu trưởng phụ trách.": "The main campus and each other campus are child units, each headed by a vice principal.",
+  "Mỗi phân hiệu có các tổ riêng, mỗi tổ có tổ trưởng và tổ phó.": "Each campus has its own teams, each with a head and a deputy.",
+  "Mỗi đơn vị có sẵn một workspace: việc, cuộc họp, tài liệu, chat của riêng đơn vị.": "Every unit comes with a workspace: its own tasks, meetings, documents and chat.",
+  "Đặt đơn vị trong hồ sơ giáo viên là xong: họ tự vào workspace của tổ.": "Set the unit in a teacher's profile and that's it: they join the team's workspace.",
+  "Liên đới": "Unit links",
+  "Văn bản đi xuống, số liệu đi lên": "Documents go down, numbers come up",
+  "Năm công tắc liên đới nối các đơn vị trong cây. Với một trường nhiều phân hiệu, nên bật cả năm.": "Five link switches connect the units of the tree. For a school with several campuses, turn on all five.",
+  "Toán – Tin": "Math & IT",
+  "Ngữ văn": "Literature",
+  "Văn phòng": "Office",
+  "5 CÔNG TẮC LIÊN ĐỚI · CẤU HÌNH ĐỀ XUẤT": "5 LINK SWITCHES · RECOMMENDED SETUP",
+  "Phụ trách cấp dưới": "Manage units below",
+  "Cấp trên vào được workspace của cấp dưới": "Heads above can enter the workspaces below",
+  "Ban hành tài liệu": "Issue documents",
+  "Văn bản của cấp trên đến mọi đơn vị bên dưới": "Documents from above reach every unit below",
+  "Kênh thông báo": "Announcement channel",
+  "Một kênh cho cả nhánh, chỉ người phụ trách đăng": "One channel for the whole branch; only heads post",
+  "Mời họp trong nhánh": "Branch meeting invites",
+  "Mời thẳng người cấp trên, cấp dưới vào họp": "Invite people above and below straight into a meeting",
+  "Tổng hợp công việc": "Task roll-up",
+  "Cấp trên thấy số liệu công việc của cấp dưới": "Heads above see the task numbers below",
+  "VÍ DỤ · PHỤ TRÁCH CẤP DƯỚI": "EXAMPLE · MANAGE UNITS BELOW",
+  "Ai vào được workspace nào": "Who can enter which workspace",
+  "Mọi phân hiệu và mọi tổ": "Every campus and every team",
+  "Phó hiệu trưởng Phân hiệu A": "Vice principal, Campus A",
+  "3 tổ của Phân hiệu A": "Campus A's 3 teams",
+  "Vào với quyền quản trị, không cần là thành viên của tổ.": "They enter as admins, without being members of the team.",
+  "VÍ DỤ · BAN HÀNH TÀI LIỆU": "EXAMPLE · ISSUING A DOCUMENT",
+  "Kế hoạch năm học 2026–2027": "2026–2027 school year plan",
+  "Trường THPT X ban hành · mức Xem": "Issued by X High School · view access",
+  "Đến": "Reaches",
+  "3 đơn vị và 9 tổ bên dưới": "3 units and 9 teams below",
+  "Hiện ở": "Shows in",
+  "Tài liệu › Từ cấp trên · Trang chủ": "Documents › From above · Home",
+  "VÍ DỤ · KÊNH THÔNG BÁO": "EXAMPLE · ANNOUNCEMENT CHANNEL",
+  "PHÂN HIỆU A": "CAMPUS A",
+  "Lịch kiểm tra giữa kỳ I đã cập nhật. Các tổ phân công coi thi trước thứ Sáu.": "The midterm exam schedule is updated. Teams, please assign invigilators by Friday.",
+  "Chỉ người phụ trách đăng; cả nhánh đọc trên web, máy tính và điện thoại.": "Only heads post; the whole branch reads on the web, desktop and phone.",
+  "VÍ DỤ · MỜI HỌP TRONG NHÁNH": "EXAMPLE · BRANCH MEETING INVITE",
+  "Họp Hội đồng sư phạm tháng 12": "December teachers' council meeting",
+  "Chủ trì: Hiệu trưởng · 07:30 thứ Hai": "Chaired by the principal · Monday 07:30",
+  "Mời cả đơn vị": "Invite whole units",
+  "Mời thẳng người của cấp trên và cấp dưới, không cần gửi link mời.": "People above and below are invited directly, with no invite link to send.",
+  "VÍ DỤ · TỔNG HỢP CÔNG VIỆC": "EXAMPLE · TASK ROLL-UP",
+  "Phó hiệu trưởng Phân hiệu A thấy số liệu từng tổ": "Campus A's vice principal sees each team's numbers",
+  "Đơn vị": "Unit",
+  "Chưa làm": "To do",
+  "Hoàn thành": "Done",
+  "Quá hạn": "Overdue",
+  "Phụ trách cấp dưới: hiệu trưởng và phó hiệu trưởng vào thẳng workspace của các đơn vị bên dưới.": "Manage units below: the principal and vice principals go straight into the workspaces of the units below.",
+  "Ban hành tài liệu: kế hoạch năm học từ trường đến mọi phân hiệu và mọi tổ.": "Issue documents: the school year plan reaches every campus and every team.",
+  "Kênh thông báo: Phân hiệu A có một kênh cho cả nhánh, chỉ người phụ trách đăng.": "Announcement channel: Campus A has one channel for its whole branch; only heads post.",
+  "Mời họp trong nhánh: hiệu trưởng mời cả trường họp Hội đồng sư phạm, không cần link.": "Branch meeting invites: the principal invites the whole school to the teachers' council, no link needed.",
+  "Tổng hợp công việc: số liệu của các tổ đi lên, cấp trên thấy mà không cần hỏi.": "Task roll-up: the teams' numbers come up, so heads above see them without asking.",
+  "Tổ chuyên môn": "Subject team",
+  "Một chu kỳ của tổ chuyên môn": "One cycle of a subject team",
+  "Từ chỉ đạo của trường đến tiến độ của từng giáo viên, ở một nơi, mỗi hai tuần.": "From the school's direction to each teacher's progress, in one place, every two weeks.",
+  "Nhận chỉ đạo": "Take direction",
+  "Trang chủ · Từ cấp trên": "Home · From above",
+  "Lập kế hoạch tổ": "Plan the work",
+  "Tài liệu · uniOffice": "Documents · uniOffice",
+  "Sinh hoạt chuyên môn": "Team meeting",
+  "Cuộc họp · Lịch": "Meetings · Calendar",
+  "Giao việc": "Assign tasks",
+  "Theo dõi tiến độ": "Track progress",
+  "Trang chủ · Nhánh của tôi": "Home · My branch",
+  "2 tuần sau, chu kỳ mới": "Two weeks later, the next cycle",
+  "TRANG CHỦ · TỪ CẤP TRÊN": "HOME · FROM ABOVE",
+  "Nhận chỉ đạo ngay trên Trang chủ": "Direction arrives on Home",
+  "Văn bản trường ban hành, thông báo của phân hiệu và lời mời họp của cấp trên về một chỗ, không trôi trong nhóm chat.": "Documents the school issues, campus announcements and meeting invites from above land in one place, not lost in group chats.",
+  "Trường THPT X · ban hành": "X High School · issued",
+  "VĂN BẢN": "DOCUMENT",
+  "Lịch kiểm tra giữa kỳ I": "Midterm exam schedule",
+  "Kênh thông báo · Phân hiệu A": "Announcement channel · Campus A",
+  "THÔNG BÁO": "ANNOUNCEMENT",
+  "Lời mời từ Trường THPT X": "Invitation from X High School",
+  "LỜI MỜI": "INVITE",
+  "TÀI LIỆU CỦA TỔ · UNIOFFICE": "TEAM DOCUMENTS · UNIOFFICE",
+  "Lập kế hoạch tổ, có lịch sử phiên bản": "The team plan, with version history",
+  "Tổ trưởng soạn kế hoạch tháng, học kỳ ngay trong tài liệu của tổ; mở bằng uniOffice trên web hoặc máy tính, cả tổ góp ý bằng bình luận.": "The team head drafts the monthly and term plans in the team's documents; they open in uniOffice on the web or desktop, and the team comments on them.",
+  "Kế hoạch tổ Toán – Tin · Học kỳ I.docx": "Math & IT team plan · Term 1.docx",
+  "Tài liệu › Tổ Toán – Tin": "Documents › Math & IT team",
+  "Phiên bản 3": "Version 3",
+  "Phiên bản 2": "Version 2",
+  "Phiên bản 1": "Version 1",
+  "Tổ trưởng": "Team head",
+  "Tổ phó": "Deputy head",
+  "CUỘC HỌP · LỊCH CỦA TỔ": "MEETINGS · TEAM CALENDAR",
+  "Sinh hoạt chuyên môn, ít nhất 2 tuần một lần": "Team meetings, at least every two weeks",
+  "Họp trực tiếp hoặc họp video ngay trong workspace của tổ. Biên bản và việc cần làm có thể do Thư ký Mind ghi.": "Meet in person or by video, right in the team's workspace. Mind Scribe can take the minutes and action items.",
+  "Điều lệ trường trung học · Thông tư 32/2020/TT-BGDĐT, Điều 14": "Secondary school charter · Circular 32/2020/TT-BGDĐT, Article 14",
+  "Sinh hoạt chuyên môn tổ Toán – Tin": "Math & IT team meeting",
+  "Thứ Năm 14:00 · trực tiếp hoặc họp video": "Thursday 14:00 · in person or by video",
+  "9 GIÁO VIÊN": "9 TEACHERS",
+  "Ghi biên bản và việc cần làm sau buổi họp": "Takes the minutes and action items",
+  "CÔNG VIỆC CỦA TỔ": "TEAM TASKS",
+  "Kết luận thành việc, có người và hạn": "Decisions become tasks, with owners and dates",
+  "Sau buổi họp, tổ trưởng giao việc cho từng giáo viên. Mỗi việc nối về buổi họp đã sinh ra nó.": "After the meeting, the team head assigns tasks to each teacher. Every task links back to the meeting it came from.",
+  "Soạn đề kiểm tra giữa kỳ khối 10": "Write the grade 10 midterm test",
+  "Dự giờ, góp ý tiết thao giảng": "Observe and review a demo lesson",
+  "Chuyên đề hình học không gian": "Solid geometry seminar",
+  "Xuất phát từ: Sinh hoạt chuyên môn 28/11": "Came from: team meeting, 28/11",
+  "TRANG CHỦ · NHÁNH CỦA TÔI": "HOME · MY BRANCH",
+  "Tổ trưởng và phó hiệu trưởng cùng thấy tiến độ": "Team heads and vice principals see the same progress",
+  "Tổ trưởng theo dõi việc của tổ; phó hiệu trưởng thấy số liệu từng tổ ở Trang chủ mà không cần gọi hỏi.": "Team heads follow their team's tasks; vice principals see each team's numbers on Home without calling around.",
+  "NHÁNH CỦA TÔI · PHÂN HIỆU A": "MY BRANCH · CAMPUS A",
+  "1 quá hạn": "1 overdue",
+  "0 quá hạn": "0 overdue",
+  "2 quá hạn": "2 overdue",
+  "KHI GIÁO VIÊN CHUYỂN PHÂN HIỆU": "WHEN A TEACHER CHANGES CAMPUS",
+  "Đổi đơn vị trong hồ sơ, quyền đi theo": "Change the unit in the profile; access follows",
+  "Không phải mời lại, không phải gỡ tay khỏi từng nhóm. Việc cũ ở lại để người kế nhiệm tiếp tục.": "No re-inviting, no removing them group by group. Past work stays for whoever takes over.",
+  "Hà · Giáo viên Toán": "Hà · Math teacher",
+  "Đổi đơn vị trong hồ sơ": "Unit changed in the profile",
+  "Tổ Toán – Tin · Trường chính": "Math & IT team · Main campus",
+  "Vào workspace của tổ mới: việc, lịch họp, tài liệu": "Joins the new team's workspace: tasks, meetings, documents",
+  "Rời workspace của tổ cũ": "Leaves the old team's workspace",
+  "Việc và tài liệu đã làm ở lại tổ cũ cho người kế nhiệm": "Past tasks and documents stay with the old team for the successor",
+  "Đầu chu kỳ, tổ trưởng nhận chỉ đạo của trường và phân hiệu ngay trên Trang chủ.": "At the start of a cycle, the team head gets the school's and campus's direction on Home.",
+  "Tổ lập kế hoạch trong tài liệu của tổ, có lịch sử phiên bản.": "The team plans in its own documents, with version history.",
+  "Sinh hoạt chuyên môn trên lịch của tổ; Thư ký Mind có thể ghi biên bản.": "The team meets on its calendar; Mind Scribe can take the minutes.",
+  "Kết luận của buổi họp thành việc, giao cho từng giáo viên, có hạn.": "The meeting's decisions become tasks, assigned to each teacher with a due date.",
+  "Tổ trưởng theo dõi việc của tổ; phó hiệu trưởng thấy số liệu ở Trang chủ.": "The team head tracks the team's tasks; the vice principal sees the numbers on Home.",
+  "Giáo viên chuyển phân hiệu: đổi đơn vị trong hồ sơ, quyền đi theo, việc cũ ở lại.": "A teacher changes campus: change the unit in the profile, access follows, past work stays.",
+  "Cách triển khai": "How to deploy",
+  "Triển khai trong 6 bước": "Deploy in 6 steps",
+  "Dựng một lần theo cơ cấu của trường; sau đó mỗi thay đổi nhân sự chỉ là đổi đơn vị trong hồ sơ.": "Build it once, following the school's structure; after that, every staff change is just a unit change in a profile.",
+  "Tạo tổ chức của trường": "Create the school's organization",
+  "Cả trường là một tổ chức. Hiệu trưởng là chủ; cán bộ CNTT hoặc văn thư được giao quyền quản trị.": "The whole school is one organization. The principal owns it; IT or office staff are made admins.",
+  "Ai làm": "Who",
+  "Đăng ký · Cài đặt tổ chức": "Sign-up · Organization settings",
+  "Dựng cây đơn vị": "Build the unit tree",
+  "Trường → trường chính và các phân hiệu → tổ chuyên môn của từng phân hiệu. Mỗi đơn vị có sẵn một workspace.": "School → main campus and other campuses → each campus's subject teams. Every unit comes with a workspace.",
+  "Hoặc nhờ trợ lý AI dựng từ danh sách tổ, qua MCP": "Or have an AI assistant build it from the team list, over MCP",
+  "Quản trị tổ chức": "Organization admin",
+  "Cài đặt › Cơ cấu tổ chức": "Settings › Organization structure",
+  "Gán người phụ trách": "Assign the heads",
+  "Hiệu trưởng ở đơn vị gốc; phó hiệu trưởng ở trường chính và từng phân hiệu; tổ trưởng, tổ phó ở từng tổ.": "The principal at the root; a vice principal at the main campus and each other campus; a head and a deputy for each team.",
+  "Cơ cấu tổ chức › Cây đơn vị": "Organization structure › Unit tree",
+  "Mời giáo viên theo đơn vị": "Invite teachers by unit",
+  "Gửi link mời cho giáo viên; đặt đơn vị trong hồ sơ là họ tự vào workspace của tổ mình.": "Send teachers an invite link; set the unit in their profile and they join their team's workspace.",
+  "Thành viên · Hồ sơ": "Members · Profile",
+  "Bật liên đới": "Turn on the links",
+  "Bật thêm Phụ trách cấp dưới và Tổng hợp công việc (mặc định tắt). Xem trước ai được thêm quyền rồi mới áp dụng.": "Also turn on Manage units below and Task roll-up (off by default). Preview who gains access before applying.",
+  "Chủ hoặc quản trị tổ chức": "Organization owner or admin",
+  "Cơ cấu tổ chức › Liên đới": "Organization structure › Links",
+  "Vận hành năm học": "Run the school year",
+  "Ban hành kế hoạch năm học, lên lịch sinh hoạt chuyên môn 2 tuần một lần, hướng dẫn ngắn cho từng vai trò.": "Issue the school year plan, schedule team meetings every two weeks, and give each role a short guide.",
+  "Ban giám hiệu · tổ trưởng": "School leaders · team heads",
+  "Tài liệu · Cuộc họp · Trang chủ": "Documents · Meetings · Home",
+  "Tạo tổ chức của trường: hiệu trưởng là chủ, có người quản trị.": "Create the school's organization: the principal owns it, with an admin.",
+  "Dựng cây đơn vị theo đúng cơ cấu: trường, phân hiệu, tổ chuyên môn.": "Build the unit tree to match the structure: school, campuses, subject teams.",
+  "Gán người phụ trách cho từng đơn vị, từ hiệu trưởng tới tổ phó.": "Assign the heads of every unit, from the principal down to team deputies.",
+  "Mời giáo viên và đặt đơn vị: mỗi người tự vào đúng tổ.": "Invite teachers and set their unit: each one lands in the right team.",
+  "Bật các công tắc liên đới, xem trước thay đổi quyền rồi áp dụng.": "Turn on the link switches; preview the access changes, then apply.",
+  "Vận hành: kế hoạch đi xuống, sinh hoạt tổ đều đặn, số liệu đi lên.": "Run it: plans go down, teams meet regularly, numbers come up."
 };
 var REV={};Object.keys(EN).forEach(function(k){REV[EN[k]]=k;});
 function L(s){if(LANG!=='en')return s;if(EN[s]!==undefined)return EN[s];var m=s.match(/^Trang (\d+)$/);if(m)return 'Page '+m[1];m=s.match(/^Bước (\d+)$/);if(m)return 'Step '+m[1];return s;}
@@ -1090,6 +1619,65 @@ drawProb();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(dra
   pts.forEach(function(p,i){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r','3');c.style.setProperty('--dl',(-i*.5)+'s');s.appendChild(c);});
 })();
 
+/* chapter 3: a public school with several campuses, each campus with its own subject teams */
+/* divider: the tree assembles from the root down: school, campuses, teams */
+(function(){
+  var s=document.getElementById('tree3');if(!s)return;
+  var defs=el('defs',{},s),rg=el('radialGradient',{id:'cg3'},defs);
+  el('stop',{offset:'0','stop-color':'#14B8A6','stop-opacity':'.24'},rg);el('stop',{offset:'1','stop-color':'#14B8A6','stop-opacity':'0'},rg);
+  el('circle',{cx:800,cy:110,r:320,fill:'url(#cg3)'},s);
+  var P=[['M800 64V112',0],['M800 112H190V150',.5],['M800 112V150',.5],['M800 112H1410V150',.5]],N=[[800,64,6,0],[190,150,4.5,1],[800,150,4.5,1],[1410,150,4.5,1]];
+  [330,465,600].forEach(function(y,i){P.push(['M190 150V'+y+'H262',1.3+i*.2],['M1410 150V'+y+'H1338',1.3+i*.2]);N.push([262,y,3.5,2.1+i*.2],[1338,y,3.5,2.1+i*.2]);});
+  [560,800,1040].forEach(function(x,i){P.push([x===800?'M800 150V712':'M800 150V660H'+x+'V712',1.3+i*.2]);N.push([x,712,3.5,2.3+i*.2]);});
+  P.forEach(function(p){var e=el('path',{d:p[0]},s);e.style.setProperty('--l',Math.ceil(e.getTotalLength()));e.style.setProperty('--dl',p[1]+'s');});
+  N.forEach(function(n){var c=el('circle',{cx:n[0],cy:n[1],r:n[2],'class':'dot'},s);c.style.setProperty('--dl',n[3]+'s');});
+})();
+
+/* unit cards: glyph by kind; a second glyph is the unit's workspace */
+var KIND3={org:['var(--teal)','u-school'],campus:['var(--violet)','u-campus'],team:['var(--green)','u-team'],office:['var(--gold)','u-office']};
+var CAMPUS3=['Trường chính','Phân hiệu A','Phân hiệu B'];
+var TEAMS3=[['team','Tổ Toán – Tin','Toán – Tin'],['team','Tổ Ngữ văn','Ngữ văn'],['office','Tổ Văn phòng','Văn phòng']];
+function unit3(sl,o){
+  var k=KIND3[o.k],d=document.createElement('div');
+  d.className='un'+(o.row?' row':'')+(o.cls?' '+o.cls:'');
+  d.style.cssText='left:'+o.x+'px;top:'+o.y+'px;width:'+o.w+'px;--c:'+k[0];
+  if(o.st)d.dataset.st=o.st;
+  var ti='<span class="ti"><svg class="ic u1"><use href="#'+k[1]+'"/></svg><svg class="ic u2"><use href="#u-ws"/></svg></span>';
+  d.innerHTML=ti+(o.row?'<b></b><span class="ro"></span>':'<div><b></b><span class="ro"></span></div>');
+  d.querySelector('b').textContent=o.name;d.querySelector('.ro').textContent=o.role;
+  sl.appendChild(d);return d;
+}
+function edge3(svg,d,cls,st){var p=el('path',{d:d,'class':cls},svg);if(st)p.dataset.st=st;p.style.setProperty('--l',Math.ceil(p.getTotalLength()));return p;}
+/* page 11: root, campuses, then each campus's own teams as an indented list */
+(function(){
+  var sl=document.getElementById('s-org'),svg=sl.querySelector('svg[data-edges]');
+  unit3(sl,{x:800,y:232,w:340,k:'org',name:'Trường THPT X',role:'Hiệu trưởng',st:'1:in 4:ws',cls:'st'});
+  [330,800,1270].forEach(function(cx,i){
+    edge3(svg,cx===800?'M800 260V324':'M800 260V292H'+cx+'V324','e3','2:in');
+    unit3(sl,{x:cx,y:352,w:300,k:'campus',name:CAMPUS3[i],role:'Phó hiệu trưởng',st:'2:in 4:ws',cls:'st'});
+    TEAMS3.forEach(function(t,j){var y=440+j*52;
+      edge3(svg,'M'+(cx-128)+' 380V'+y+'H'+(cx-104),'e3','3:in');
+      unit3(sl,{x:cx-104,y:y,w:314,row:1,k:t[0],name:t[1],role:'Tổ trưởng · Tổ phó',st:'3:in 4:ws'+(i===1&&j===0?' 5:hl':''),cls:'st'});
+    });
+  });
+})();
+/* page 12: the same tree, compact; the flow on its edges is drawn by the switch being shown (data-beat) */
+(function(){
+  var sl=document.getElementById('s-flow'),svg=sl.querySelector('svg[data-edges]'),G='';
+  ['g-key','g-doc','g-mega','g-cal','g-bars'].forEach(function(g,i){G+='<svg class="ic g'+(i+1)+'"><use href="#'+g+'"/></svg>';});
+  unit3(sl,{x:434,y:238,w:260,k:'org',name:'Trường THPT X',role:'Hiệu trưởng',cls:'root'});
+  [190,434,678].forEach(function(cx,i){
+    var ch=i===1?' ch':'';
+    el('path',{d:cx===434?'M434 266V342':'M434 266V304H'+cx+'V342','class':'e4'},svg);
+    unit3(sl,{x:cx,y:370,w:220,k:'campus',name:CAMPUS3[i],role:'Phó hiệu trưởng',cls:ch.trim()});
+    TEAMS3.forEach(function(t,j){var y=466+j*58,d=document.createElement('div');
+      el('path',{d:'M'+(cx-98)+' 398V'+y+'H'+(cx-82),'class':'e4'+ch},svg);
+      d.className='tp'+ch;d.style.cssText='left:'+(cx-82)+'px;top:'+y+'px;width:192px;--c:'+KIND3[t[0]][0];
+      d.innerHTML='<span class="gl">'+G+'</span><b></b>';d.querySelector('b').textContent=t[2];sl.appendChild(d);
+    });
+  });
+})();
+
 var PAGES=[
   {id:'s-chap',beats:[],msg:'Mở chương 2: Work Graph là bộ nhớ của doanh nghiệp.',real:'Nền phía sau là một đồ thị đang dần nối lại, ý: ngữ cảnh được dựng lên từ công việc.'},
   {id:'s-prob',msg:'Vấn đề: ngữ cảnh nằm trong đầu từng người, người đi thì ngữ cảnh mất theo.',real:'Trang minh họa tình huống, không phải tính năng.',beats:[
@@ -1116,7 +1704,34 @@ var PAGES=[
     'Work Graph đi từ việc ra các nút liên quan, một rồi hai bước.',
     'Mỗi nút được kiểm quyền theo bản ghi gốc. Thứ agent không được xem thì bỏ qua.',
     'Gói ngữ cảnh: 5 nguồn, mỗi nguồn ghi rõ vì sao được chọn.',
-    'Agent bắt đầu ngay: đề xuất kế hoạch có trích nguồn, chờ người duyệt.']}
+    'Agent bắt đầu ngay: đề xuất kế hoạch có trích nguồn, chờ người duyệt.']},
+  {id:'s-chap3',msg:'Mở chương 3: triển khai UniWork cho một trường công nhiều phân hiệu.',real:'Nền phía sau là cây đơn vị dựng dần từ gốc xuống: trường, phân hiệu, tổ.',beats:[]},
+  {id:'s-org',msg:'Cơ cấu của trường thành cây đơn vị; mỗi đơn vị có người phụ trách và workspace.',real:'Đang chạy (v1.26.0, ADR 0068): cây đơn vị nhiều cấp, một trưởng và các phó, workspace của đơn vị, thành viên theo đơn vị trong hồ sơ.',beats:[
+    'Cả trường là một tổ chức trên UniWork; hiệu trưởng phụ trách đơn vị gốc.',
+    'Trường chính và mỗi phân hiệu là một đơn vị con, do một phó hiệu trưởng phụ trách.',
+    'Mỗi phân hiệu có các tổ riêng, mỗi tổ có tổ trưởng và tổ phó.',
+    'Mỗi đơn vị có sẵn một workspace: việc, cuộc họp, tài liệu, chat của riêng đơn vị.',
+    'Đặt đơn vị trong hồ sơ giáo viên là xong: họ tự vào workspace của tổ.']},
+  {id:'s-flow',msg:'Năm công tắc liên đới: văn bản đi xuống, số liệu đi lên.',real:'Đang chạy (ADR 0061–0065). Mặc định Phụ trách cấp dưới và Tổng hợp công việc tắt, ba công tắc còn lại bật. Số liệu trong ví dụ là minh họa.',beats:[
+    'Phụ trách cấp dưới: hiệu trưởng và phó hiệu trưởng vào thẳng workspace của các đơn vị bên dưới.',
+    'Ban hành tài liệu: kế hoạch năm học từ trường đến mọi phân hiệu và mọi tổ.',
+    'Kênh thông báo: Phân hiệu A có một kênh cho cả nhánh, chỉ người phụ trách đăng.',
+    'Mời họp trong nhánh: hiệu trưởng mời cả trường họp Hội đồng sư phạm, không cần link.',
+    'Tổng hợp công việc: số liệu của các tổ đi lên, cấp trên thấy mà không cần hỏi.']},
+  {id:'s-cycle',msg:'Một chu kỳ hai tuần của tổ chuyên môn, và khi giáo viên chuyển phân hiệu.',real:'Đang chạy: Từ cấp trên và Nhánh của tôi trên Trang chủ (ADR 0066), tài liệu có phiên bản, cuộc họp, công việc. Thư ký Mind cần bật.',beats:[
+    'Đầu chu kỳ, tổ trưởng nhận chỉ đạo của trường và phân hiệu ngay trên Trang chủ.',
+    'Tổ lập kế hoạch trong tài liệu của tổ, có lịch sử phiên bản.',
+    'Sinh hoạt chuyên môn trên lịch của tổ; Thư ký Mind có thể ghi biên bản.',
+    'Kết luận của buổi họp thành việc, giao cho từng giáo viên, có hạn.',
+    'Tổ trưởng theo dõi việc của tổ; phó hiệu trưởng thấy số liệu ở Trang chủ.',
+    'Giáo viên chuyển phân hiệu: đổi đơn vị trong hồ sơ, quyền đi theo, việc cũ ở lại.']},
+  {id:'s-deploy',msg:'Sáu bước triển khai, từ tạo tổ chức đến vận hành năm học.',real:'Đang chạy: mọi bước. Dựng cây qua trợ lý AI bên ngoài (MCP) cần bật MCP Connector.',beats:[
+    'Tạo tổ chức của trường: hiệu trưởng là chủ, có người quản trị.',
+    'Dựng cây đơn vị theo đúng cơ cấu: trường, phân hiệu, tổ chuyên môn.',
+    'Gán người phụ trách cho từng đơn vị, từ hiệu trưởng tới tổ phó.',
+    'Mời giáo viên và đặt đơn vị: mỗi người tự vào đúng tổ.',
+    'Bật các công tắc liên đới, xem trước thay đổi quyền rồi áp dụng.',
+    'Vận hành: kế hoạch đi xuống, sinh hoạt tổ đều đặn, số liệu đi lên.']}
 ];
 
 var BEATS={};PAGES.forEach(function(p){BEATS[p.id]=p.beats;});
@@ -1170,6 +1785,7 @@ var narr=document.getElementById('narr'),nNo=document.getElementById('narrNo'),n
 var beat=0,btimer=null,autoplay=false,bPlay=document.getElementById('bPlay');
 function beatsOf(){return BEATS[slides[cur].id]||[];}
 function applyBeat(sl,b){
+  sl.setAttribute('data-beat',b);
   [].slice.call(sl.querySelectorAll('[data-st]')).forEach(function(el){
     el.dataset.st.split(/\s+/).forEach(function(tok){var k=+tok.split(':')[0],c=tok.split(':')[1];el.classList.toggle(c,b>=k);});
     if(el.dataset.txt){var t=el.dataset.txt.split(':');el.textContent=L(b>=+t[0]?t.slice(1).join(':'):el.dataset.base);}
