@@ -3,7 +3,7 @@
 Repo `UNIAI-TEAM/uniwork-overview`: nguồn của bộ slide **UniWork Architecture**.
 
 
-Hồ sơ kiến trúc UniWork: bộ slide 15 trang, song ngữ **EN / VI** (mặc định EN), trình bày kiến trúc 5 tầng, nguyên tắc nền tảng, chương Work Graph (giữ tri thức doanh nghiệp, agent vào việc là có ngữ cảnh) và chương triển khai cho một trường công nhiều phân hiệu (cây đơn vị, năm công tắc liên đới, chu kỳ tổ chuyên môn, sáu bước triển khai).
+Hồ sơ kiến trúc UniWork: bộ slide 20 trang, song ngữ **EN / VI** (mặc định EN), trình bày kiến trúc 5 tầng, nguyên tắc nền tảng, chương Work Graph (giữ tri thức doanh nghiệp, agent vào việc là có ngữ cảnh) chương triển khai cho một trường công nhiều phân hiệu (cây đơn vị, năm công tắc liên đới, chu kỳ tổ chuyên môn, sáu bước triển khai) và chương triển khai cho xã, phường (UBND, các phòng chuyên môn và từng thôn; tình huống ứng phó bão; sáu bước triển khai).
 
 Toàn bộ nằm trong một file `index.html` (HTML, CSS, JS), không cần build.
 
@@ -39,7 +39,7 @@ tools/audit.cjs               kiểm tra tự động
 - Khi cùng một chữ tiếng Việt cần hai cách dịch (ví dụ "CUỘC HỌP" là tên mô-đun ở chỗ này nhưng là loại nút ở chỗ khác), đặt `data-en="..."` lên phần tử đó.
 - **Đồ thị trang 7–9**: dữ liệu ở `GRAPHS` (mỗi nút: id, loại, nhãn, x, y, trạng thái theo bước; mỗi cạnh: từ, tới, nhãn, trạng thái). Câu dẫn giải từng bước ở `PAGES[].beats`.
 - **Bước**: `data-st="2:in 4:hl"` nghĩa là từ bước 2 phần tử có class `in`, từ bước 4 có thêm `hl`. Trang đang hiện bước nào thì mang `data-beat="n"`, cho kiểu chỉ thuộc về đúng một bước (trang 12 tô màu và đổi chiều dòng chảy theo công tắc đang nói tới).
-- **Cây đơn vị trang 11–12**: dựng từ `CAMPUS3`, `TEAMS3` và hàm `unit3`; tên trường, phân hiệu, tổ là tên chung ("Trường THPT X", "Phân hiệu A"), số liệu công việc là minh họa và có nhãn MINH HỌA.
+- **Cây đơn vị trang 11–12 và 16–17**: dựng từ `CAMPUS3`, `TEAMS3`, `AGENCY4`, `VILLAGE4` bằng `unit3` (thẻ đơn vị) và `pill3` (đơn vị trên trang liên đới); trang liên đới mang class `fp`; tên trường, phân hiệu, tổ là tên chung ("Trường THPT X", "Phân hiệu A"), số liệu công việc là minh họa và có nhãn MINH HỌA.
 - Trang được vẽ trên khung cố định 1600×900 rồi co giãn theo màn hình; mọi toạ độ trong file là toạ độ của khung này.
 
 ## Kiểm tra trước khi commit
@@ -83,8 +83,12 @@ Bộ slide chỉ nói điều sản phẩm đang làm được, và gắn nhãn 
 | Thư ký Mind (biên bản, việc cần làm) | **cần bật** | cờ `meeting_scribe`, `meeting_minutes` mặc định tắt |
 | Tổ chuyên môn sinh hoạt ít nhất 2 tuần một lần; tổ trưởng, tổ phó | quy định của trường | Thông tư 32/2020/TT-BGDĐT, Điều 14 |
 | Một hiệu trưởng; một phó hiệu trưởng ở trường chính và ở mỗi phân hiệu | quy định của trường công | Nghị quyết 37/2026/NQ-CP |
+| Kênh thông báo đơn vị: người phụ trách và người được chỉ định đăng, mọi người trong nhánh đọc và thả cảm xúc, bài đăng có thông báo đẩy | đang chạy | ADR 0064 (§7, §8, §10) |
+| Cơ quan chuyên môn của UBND xã: Văn phòng HĐND và UBND, Phòng Kinh tế (phường: Phòng Kinh tế, Hạ tầng và Đô thị), Phòng Văn hóa - Xã hội; từ 01/01/2026 tỉnh quyết định số phòng và tên gọi | quy định chính quyền địa phương | Nghị định 150/2025/NĐ-CP, sửa bởi Nghị định 370/2025/NĐ-CP |
+| Trung tâm Phục vụ hành chính công cấp xã, giám đốc là một Phó Chủ tịch UBND xã | quy định chính quyền địa phương | Nghị định 118/2025/NĐ-CP |
+| Một người phụ trách nhiều đơn vị (Phó Chủ tịch kiêm giám đốc trung tâm) | được: mỗi đơn vị một trưởng, không giới hạn theo người | `idx_department_managers_one_head` |
 
-Chương 3 là ví dụ minh hoạ cho **trường công**; tạm thời mỗi phân hiệu có tổ chuyên môn riêng. Các giới hạn của bản hiện tại (một đơn vị chính mỗi người, không mời họp sang nhánh anh em, …) không đưa lên slide.
+Chương 3 là ví dụ minh hoạ cho **trường công**; tạm thời mỗi phân hiệu có tổ chuyên môn riêng. Chương 4 lấy ví dụ một **xã** (có ghi chú cho phường); tình huống ứng phó bão là kịch bản minh hoạ, số liệu có nhãn MINH HỌA. Các giới hạn của bản hiện tại (một đơn vị chính mỗi người, không mời họp sang nhánh anh em, …) không đưa lên slide.
 
 Sơ đồ trang bìa là hình minh hoạ chung, nhưng mỗi đường nối phải đúng: AI Core chỉ nối tới mô-đun nghiệp vụ (đề xuất → người duyệt) và tới cloud qua AI Gateway; chỉ mô-đun nghiệp vụ đọc và ghi dữ liệu.
 
