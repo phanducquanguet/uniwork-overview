@@ -17,5 +17,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: Audit both languages, every step of every page
+      - name: Audit both languages and both themes, every step of every page
         run: npm run audit

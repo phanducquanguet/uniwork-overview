@@ -3,7 +3,7 @@
 Repo `phanducquanguet/uniwork-overview`: nguồn của bộ slide **UniWork Overview**.
 
 
-Hồ sơ giải pháp UniWork: bộ slide 31 trang, song ngữ **EN / VI** (mặc định EN). Chương 1–2 là nền tảng: kiến trúc 5 tầng, nguyên tắc, Work Graph (giữ tri thức doanh nghiệp, agent vào việc là có ngữ cảnh). Một trang chọn mô hình dẫn vào bốn chương giải pháp, xếp từ nhỏ đến lớn: 3 · doanh nghiệp nhỏ không cần cây đơn vị (một tổ chức, vài workspace; một ngày làm việc; bốn bước bắt đầu), 4 · doanh nghiệp nhiều cấp (khối, phòng ban; liên đới; vòng đời nhân sự; sáu bước), 5 · xã, phường (UBND, các phòng, trường học, trạm y tế, từng thôn; tình huống ứng phó bão; sáu bước), 6 · trường công nhiều phân hiệu (cây đơn vị, liên đới, chu kỳ tổ chuyên môn, sáu bước).
+Hồ sơ giải pháp UniWork: bộ slide 31 trang, song ngữ **EN / VI** (mặc định EN), hai giao diện **tối / sáng** (mặc định tối). Chương 1–2 là nền tảng: kiến trúc 5 tầng, nguyên tắc, Work Graph (giữ tri thức doanh nghiệp, agent vào việc là có ngữ cảnh). Một trang chọn mô hình dẫn vào bốn chương giải pháp, xếp từ nhỏ đến lớn: 3 · doanh nghiệp nhỏ không cần cây đơn vị (một tổ chức, vài workspace; một ngày làm việc; bốn bước bắt đầu), 4 · doanh nghiệp nhiều cấp (khối, phòng ban; liên đới; vòng đời nhân sự; sáu bước), 5 · xã, phường (UBND, các phòng, trường học, trạm y tế, từng thôn; tình huống ứng phó bão; sáu bước), 6 · trường công nhiều phân hiệu (cây đơn vị, liên đới, chu kỳ tổ chuyên môn, sáu bước).
 
 Toàn bộ nằm trong một file `index.html` (HTML, CSS, JS), không cần build.
 
@@ -20,6 +20,7 @@ Toàn bộ nằm trong một file `index.html` (HTML, CSS, JS), không cần bui
 | Bấm vạch bước | Nhảy tới bước đó |
 | **▶ Autoplay** | Tự chạy các bước còn lại của trang |
 | **L** hoặc nút **EN \| VI** | Đổi ngôn ngữ (trình duyệt nhớ lựa chọn) |
+| **T** hoặc nút ☾ / ☀ cạnh nút ngôn ngữ | Đổi giao diện tối / sáng (trình duyệt nhớ lựa chọn) |
 | **F** | Toàn màn hình (thanh điều khiển ẩn, hiện lại khi rê chuột) |
 | Home / End | Trang đầu / trang cuối |
 | **M** hoặc nút **☰ Mục lục** | Mở mục lục: đi tới một chương, hoặc chọn **Trình bày cho** một khách hàng |
@@ -33,6 +34,7 @@ Toàn bộ nằm trong một file `index.html` (HTML, CSS, JS), không cần bui
 index.html                    bộ slide
 drafts/workgraph-review.html  bản duyệt chương Work Graph (đã ghép vào index.html, giữ để tham khảo)
 tools/audit.cjs               kiểm tra tự động
+tools/light-theme.cjs         sinh giao diện sáng từ CSS của giao diện tối
 .github/workflows/audit.yml   CI chạy kiểm tra cho mỗi push và pull request
 ```
 
@@ -46,24 +48,27 @@ tools/audit.cjs               kiểm tra tự động
 - **Cây đơn vị ở các chương 4–6**: dựng từ `CAMPUS3`, `TEAMS3`, `AGENCY4`, `VILLAGE4` bằng `unit3` (thẻ đơn vị) và `pill3` (đơn vị trên trang liên đới); trang liên đới mang class `fp`; tên trường, phân hiệu, tổ là tên chung ("Trường THPT X", "Phân hiệu A"), số liệu công việc là minh họa và có nhãn MINH HỌA.
 - **Số trang và liên kết**: số trang (`.pageno`) do script đặt theo vị trí của trang, nên chèn hay bỏ một trang không phải đánh số lại. Ô trên trang bìa, thẻ trên trang chọn mô hình và mục lục trỏ tới trang bằng id (`data-go="#s-school"`), không bằng số. Mỗi trang của một chương giải pháp mang `data-part` (`small`, `company`, `commune`, `school`), là thứ chế độ Trình bày cho dựa vào.
 - Trang được vẽ trên khung cố định 1600×900 rồi co giãn theo màn hình; mọi toạ độ trong file là toạ độ của khung này.
+- **Giao diện sáng** là `html[data-theme="light"]`. CSS viết cho giao diện tối là bản gốc; `npm run theme` sinh bản sáng vào khối có đánh dấu ở cuối thẻ `<style>`: mọi khai báo màu được chép lại theo đúng thứ tự, màu viết cứng được đổi trong OKLab (màu nhấn giữ sắc và độ đậm, hạ độ sáng để đọc được trên nền trắng; màu trung tính lật độ sáng; bóng đen thành bóng xám nhạt). Không sửa tay khối sinh ra; sửa màu của giao diện tối thì chạy lại `npm run theme`. Token màu của giao diện sáng (`--teal`, `--fg`, …) và những chỗ cần chỉnh tay nằm ở khối ngay sau đó, đều bọc trong `:where(...)` để không nặng hơn luật gốc. Hình do script vẽ (bìa, đồ thị) dùng token `var(--teal)` hoặc mang class (`tlb`, `shd`, `plate`, …) để giao diện sáng với tới.
 
 ## Kiểm tra trước khi commit
 
 ```bash
 npm install
 npx playwright install chromium
+npm run theme
 npm run audit
 ```
 
-`npm run audit` mở bộ slide ở cả hai ngôn ngữ, đi qua **mọi bước của mọi trang**, và báo lỗi khi:
+`npm run audit` mở bộ slide ở cả hai ngôn ngữ và cả hai giao diện, đi qua **mọi bước của mọi trang**, và báo lỗi khi:
 
 - một phần tử nằm ngoài trang, hoặc chữ tràn khỏi khung chứa nó;
 - chữ đè lên chữ; nút đồ thị, nhãn cạnh, huy hiệu va vào nhau;
 - câu dẫn giải của một bước xuống dòng (phải nằm gọn một dòng trên thanh dẫn giải);
 - chữ nhỏ hơn 12.5px trong thiết kế 1600px (trang bị thu nhỏ trên laptop, chữ nhỏ hơn sẽ khó đọc);
+- khối giao diện sáng sinh ra đã cũ so với CSS (quên chạy `npm run theme`);
 - trang tiếng Anh còn chữ tiếng Việt (trừ tên người trong ví dụ và mã văn bản pháp luật như `TT-BGDĐT`).
 
-Độ tương phản thấp chỉ là cảnh báo (`VERBOSE=1 npm run audit` để xem), vì vài trang cố ý làm mờ: người đã rời đi, nút đồ thị chưa tới lượt.
+Độ tương phản thấp chỉ là cảnh báo (`VERBOSE=1 npm run audit` để xem), vì vài trang cố ý làm mờ: người đã rời đi, nút đồ thị chưa tới lượt. Chỉ chạy một phần: `npm run audit -- vi light`.
 
 ## Nội dung phải đúng với sản phẩm
 

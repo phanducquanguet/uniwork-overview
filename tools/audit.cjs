@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Audit of the deck, in both languages, at every step of every page.
+ * Audit of the deck, in both languages and both themes, at every step of every page.
  *
  * Fails on: an element outside its page, text spilling out of its panel,
  * text drawn over other text, graph nodes / labels / badges colliding,
@@ -9,14 +9,18 @@
  * an English page. Low contrast is reported as a warning only: several
  * pages fade things on purpose (a person who left, a node not reached yet).
  *
- *   npm run audit            both languages
- *   npm run audit -- en      English only
+ *   npm run audit                 both languages, both themes
+ *   npm run audit -- en light     English only, light theme only
+ *
+ * It also fails when the generated light theme is out of date (npm run theme).
  */
 const path = require('path');
 const { chromium } = require('playwright');
 
 const FILE = path.resolve(__dirname, '..', 'index.html');
 const LANGS = process.argv.slice(2).filter((a) => a === 'en' || a === 'vi');
+const THEMES = process.argv.slice(2).filter((a) => a === 'dark' || a === 'light');
+const theme = require('./light-theme.cjs');
 const NAMES_KEPT_IN_ENGLISH = ['Hà', 'HÀ', 'TT-BGDĐT']; // sample people keep their names, a legal document keeps its code
 
 function check(names) {
@@ -68,7 +72,7 @@ function check(names) {
   const vi = /[ăâđêôơưạảãáàặẳẵắằậẩẫấầẹẻẽéèệểễếềịỉĩíìọỏõóòộổỗốồợởỡớờụủũúùựửữứừỵỷỹýỳ]/i;
   const rgba = (s) => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const v = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; };
   const lum = (c) => { const f = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
-  const ground = (e) => { for (let x = e; x && x !== document.body; x = x.parentElement) { const c = rgba(getComputedStyle(x).backgroundColor); if (c && c[3] >= 0.5) return c; } return [7, 21, 32, 1]; };
+  const ground = (e) => { for (let x = e; x && x !== document.body; x = x.parentElement) { const c = rgba(getComputedStyle(x).backgroundColor); if (c && c[3] >= 0.5) return c; } return document.documentElement.dataset.theme === 'light' ? [252, 254, 254, 1] : [7, 21, 32, 1]; };
   leaves.forEach((e) => {
     const cs = getComputedStyle(e), size = parseFloat(cs.fontSize);
     if (size < 12.5) out.fail.push(`text below 12.5px (${size}px): ${label(e)}`);
@@ -96,7 +100,10 @@ function check(names) {
   await page.evaluate(() => document.fonts.ready);
   const pages = await page.evaluate(() => document.querySelectorAll('.slide').length);
   let failures = 0;
-  for (const lang of LANGS.length ? LANGS : ['en', 'vi']) {
+  const html = require('fs').readFileSync(FILE, 'utf8');
+  if (theme.generate(html) !== html) { console.log('✗ the generated light theme is out of date: run npm run theme'); failures++; }
+  for (const th of THEMES.length ? THEMES : ['dark', 'light']) for (const lang of LANGS.length ? LANGS : ['en', 'vi']) {
+    await page.click(`.thm button[data-t="${th}"]`);
     await page.click(`.lang button[data-lang="${lang}"]`);
     for (let i = 1; i <= pages; i++) {
       await page.click(`#dots button:nth-child(${i})`);
@@ -110,7 +117,7 @@ function check(names) {
         r.fail.forEach((x) => fail.add(steps ? `step ${s}: ${x}` : x));
         r.warn.forEach((x) => warn.add(x));
       }
-      const head = `[${lang}] page ${String(i).padStart(2, '0')}${steps ? ` (${steps} steps)` : ''}`;
+      const head = `[${lang} ${th}] page ${String(i).padStart(2, '0')}${steps ? ` (${steps} steps)` : ''}`;
       console.log(`${fail.size ? '✗' : '✓'} ${head}${warn.size ? `  · ${warn.size} contrast warning(s)` : ''}`);
       fail.forEach((x) => console.log('    ' + x));
       if (process.env.VERBOSE) warn.forEach((x) => console.log('    warn ' + x));

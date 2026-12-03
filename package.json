@@ -5,6 +5,7 @@
   "description": "UniWork architecture profile: a 10-page bilingual (EN/VI) presentation deck in one HTML file.",
   "scripts": {
     "audit": "node tools/audit.cjs",
+    "theme": "node tools/light-theme.cjs",
     "serve": "python3 -m http.server 8080"
   },
   "devDependencies": {
