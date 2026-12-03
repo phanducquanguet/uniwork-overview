@@ -553,7 +553,7 @@ body.fs:not(.awake){cursor:none}
 .dots button.cur{width:22px;background:var(--teal)}
 .count{font-family:var(--f-m);font-size:14px;color:var(--teal);padding:9px 14px;border-radius:12px;background:rgba(10,24,32,.9);border:1px solid rgba(148,163,184,.18);white-space:nowrap}
 .count b{color:var(--mu);font-weight:400}
-@media (max-width:560px){.pg span{display:none}.dots{display:none}}
+@media (max-width:640px){.pg span{display:none}}
 .pg.toc-b{display:flex;align-items:center;gap:8px}
 .pg.toc-b[data-aud]:not([data-aud="all"]){color:var(--teal);border-color:rgba(94,234,212,.6)}
 /* the show: one button plays the whole deck; a thin bar under it fills for the time left on this step */
@@ -562,13 +562,23 @@ body.fs:not(.awake){cursor:none}
 .pg.show.on .i-pause{display:block}
 .pg.show.on{color:var(--teal);border-color:rgba(94,234,212,.6)}
 .pg.show .sbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--teal);transform-origin:left;transform:scaleX(0)}
-.pg.show.on .sbar{animation:sbar var(--dur,5s) linear forwards}
+.pg.show.on .sbar{animation:sbar var(--dur,5s) linear var(--dl,0s) forwards}
 @keyframes sbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (max-width:1180px){.pg.show span{display:none}}
+/* speed: a button that names the speed, a small menu above it */
+.pg.spd{display:grid;place-items:center;box-sizing:border-box;min-width:52px;padding:10px 10px;font-family:var(--f-m);font-size:13.5px}
+.pg.spd:not([data-s="1"]),.pg.spd[aria-expanded="true"]{color:var(--teal);border-color:rgba(94,234,212,.6)}
+.spdm{position:fixed;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:calc(100vw - 32px);padding:10px 12px 12px;border-radius:14px;background:rgba(8,22,30,.98);border:1px solid rgba(94,234,212,.3);box-shadow:0 20px 60px -20px rgba(0,0,0,.9);z-index:40;color:var(--fg)}
+.spdm[hidden]{display:none}
+.spds{display:flex;flex-wrap:wrap;gap:6px}
+.spds button{all:unset;cursor:pointer;box-sizing:border-box;min-width:52px;text-align:center;font-family:var(--f-m);font-size:14px;font-weight:600;padding:7px 8px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:#DCEBEF}
+.spds button:hover{border-color:var(--teal)}
+.spds button[aria-pressed="true"]{background:var(--teal);color:#062026;border-color:var(--teal)}
+.spds button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 /* narrower screens give up the dots first (the count still says where you are), then the button labels, then some padding */
-@media (max-width:980px){.dots{display:none}}
+@media (max-width:1060px){.dots{display:none}}
 @media (max-width:820px){.pg:not(.toc-b) span{display:none}}
-@media (max-width:420px){.pager{gap:6px}.pg{padding:10px 12px}.count{padding:9px 10px}}
+@media (max-width:460px){.pager{gap:4px}.pg,.pg.fs{padding:10px 9px}.pg.spd{min-width:44px;padding:10px 6px}.count{padding:9px 8px}.spds button{min-width:44px}}
 .toc{position:fixed;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(620px,calc(100vw - 32px));box-sizing:border-box;max-height:calc(100vh - 96px);overflow:auto;padding:14px 18px;border-radius:14px;background:rgba(8,22,30,.98);border:1px solid rgba(94,234,212,.3);box-shadow:0 20px 60px -20px rgba(0,0,0,.9);z-index:40;color:var(--fg)}
 .toc[hidden]{display:none}
 .toc-h{font-family:var(--f-m);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin:4px 0 8px}
@@ -893,6 +903,12 @@ body.fs:not(.awake){cursor:none}
 :where(html[data-theme="light"]) .pg.toc-b[data-aud]:not([data-aud="all"]){color:var(--teal);border-color:rgba(4,115,102,.6)}
 :where(html[data-theme="light"]) .pg.show.on{color:var(--teal);border-color:rgba(4,115,102,.6)}
 :where(html[data-theme="light"]) .pg.show .sbar{background:var(--teal)}
+:where(html[data-theme="light"]) .pg.spd:not([data-s="1"]),:where(html[data-theme="light"]) .pg.spd[aria-expanded="true"]{color:var(--teal);border-color:rgba(4,115,102,.6)}
+:where(html[data-theme="light"]) .spdm{background:rgba(242,249,253,.98);border:1px solid rgba(4,115,102,.3);box-shadow:0 20px 60px -20px rgba(20,44,56,.198);color:var(--fg)}
+:where(html[data-theme="light"]) .spds button{border:1px solid rgba(78,89,104,.25);color:#182123}
+:where(html[data-theme="light"]) .spds button:hover{border-color:var(--teal)}
+:where(html[data-theme="light"]) .spds button[aria-pressed="true"]{background:var(--teal);color:#E4EEF1;border-color:var(--teal)}
+:where(html[data-theme="light"]) .spds button:focus-visible{outline:2px solid var(--teal)}
 :where(html[data-theme="light"]) .toc{background:rgba(242,249,253,.98);border:1px solid rgba(4,115,102,.3);box-shadow:0 20px 60px -20px rgba(20,44,56,.198);color:var(--fg)}
 :where(html[data-theme="light"]) .toc-h{color:var(--mu)}
 :where(html[data-theme="light"]) .aud button{border:1px solid rgba(78,89,104,.25);color:#182123}
@@ -1853,8 +1869,10 @@ html[data-theme="light"]{
   <span class="count" id="count"></span>
   <button class="pg" id="next" type="button" title="Tiếp (→, Space, nhấp vào trang): bước tiếp, hết bước thì sang trang"><span>Tiếp</span> →</button>
   <button class="pg show" id="show" type="button" aria-label="Trình chiếu" title="Trình chiếu cả bộ như video: tự qua từng bước, từng trang tới trang kết (P)"><svg class="i-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span id="showLbl">Trình chiếu</span><i class="sbar" aria-hidden="true"></i></button>
+  <button class="pg spd" id="spd" type="button" aria-expanded="false" aria-controls="spdm" aria-label="Tốc độ phát" title="Tốc độ phát (&lt; &gt;)">1×</button>
   <button class="pg fs" id="fs" type="button" aria-label="Toàn màn hình" title="Toàn màn hình (F)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
+<div class="spdm" id="spdm" role="group" aria-label="Tốc độ phát" hidden><div class="toc-h">Tốc độ phát</div><div class="spds" id="spds"></div></div>
 <div class="toc" id="toc" role="dialog" aria-label="Mục lục" hidden>
   <div class="toc-h">Trình bày cho</div>
   <div class="aud" role="group" aria-label="Trình bày cho">
@@ -1874,7 +1892,7 @@ html[data-theme="light"]{
     <li><button type="button" data-go="#s-end"><b>·</b><span>Kết</span><em></em></button></li>
     <li><button type="button" data-go="#s-school"><b>06</b><span>Trường học</span><em></em><kbd>6</kbd></button></li>
   </ol>
-  <p class="toc-note">Phím 0–6: tới chương · M: mở, đóng mục lục · P: trình chiếu cả bộ. Link trình bày cho một khách hàng: thêm #small, #company, #commune hoặc #school vào cuối đường dẫn.</p>
+  <p class="toc-note">Phím 0–6: tới chương · M: mở, đóng mục lục · P: trình chiếu cả bộ, &lt; &gt;: tốc độ. Link trình bày cho một khách hàng: thêm #small, #company, #commune hoặc #school vào cuối đường dẫn.</p>
 </div>
 <div class="rotate" aria-hidden="true">Xoay ngang màn hình để xem rõ hơn</div>
 
@@ -1987,6 +2005,8 @@ var EN={
   "❚❚ Dừng": "❚❚ Pause",
 "Trình chiếu": "Play",
 "Tạm dừng": "Pause",
+"Tốc độ phát": "Playback speed",
+"Tốc độ phát (< >)": "Playback speed (< >)",
 "Trình chiếu cả bộ như video: tự qua từng bước, từng trang tới trang kết (P)": "Play the whole deck like a video: every step, every page, to the close (P)",
   "Bước trước (←)": "Previous step (←)",
   "Bước trước": "Previous step",
@@ -2897,7 +2917,7 @@ var EN={
   "Bìa": "Cover",
   "Chọn mô hình": "Pick a model",
   "Kết": "Close",
-  "Phím 0–6: tới chương · M: mở, đóng mục lục · P: trình chiếu cả bộ. Link trình bày cho một khách hàng: thêm #small, #company, #commune hoặc #school vào cuối đường dẫn.": "Keys 0–6: go to a chapter · M: open or close contents · P: play the whole deck. A link for presenting to one customer: add #small, #company, #commune or #school to the end of the address."
+  "Phím 0–6: tới chương · M: mở, đóng mục lục · P: trình chiếu cả bộ, < >: tốc độ. Link trình bày cho một khách hàng: thêm #small, #company, #commune hoặc #school vào cuối đường dẫn.": "Keys 0–6: go to a chapter · M: open or close contents · P: play the whole deck, < >: speed. A link for presenting to one customer: add #small, #company, #commune or #school to the end of the address."
 };
 var REV={};Object.keys(EN).forEach(function(k){REV[EN[k]]=k;});
 function L(s){if(LANG!=='en')return s;if(EN[s]!==undefined)return EN[s];var m=s.match(/^Trang (\d+)$/);if(m)return 'Page '+m[1];m=s.match(/^Bước (\d+)$/);if(m)return 'Step '+m[1];return s;}
@@ -2913,7 +2933,7 @@ function applyLang(){
   [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===LANG?'true':'false');});
   if(typeof refitLabels==='function')refitLabels();
 }
-function setLang(l){LANG=l;try{localStorage.setItem('uw-pitch-lang',l);}catch(e){}applyLang();if(typeof go==='function'&&slides){var b=beat;chap.textContent='• '+chapText(cur);updTocLbl();renderBeat();setAuto(autoplay);if(typeof syncShow==='function')syncShow();}}
+function setLang(l){LANG=l;try{localStorage.setItem('uw-pitch-lang',l);}catch(e){}applyLang();if(typeof go==='function'&&slides){var b=beat;chap.textContent='• '+chapText(cur);updTocLbl();renderBeat();setAuto(autoplay);if(typeof syncShow==='function'){syncShow();syncSpeed();}}}
 [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();setLang(b.dataset.lang);});});
 /* theme: dark by default; light is html[data-theme="light"]. A saved choice is applied in <head> before the first paint; a host page that sets the attribute is followed too. */
 function curTheme(){return document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';}
@@ -3349,7 +3369,7 @@ function go(n,atEnd){
   try{history.replaceState(null,'','#'+(aud!=='all'?aud+'/':'')+'s'+(n+1));}catch(e){}
   startBeats(atEnd);
 }
-function setToc(open){toc.hidden=!open;tocb.setAttribute('aria-expanded',open?'true':'false');if(open){var f=toc.querySelector('.aud [aria-pressed="true"]');if(f)f.focus();}}
+function setToc(open){if(open&&spdm&&!spdm.hidden)setSpd(false);toc.hidden=!open;tocb.setAttribute('aria-expanded',open?'true':'false');if(open){var f=toc.querySelector('.aud [aria-pressed="true"]');if(f)f.focus();}}
 tocb.addEventListener('click',function(e){e.stopPropagation();setToc(toc.hidden);});
 document.addEventListener('click',function(e){if(!toc.hidden&&!toc.contains(e.target)&&!tocb.contains(e.target))setToc(false);});
 [].slice.call(toc.querySelectorAll('.aud button')).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();setPath(b.dataset.aud);});});
@@ -3376,12 +3396,15 @@ document.addEventListener('keydown',function(e){
   else if(e.key==='Home')go(order[0]);else if(e.key==='End')go(order[order.length-1]);
   else if(e.key==='m'||e.key==='M'){setToc(toc.hidden);}
   else if((e.key==='p'||e.key==='P')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){setShow(!show);}
+  else if((e.key==='<'||e.key===',')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){stepSpeed(-1);}
+  else if((e.key==='>'||e.key==='.')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){stepSpeed(1);}
+  else if(e.key==='Escape'&&!spdm.hidden){setSpd(false);spdb.focus();}
   else if(e.key==='Escape'&&!toc.hidden){setToc(false);tocb.focus();}
   else if(/^[0-6]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){var t=target(['1','#s-chap1','#s-chap','#s-small','#s-company','#s-commune','#s-school'][+e.key]);if(t>=0){setToc(false);go(t);}}
 });
 /* a click on the page is the presenter's clicker: the next step, then the next page; a swipe goes either way */
 var sx=null,sy=null;vp.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;});
-vp.addEventListener('pointerup',function(e){if(sx===null)return;if(!toc.hidden){sx=sy=null;return;}var dx=e.clientX-sx,dy=e.clientY-sy;sx=sy=null;
+vp.addEventListener('pointerup',function(e){if(sx===null)return;if(!toc.hidden||!spdm.hidden){sx=sy=null;return;}var dx=e.clientX-sx,dy=e.clientY-sy;sx=sy=null;
   if(Math.abs(dx)>60){dx<0?stepNext():stepPrev();return;}
   if(Math.abs(dx)<6&&Math.abs(dy)<6&&e.button===0&&!(e.target.closest&&e.target.closest('button,a,input,[role="button"]'))&&!(window.getSelection&&String(window.getSelection()))){if(show)setShow(false);else stepNext();}});
 /* beats: a page with beats plays them once, then holds; up/down steps them */
@@ -3407,7 +3430,7 @@ function renderBeat(){
   if(sl.id==='s-cap'&&beat>0&&beat<=5){var d=document.getElementById('pipedot');d.classList.remove('go');void d.offsetWidth;d.classList.add('go');}
 }
 function setAuto(on){if(on)stopShow();autoplay=!!on&&!RM;bPlay.setAttribute('aria-pressed',autoplay?'true':'false');bPlay.textContent=autoplay?L('❚❚ Dừng'):L('▶ Tự chạy');sched();}
-function sched(){clearTimeout(btimer);if(!autoplay)return;if(beat>=beatsOf().length){setAuto(false);return;}btimer=setTimeout(function(){beat++;renderBeat();sched();},3400);}
+function sched(){clearTimeout(btimer);if(!autoplay)return;if(beat>=beatsOf().length){setAuto(false);return;}btimer=setTimeout(function(){beat++;renderBeat();sched();},3400/SPEED);}
 function setBeat(b){stopShow();beat=Math.max(0,Math.min(beatsOf().length,b));renderBeat();sched();}
 /* arriving forward shows the first step; arriving backward shows the last, as a presentation does */
 function startBeats(atEnd){var n=beatsOf().length;setAuto(false);setBeat(n?((atEnd||RM)?n:1):0);}
@@ -3431,15 +3454,33 @@ function setShow(on){
     if(after()<0&&beat>=n)go(order[0]);else if(n&&beat<1)setBeat(1);});
   tick();
 }
-function tick(){
-  clearTimeout(stimer);if(!show)return;var ms=dwell();
-  sbar.style.setProperty('--dur',ms+'ms');sbar.style.animation='none';void sbar.offsetWidth;sbar.style.animation='';
+/* done: the part of this step already played, kept when the speed changes mid-step */
+function tick(done){
+  clearTimeout(stimer);if(!show)return;done=done||0;var ms=dwell()/SPEED;tDur=ms;tStart=Date.now()-ms*done;
+  sbar.style.setProperty('--dur',ms+'ms');sbar.style.setProperty('--dl',(-ms*done)+'ms');sbar.style.animation='none';void sbar.offsetWidth;sbar.style.animation='';
   stimer=setTimeout(function(){if(!show)return;var n=beatsOf().length;
     if(n&&beat<n)drive(function(){setBeat(beat+1);});
     else{var t=after();if(t<0){setShow(false);return;}drive(function(){go(t);if(RM&&beatsOf().length)setBeat(1);});}
-    tick();},ms);
+    tick();},ms*(1-done));
 }
 showb.addEventListener('click',function(){setShow(!show);});
+/* playback speed: one setting for the show and the step autoplay, 0.5× to 2×, remembered by the browser; < and > step it.
+   A change mid-step keeps the part of the step already played. */
+var SPEEDS=[0.5,0.75,1,1.25,1.5,2],SPEED=1,tStart=0,tDur=0,spdb=document.getElementById('spd'),spdm=document.getElementById('spdm'),spds=document.getElementById('spds');
+try{var sv=parseFloat(localStorage.getItem('uw-pitch-speed'));if(SPEEDS.indexOf(sv)>-1)SPEED=sv;}catch(e){}
+function fmtSpeed(v){return (LANG==='en'?String(v):String(v).replace('.',','))+'×';}
+var spdBtns=SPEEDS.map(function(v){var b=document.createElement('button');b.type='button';b.addEventListener('click',function(){setSpeed(v);setSpd(false);spdb.focus();});spds.appendChild(b);return b;});
+function syncSpeed(){spdb.textContent=fmtSpeed(SPEED);spdb.setAttribute('data-s',String(SPEED));spdb.setAttribute('aria-label',L('Tốc độ phát')+' '+fmtSpeed(SPEED));
+  spdBtns.forEach(function(b,i){b.textContent=fmtSpeed(SPEEDS[i]);b.setAttribute('aria-pressed',SPEEDS[i]===SPEED?'true':'false');});}
+function setSpeed(v){if(SPEEDS.indexOf(v)<0||v===SPEED)return;var done=show&&tDur?Math.min(1,(Date.now()-tStart)/tDur):0;
+  SPEED=v;try{localStorage.setItem('uw-pitch-speed',String(v));}catch(e){}syncSpeed();wake();if(show)tick(done);else if(autoplay)sched();}
+function stepSpeed(d){setSpeed(SPEEDS[Math.max(0,Math.min(SPEEDS.length-1,SPEEDS.indexOf(SPEED)+d))]);}
+function setSpd(open){spdm.hidden=!open;spdb.setAttribute('aria-expanded',open?'true':'false');if(!open)return;if(!toc.hidden)setToc(false);
+  var r=spdb.getBoundingClientRect(),w=spdm.offsetWidth;spdm.style.left=Math.max(16+w/2,Math.min(innerWidth-16-w/2,r.left+r.width/2))+'px';
+  var f=spds.querySelector('[aria-pressed="true"]');if(f)f.focus();}
+spdb.addEventListener('click',function(){setSpd(spdm.hidden);});
+document.addEventListener('click',function(e){if(!spdm.hidden&&!spdm.contains(e.target)&&!spdb.contains(e.target))setSpd(false);});
+syncSpeed();
 applyLang();
 /* #school opens the school path at the cover, #school/s12 at a page, #s12 the whole deck at a page;
    editing the address in an open tab does the same */

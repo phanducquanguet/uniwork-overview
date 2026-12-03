@@ -19,7 +19,8 @@ Toàn bộ nằm trong một file `index.html` (HTML, CSS, JS), không cần bui
 | ↓ / ↑ hoặc nút ‹ › trên thanh dẫn giải | Tiến / lùi một bước, không đổi trang |
 | Bấm vạch bước | Nhảy tới bước đó |
 | **▶ Autoplay** | Tự chạy các bước còn lại của trang |
-| **P** hoặc nút **▶ Play** trên thanh dưới | Trình chiếu cả bộ như video: tự qua từng bước, từng trang tới trang kết rồi dừng, theo đường trình bày đang chọn (cả bộ khoảng 10 phút). Mỗi bước đứng 3,8–7 giây theo độ dài lời dẫn, trang không có bước 5–12 giây theo lượng chữ; vạch dưới nút chạy hết thời gian của bước. Bấm lại, **P**, Space hay nhấp vào trang thì tạm dừng tại chỗ; phím mũi tên, chấm trang, mục lục thì dừng và trả quyền điều khiển cho người trình bày. Bấm ở trang kết thì chạy lại từ bìa. Kết hợp **F** để chiếu toàn màn hình |
+| **P** hoặc nút **▶ Play** trên thanh dưới | Trình chiếu cả bộ như video: tự qua từng bước, từng trang tới trang kết rồi dừng, theo đường trình bày đang chọn (cả bộ khoảng 10 phút ở tốc độ 1×). Ở 1×, mỗi bước đứng 3,8–7 giây theo độ dài lời dẫn, trang không có bước 5–12 giây theo lượng chữ; vạch dưới nút chạy hết thời gian của bước. Bấm lại, **P**, Space hay nhấp vào trang thì tạm dừng tại chỗ; phím mũi tên, chấm trang, mục lục thì dừng và trả quyền điều khiển cho người trình bày. Bấm ở trang kết thì chạy lại từ bìa. Kết hợp **F** để chiếu toàn màn hình |
+| **<** / **>** (hoặc **,** / **.**) · nút **1×** cạnh nút Play | Tốc độ phát 0,5× · 0,75× · 1× · 1,25× · 1,5× · 2× cho trình chiếu cả bộ và nút tự chạy bước (trình duyệt nhớ lựa chọn). Đổi giữa chừng thì bước đang chạy giữ phần đã chạy. Ở 2× cả bộ khoảng 5 phút |
 | **L** hoặc nút **EN \| VI** | Đổi ngôn ngữ (trình duyệt nhớ lựa chọn) |
 | **T** hoặc nút ☾ / ☀ cạnh nút ngôn ngữ | Đổi giao diện tối / sáng (trình duyệt nhớ lựa chọn) |
 | **F** | Toàn màn hình (thanh điều khiển ẩn, hiện lại khi rê chuột) |
