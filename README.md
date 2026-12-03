@@ -14,11 +14,12 @@ Toàn bộ nằm trong một file `index.html` (HTML, CSS, JS), không cần bui
 
 | Phím / thao tác | Kết quả |
 |---|---|
-| → · Space · nút **Next** · nhấp vào trang | Bước tiếp theo; hết bước thì sang trang |
+| → · Space · nút **Next** · nhấp vào trang | Bước tiếp theo; hết bước thì sang trang (khi đang trình chiếu, Space và nhấp vào trang là tạm dừng) |
 | ← · nút **Back** | Lùi một bước; ở bước đầu thì về trang trước (hiện ở bước cuối) |
 | ↓ / ↑ hoặc nút ‹ › trên thanh dẫn giải | Tiến / lùi một bước, không đổi trang |
 | Bấm vạch bước | Nhảy tới bước đó |
 | **▶ Autoplay** | Tự chạy các bước còn lại của trang |
+| **P** hoặc nút **▶ Play** trên thanh dưới | Trình chiếu cả bộ như video: tự qua từng bước, từng trang tới trang kết rồi dừng, theo đường trình bày đang chọn (cả bộ khoảng 10 phút). Mỗi bước đứng 3,8–7 giây theo độ dài lời dẫn, trang không có bước 5–12 giây theo lượng chữ; vạch dưới nút chạy hết thời gian của bước. Bấm lại, **P**, Space hay nhấp vào trang thì tạm dừng tại chỗ; phím mũi tên, chấm trang, mục lục thì dừng và trả quyền điều khiển cho người trình bày. Bấm ở trang kết thì chạy lại từ bìa. Kết hợp **F** để chiếu toàn màn hình |
 | **L** hoặc nút **EN \| VI** | Đổi ngôn ngữ (trình duyệt nhớ lựa chọn) |
 | **T** hoặc nút ☾ / ☀ cạnh nút ngôn ngữ | Đổi giao diện tối / sáng (trình duyệt nhớ lựa chọn) |
 | **F** | Toàn màn hình (thanh điều khiển ẩn, hiện lại khi rê chuột) |
